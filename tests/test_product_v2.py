@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 import re
 
@@ -111,7 +111,9 @@ def test_new_latest_weight_recalculates_plan_but_older_log_does_not(product_env)
     client, _, _, headers = product_env
     client.put("/api/v1/me/onboarding", headers=headers, json=onboarding_payload())
     original = client.get("/api/v1/me/nutrition-plan").json()
-    newer = client.post("/api/v1/me/weight-logs", headers=headers, json={"occurred_at": "2026-09-16T08:00:00+03:00", "weight_kg": "78.00"})
+    current_log = client.get("/api/v1/me/weight-logs/current").json()
+    newer_at = datetime.fromisoformat(current_log["occurred_at"]) + timedelta(seconds=1)
+    newer = client.post("/api/v1/me/weight-logs", headers=headers, json={"occurred_at": newer_at.isoformat(), "weight_kg": "78.00"})
     assert newer.status_code == 201
     changed = client.get("/api/v1/me/nutrition-plan").json()
     assert changed["current_weight_kg"] == "78.00"

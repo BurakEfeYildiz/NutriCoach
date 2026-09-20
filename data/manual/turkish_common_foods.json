@@ -1,0 +1,3788 @@
+{
+  "schema_version": 1,
+  "foods": [
+    {
+      "canonical_name": "Süt",
+      "source_food_id": "tr-common-milk",
+      "source_data_type": "curated_generic",
+      "category": "Süt ve süt ürünleri",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 63,
+      "protein_g": 3.4,
+      "carbs_g": 4.6,
+      "fat_g": 3.6,
+      "fiber_g": 0,
+      "sugar_g": 4.6,
+      "sodium_mg": 42,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "süt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "sut",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "normal süt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "normal sut",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 100,
+        "reference_provider": "UK CoFID 2021",
+        "reference_id": "12-596",
+        "original_name": "Milk, whole, pasteurised, average",
+        "reference_basis": "per 100 g",
+        "license": "Open Government Licence v3.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Tam Yağlı Süt",
+      "source_food_id": "tr-common-whole-milk",
+      "source_data_type": "curated_generic",
+      "category": "Süt ve süt ürünleri",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 63,
+      "protein_g": 3.4,
+      "carbs_g": 4.6,
+      "fat_g": 3.6,
+      "fiber_g": 0,
+      "sugar_g": 4.6,
+      "sodium_mg": 42,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "tam yağlı süt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "tam yagli sut",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "whole milk",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "search_priority": 90,
+        "reference_provider": "UK CoFID 2021",
+        "reference_id": "12-596",
+        "original_name": "Milk, whole, pasteurised, average",
+        "reference_basis": "per 100 g",
+        "license": "Open Government Licence v3.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Yarım Yağlı Süt",
+      "source_food_id": "tr-common-semi-skimmed-milk",
+      "source_data_type": "curated_generic",
+      "category": "Süt ve süt ürünleri",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 46,
+      "protein_g": 3.5,
+      "carbs_g": 4.7,
+      "fat_g": 1.7,
+      "fiber_g": 0,
+      "sugar_g": 4.7,
+      "sodium_mg": 43,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "yarım yağlı süt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "yarim yagli sut",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "light süt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "light sut",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "semi skimmed milk",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "search_priority": 80,
+        "reference_provider": "UK CoFID 2021",
+        "reference_id": "12-313",
+        "original_name": "Milk, semi-skimmed, pasteurised, average",
+        "reference_basis": "per 100 g",
+        "license": "Open Government Licence v3.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Yağsız Süt",
+      "source_food_id": "tr-common-skimmed-milk",
+      "source_data_type": "curated_generic",
+      "category": "Süt ve süt ürünleri",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 34,
+      "protein_g": 3.5,
+      "carbs_g": 4.8,
+      "fat_g": 0.3,
+      "fiber_g": 0,
+      "sugar_g": 4.8,
+      "sodium_mg": 44,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "yağsız süt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "yagsiz sut",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "skimmed milk",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "search_priority": 70,
+        "reference_provider": "UK CoFID 2021",
+        "reference_id": "12-307",
+        "original_name": "Milk, skimmed, pasteurised, average",
+        "reference_basis": "per 100 g",
+        "license": "Open Government Licence v3.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Yoğurt",
+      "source_food_id": "tr-common-yogurt",
+      "source_data_type": "curated_generic",
+      "category": "Süt ve süt ürünleri",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 61,
+      "protein_g": 3.47,
+      "carbs_g": 4.66,
+      "fat_g": 3.25,
+      "fiber_g": 0,
+      "sugar_g": 4.66,
+      "sodium_mg": 46,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "yoğurt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "yogurt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "sade yoğurt",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 100,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171284",
+        "original_name": "Yogurt, plain, whole milk",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Süzme Yoğurt",
+      "source_food_id": "tr-common-strained-yogurt",
+      "source_data_type": "curated_generic",
+      "category": "Süt ve süt ürünleri",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 97,
+      "protein_g": 9,
+      "carbs_g": 3.98,
+      "fat_g": 5,
+      "fiber_g": 0,
+      "sugar_g": 4,
+      "sodium_mg": 35,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "süzme yoğurt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "suzme yogurt",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "Greek yogurt",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171304",
+        "original_name": "Yogurt, Greek, plain, whole milk",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Yumurta",
+      "source_food_id": "tr-common-egg",
+      "source_data_type": "curated_generic",
+      "category": "Yumurta",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 143,
+      "protein_g": 12.56,
+      "carbs_g": 0.72,
+      "fat_g": 9.51,
+      "fiber_g": 0,
+      "sugar_g": 0.37,
+      "sodium_mg": 142,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "yumurta",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "egg",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "küçük",
+          "amount": 1,
+          "unit": "adet",
+          "gram_equivalent": 38,
+          "source": "manual"
+        },
+        {
+          "label": "orta",
+          "amount": 1,
+          "unit": "adet",
+          "gram_equivalent": 44,
+          "source": "manual"
+        },
+        {
+          "label": "büyük",
+          "amount": 1,
+          "unit": "adet",
+          "gram_equivalent": 50,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 100,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171287",
+        "original_name": "Egg, whole, raw, fresh",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Tavuk Göğsü, Pişmiş",
+      "source_food_id": "tr-common-chicken-breast-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Et ve kümes hayvanları",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 165,
+      "protein_g": 31.02,
+      "carbs_g": 0,
+      "fat_g": 3.57,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 74,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş tavuk göğsü",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pismis tavuk gogsu",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "tavuk",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171477",
+        "original_name": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Tavuk Göğsü, Çiğ",
+      "source_food_id": "tr-common-chicken-breast-raw",
+      "source_data_type": "curated_generic",
+      "category": "Et ve kümes hayvanları",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 120,
+      "protein_g": 22.5,
+      "carbs_g": 0,
+      "fat_g": 2.62,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 45,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ tavuk göğsü",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "cig tavuk gogsu",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171077",
+        "original_name": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Pirinç, Pişmiş",
+      "source_food_id": "tr-common-rice-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Tahıllar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 130,
+      "protein_g": 2.69,
+      "carbs_g": 28.17,
+      "fat_g": 0.28,
+      "fiber_g": 0.4,
+      "sugar_g": 0.05,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş pirinç",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pismis pirinc",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pirinç",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "168878",
+        "original_name": "Rice, white, long-grain, regular, enriched, cooked",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Pirinç, Çiğ",
+      "source_food_id": "tr-common-rice-raw",
+      "source_data_type": "curated_generic",
+      "category": "Tahıllar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 365,
+      "protein_g": 7.13,
+      "carbs_g": 79.95,
+      "fat_g": 0.66,
+      "fiber_g": 1.3,
+      "sugar_g": 0.12,
+      "sodium_mg": 5,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ pirinç",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "cig pirinc",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "168877",
+        "original_name": "Rice, white, long-grain, regular, raw, enriched",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Makarna, Pişmiş",
+      "source_food_id": "tr-common-pasta-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Tahıllar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 158,
+      "protein_g": 5.8,
+      "carbs_g": 30.86,
+      "fat_g": 0.93,
+      "fiber_g": 1.8,
+      "sugar_g": 0.56,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş makarna",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pismis makarna",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "makarna",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "168928",
+        "original_name": "Pasta, cooked, unenriched, without added salt",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Muz",
+      "source_food_id": "tr-common-banana",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 89,
+      "protein_g": 1.09,
+      "carbs_g": 22.84,
+      "fat_g": 0.33,
+      "fiber_g": 2.6,
+      "sugar_g": 12.23,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "muz",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "banana",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "orta",
+          "amount": 1,
+          "unit": "adet",
+          "gram_equivalent": 118,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 100,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "173944",
+        "original_name": "Bananas, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Elma",
+      "source_food_id": "tr-common-apple",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 52,
+      "protein_g": 0.26,
+      "carbs_g": 13.81,
+      "fat_g": 0.17,
+      "fiber_g": 2.4,
+      "sugar_g": 10.39,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "elma",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "apple",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "orta",
+          "amount": 1,
+          "unit": "adet",
+          "gram_equivalent": 182,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 100,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171688",
+        "original_name": "Apples, raw, with skin",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Patates",
+      "source_food_id": "tr-common-potato",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 77,
+      "protein_g": 2.05,
+      "carbs_g": 17.49,
+      "fat_g": 0.09,
+      "fiber_g": 2.1,
+      "sugar_g": 0.82,
+      "sodium_mg": 6,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "patates",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "potato",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "orta",
+          "amount": 1,
+          "unit": "adet",
+          "gram_equivalent": 213,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 100,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170026",
+        "original_name": "Potatoes, flesh and skin, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Zeytinyağı",
+      "source_food_id": "tr-common-olive-oil",
+      "source_data_type": "curated_generic",
+      "category": "Yağlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 884,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 100,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 2,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "zeytinyağı",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "zeytin yağı",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "olive oil",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "yemek kaşığı",
+          "amount": 1,
+          "unit": "yemek kaşığı",
+          "gram_equivalent": 13.5,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 100,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171413",
+        "original_name": "Oil, olive, salad or cooking",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Tereyağı",
+      "source_food_id": "tr-common-butter",
+      "source_data_type": "curated_generic",
+      "category": "Yağlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 717,
+      "protein_g": 0.85,
+      "carbs_g": 0.06,
+      "fat_g": 81.11,
+      "fiber_g": 0,
+      "sugar_g": 0.06,
+      "sodium_mg": 643,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "tereyağı",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "tereyagi",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "butter",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "yemek kaşığı",
+          "amount": 1,
+          "unit": "yemek kaşığı",
+          "gram_equivalent": 14.2,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 100,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "173410",
+        "original_name": "Butter, salted",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Mercimek, Pişmiş",
+      "source_food_id": "tr-common-lentils-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Baklagiller",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 116,
+      "protein_g": 9.02,
+      "carbs_g": 20.13,
+      "fat_g": 0.38,
+      "fiber_g": 7.9,
+      "sugar_g": 1.8,
+      "sodium_mg": 2,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "mercimek",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pişmiş mercimek",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pismis mercimek",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "172421",
+        "original_name": "Lentils, mature seeds, cooked, boiled, without salt",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Nohut, Pişmiş",
+      "source_food_id": "tr-common-chickpeas-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Baklagiller",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 164,
+      "protein_g": 8.86,
+      "carbs_g": 27.42,
+      "fat_g": 2.59,
+      "fiber_g": 7.6,
+      "sugar_g": 4.8,
+      "sodium_mg": 7,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "nohut",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pişmiş nohut",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pismis nohut",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "173757",
+        "original_name": "Chickpeas, mature seeds, cooked, boiled, without salt",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Kuru Fasulye, Pişmiş",
+      "source_food_id": "tr-common-white-beans-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Baklagiller",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 139,
+      "protein_g": 9.73,
+      "carbs_g": 25.09,
+      "fat_g": 0.35,
+      "fiber_g": 6.3,
+      "sugar_g": 0.34,
+      "sodium_mg": 6,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "kuru fasulye",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pişmiş kuru fasulye",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pismis kuru fasulye",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "175203",
+        "original_name": "Beans, white, mature seeds, cooked, boiled, without salt",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 1
+      }
+    },
+    {
+      "canonical_name": "Haşlanmış Yumurta",
+      "source_food_id": "tr-common-boiled-egg",
+      "source_data_type": "curated_generic",
+      "category": "Yumurta",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 155,
+      "protein_g": 12.58,
+      "carbs_g": 1.12,
+      "fat_g": 10.61,
+      "fiber_g": 0,
+      "sugar_g": 1.12,
+      "sodium_mg": 124,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "haşlanmış yumurta",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "boiled egg",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "büyük",
+          "amount": 1,
+          "unit": "adet",
+          "gram_equivalent": 50,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "173424",
+        "original_name": "Egg, whole, cooked, hard-boiled",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Tavuk But, Pişmiş",
+      "source_food_id": "tr-common-chicken-thigh-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Et ve kümes hayvanları",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 179,
+      "protein_g": 24.76,
+      "carbs_g": 0,
+      "fat_g": 8.15,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 106,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş tavuk but",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "tavuk but",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "172388",
+        "original_name": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Hindi Göğsü, Pişmiş",
+      "source_food_id": "tr-common-turkey-breast-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Et ve kümes hayvanları",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 147,
+      "protein_g": 30.13,
+      "carbs_g": 0,
+      "fat_g": 2.08,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 99,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş hindi göğsü",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "hindi göğsü",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171496",
+        "original_name": "Turkey, whole, breast, meat only, cooked, roasted",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Dana Kıyma (%5 Yağ), Çiğ",
+      "source_food_id": "tr-common-ground-beef-95-raw",
+      "source_data_type": "curated_generic",
+      "category": "Et ve kümes hayvanları",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 137,
+      "protein_g": 21.41,
+      "carbs_g": 0,
+      "fat_g": 5,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 66,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ yağsız dana kıyma",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "dana kıyma yüzde 5 yağ",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171790",
+        "original_name": "Beef, ground, 95% lean meat / 5% fat, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Dana Kıyma (%5 Yağ), Pişmiş",
+      "source_food_id": "tr-common-ground-beef-95-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Et ve kümes hayvanları",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 164,
+      "protein_g": 25.8,
+      "carbs_g": 0,
+      "fat_g": 5.94,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 71,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş yağsız dana kıyma",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171792",
+        "original_name": "Beef, ground, 95% lean meat / 5% fat, patty, cooked, pan-broiled",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Somon, Pişmiş",
+      "source_food_id": "tr-common-salmon-atlantic-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Balık",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 206,
+      "protein_g": 22.1,
+      "carbs_g": 0,
+      "fat_g": 12.35,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 61,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş somon",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "somon",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "175168",
+        "original_name": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Ton Balığı, Suda Konserve",
+      "source_food_id": "tr-common-tuna-water-canned",
+      "source_data_type": "curated_generic",
+      "category": "Balık",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 116,
+      "protein_g": 25.51,
+      "carbs_g": 0,
+      "fat_g": 0.82,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 50,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "suda ton balığı",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "konserve ton balığı",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171986",
+        "original_name": "Fish, tuna, light, canned in water, without salt, drained solids",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Levrek, Pişmiş",
+      "source_food_id": "tr-common-sea-bass-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Balık",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 124,
+      "protein_g": 23.63,
+      "carbs_g": 0,
+      "fat_g": 2.56,
+      "fiber_g": 0,
+      "sugar_g": null,
+      "sodium_mg": 87,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş levrek",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "levrek",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "173694",
+        "original_name": "Fish, sea bass, mixed species, cooked, dry heat",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Bulgur, Çiğ",
+      "source_food_id": "tr-common-bulgur-dry",
+      "source_data_type": "curated_generic",
+      "category": "Tahıllar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 342,
+      "protein_g": 12.29,
+      "carbs_g": 75.87,
+      "fat_g": 1.33,
+      "fiber_g": 12.5,
+      "sugar_g": 0.41,
+      "sodium_mg": 17,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ bulgur",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "kuru bulgur",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170688",
+        "original_name": "Bulgur, dry",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Bulgur, Pişmiş",
+      "source_food_id": "tr-common-bulgur-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Tahıllar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 83,
+      "protein_g": 3.08,
+      "carbs_g": 18.58,
+      "fat_g": 0.24,
+      "fiber_g": 4.5,
+      "sugar_g": 0.1,
+      "sodium_mg": 5,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş bulgur",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "bulgur",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170287",
+        "original_name": "Bulgur, cooked",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Makarna, Çiğ",
+      "source_food_id": "tr-common-pasta-dry",
+      "source_data_type": "curated_generic",
+      "category": "Tahıllar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 371,
+      "protein_g": 13.04,
+      "carbs_g": 74.67,
+      "fat_g": 1.51,
+      "fiber_g": 3.2,
+      "sugar_g": 2.67,
+      "sodium_mg": 6,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ makarna",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "kuru makarna",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "168927",
+        "original_name": "Pasta, dry, unenriched",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Yulaf Ezmesi",
+      "source_food_id": "tr-common-oats-dry",
+      "source_data_type": "curated_generic",
+      "category": "Tahıllar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 379,
+      "protein_g": 13.15,
+      "carbs_g": 67.7,
+      "fat_g": 6.52,
+      "fiber_g": 10.1,
+      "sugar_g": 0.99,
+      "sodium_mg": 6,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "yulaf",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "oats",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "173904",
+        "original_name": "Cereals, oats, regular and quick, not fortified, dry",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Beyaz Ekmek",
+      "source_food_id": "tr-common-white-bread",
+      "source_data_type": "curated_generic",
+      "category": "Ekmek",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 266,
+      "protein_g": 8.85,
+      "carbs_g": 49.42,
+      "fat_g": 3.33,
+      "fiber_g": 2.7,
+      "sugar_g": 5.67,
+      "sodium_mg": 490,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "beyaz ekmek",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "ekmek",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "dilim",
+          "amount": 1,
+          "unit": "dilim",
+          "gram_equivalent": 29,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "174924",
+        "original_name": "Bread, white, commercially prepared (includes soft bread crumbs)",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Tam Buğday Ekmeği",
+      "source_food_id": "tr-common-whole-wheat-bread",
+      "source_data_type": "curated_generic",
+      "category": "Ekmek",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 252,
+      "protein_g": 12.45,
+      "carbs_g": 42.71,
+      "fat_g": 3.5,
+      "fiber_g": 6,
+      "sugar_g": 4.34,
+      "sodium_mg": 455,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "tam buğday ekmeği",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "tam tahıllı ekmek",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "dilim",
+          "amount": 1,
+          "unit": "dilim",
+          "gram_equivalent": 32,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "172688",
+        "original_name": "Bread, whole-wheat, commercially prepared",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Patates, Haşlanmış",
+      "source_food_id": "tr-common-potato-boiled",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 87,
+      "protein_g": 1.87,
+      "carbs_g": 20.13,
+      "fat_g": 0.1,
+      "fiber_g": 1.8,
+      "sugar_g": 0.91,
+      "sodium_mg": 4,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "haşlanmış patates",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170438",
+        "original_name": "Potatoes, boiled, cooked in skin, flesh, without salt",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Mercimek, Kuru",
+      "source_food_id": "tr-common-lentils-dry",
+      "source_data_type": "curated_generic",
+      "category": "Baklagiller",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 352,
+      "protein_g": 24.63,
+      "carbs_g": 63.35,
+      "fat_g": 1.06,
+      "fiber_g": 10.7,
+      "sugar_g": 2.03,
+      "sodium_mg": 6,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "kuru mercimek",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "çiğ mercimek",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "172420",
+        "original_name": "Lentils, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Nohut, Kuru",
+      "source_food_id": "tr-common-chickpeas-dry",
+      "source_data_type": "curated_generic",
+      "category": "Baklagiller",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 378,
+      "protein_g": 20.47,
+      "carbs_g": 62.95,
+      "fat_g": 6.04,
+      "fiber_g": 12.2,
+      "sugar_g": 10.7,
+      "sodium_mg": 24,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "kuru nohut",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "çiğ nohut",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "173756",
+        "original_name": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kuru Fasulye, Kuru",
+      "source_food_id": "tr-common-white-beans-dry",
+      "source_data_type": "curated_generic",
+      "category": "Baklagiller",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 333,
+      "protein_g": 23.36,
+      "carbs_g": 60.27,
+      "fat_g": 0.85,
+      "fiber_g": 15.2,
+      "sugar_g": 2.11,
+      "sodium_mg": 16,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "kuru beyaz fasulye",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "çiğ kuru fasulye",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "175202",
+        "original_name": "Beans, white, mature seeds, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kırmızı Fasulye, Pişmiş",
+      "source_food_id": "tr-common-red-kidney-beans-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Baklagiller",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 127,
+      "protein_g": 8.67,
+      "carbs_g": 22.8,
+      "fat_g": 0.5,
+      "fiber_g": 7.4,
+      "sugar_g": 0.32,
+      "sodium_mg": 2,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pişmiş kırmızı fasulye",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 75,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "175194",
+        "original_name": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Domates",
+      "source_food_id": "tr-common-tomato-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 18,
+      "protein_g": 0.88,
+      "carbs_g": 3.89,
+      "fat_g": 0.2,
+      "fiber_g": 1.2,
+      "sugar_g": 2.63,
+      "sodium_mg": 5,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ domates",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "tomato",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170457",
+        "original_name": "Tomatoes, red, ripe, raw, year round average",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Salatalık",
+      "source_food_id": "tr-common-cucumber-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 15,
+      "protein_g": 0.65,
+      "carbs_g": 3.63,
+      "fat_g": 0.11,
+      "fiber_g": 0.5,
+      "sugar_g": 1.67,
+      "sodium_mg": 2,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ salatalık",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "cucumber",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "168409",
+        "original_name": "Cucumber, with peel, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Soğan",
+      "source_food_id": "tr-common-onion-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 40,
+      "protein_g": 1.1,
+      "carbs_g": 9.34,
+      "fat_g": 0.1,
+      "fiber_g": 1.7,
+      "sugar_g": 4.24,
+      "sodium_mg": 4,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ soğan",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "onion",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170000",
+        "original_name": "Onions, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Sarımsak",
+      "source_food_id": "tr-common-garlic-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 149,
+      "protein_g": 6.36,
+      "carbs_g": 33.06,
+      "fat_g": 0.5,
+      "fiber_g": 2.1,
+      "sugar_g": 1,
+      "sodium_mg": 17,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ sarımsak",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "garlic",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169230",
+        "original_name": "Garlic, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Havuç",
+      "source_food_id": "tr-common-carrot-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 41,
+      "protein_g": 0.93,
+      "carbs_g": 9.58,
+      "fat_g": 0.24,
+      "fiber_g": 2.8,
+      "sugar_g": 4.74,
+      "sodium_mg": 69,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ havuç",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "carrot",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170393",
+        "original_name": "Carrots, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Brokoli",
+      "source_food_id": "tr-common-broccoli-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 34,
+      "protein_g": 2.82,
+      "carbs_g": 6.64,
+      "fat_g": 0.37,
+      "fiber_g": 2.6,
+      "sugar_g": 1.7,
+      "sodium_mg": 33,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ brokoli",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "broccoli",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170379",
+        "original_name": "Broccoli, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Karnabahar",
+      "source_food_id": "tr-common-cauliflower-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 25,
+      "protein_g": 1.92,
+      "carbs_g": 4.97,
+      "fat_g": 0.28,
+      "fiber_g": 2,
+      "sugar_g": 1.91,
+      "sodium_mg": 30,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ karnabahar",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "cauliflower",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169986",
+        "original_name": "Cauliflower, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Ispanak",
+      "source_food_id": "tr-common-spinach-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 23,
+      "protein_g": 2.86,
+      "carbs_g": 3.63,
+      "fat_g": 0.39,
+      "fiber_g": 2.2,
+      "sugar_g": 0.42,
+      "sodium_mg": 79,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ ıspanak",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "spinach",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "168462",
+        "original_name": "Spinach, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kabak",
+      "source_food_id": "tr-common-zucchini-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 17,
+      "protein_g": 1.21,
+      "carbs_g": 3.11,
+      "fat_g": 0.32,
+      "fiber_g": 1,
+      "sugar_g": 2.5,
+      "sodium_mg": 8,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "sakız kabağı",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "çiğ kabak",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "zucchini",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169291",
+        "original_name": "Squash, summer, zucchini, includes skin, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Patlıcan",
+      "source_food_id": "tr-common-eggplant-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 25,
+      "protein_g": 0.98,
+      "carbs_g": 5.88,
+      "fat_g": 0.18,
+      "fiber_g": 3,
+      "sugar_g": 3.53,
+      "sodium_mg": 2,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ patlıcan",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "eggplant",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169228",
+        "original_name": "Eggplant, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Yeşil Biber",
+      "source_food_id": "tr-common-green-pepper-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 20,
+      "protein_g": 0.86,
+      "carbs_g": 4.64,
+      "fat_g": 0.17,
+      "fiber_g": 1.7,
+      "sugar_g": 2.4,
+      "sodium_mg": 3,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ yeşil biber",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "biber",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170427",
+        "original_name": "Peppers, sweet, green, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Mantar",
+      "source_food_id": "tr-common-mushroom-white-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 22,
+      "protein_g": 3.09,
+      "carbs_g": 3.26,
+      "fat_g": 0.34,
+      "fiber_g": 1,
+      "sugar_g": 1.98,
+      "sodium_mg": 5,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "beyaz mantar",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "çiğ mantar",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "mushroom",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169251",
+        "original_name": "Mushrooms, white, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Marul",
+      "source_food_id": "tr-common-lettuce-green-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 15,
+      "protein_g": 1.36,
+      "carbs_g": 2.87,
+      "fat_g": 0.15,
+      "fiber_g": 1.3,
+      "sugar_g": 0.78,
+      "sodium_mg": 28,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "yeşil marul",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "lettuce",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169249",
+        "original_name": "Lettuce, green leaf, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Bezelye, Çiğ",
+      "source_food_id": "tr-common-peas-green-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 81,
+      "protein_g": 5.42,
+      "carbs_g": 14.45,
+      "fat_g": 0.4,
+      "fiber_g": 5.7,
+      "sugar_g": 5.67,
+      "sodium_mg": 5,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ bezelye",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "bezelye",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170419",
+        "original_name": "Peas, green, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Mısır, Haşlanmış",
+      "source_food_id": "tr-common-corn-yellow-cooked",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 96,
+      "protein_g": 3.41,
+      "carbs_g": 20.98,
+      "fat_g": 1.5,
+      "fiber_g": 2.4,
+      "sugar_g": 4.54,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "haşlanmış mısır",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "mısır",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169999",
+        "original_name": "Corn, sweet, yellow, cooked, boiled, drained, without salt",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Lahana",
+      "source_food_id": "tr-common-cabbage-green-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 25,
+      "protein_g": 1.28,
+      "carbs_g": 5.8,
+      "fat_g": 0.1,
+      "fiber_g": 2.5,
+      "sugar_g": 3.2,
+      "sodium_mg": 18,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "beyaz lahana",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "çiğ lahana",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169975",
+        "original_name": "Cabbage, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Taze Fasulye, Çiğ",
+      "source_food_id": "tr-common-green-beans-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 31,
+      "protein_g": 1.83,
+      "carbs_g": 6.97,
+      "fat_g": 0.22,
+      "fiber_g": 2.7,
+      "sugar_g": 3.26,
+      "sodium_mg": 6,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ taze fasulye",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "taze fasulye",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169961",
+        "original_name": "Beans, snap, green, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Pancar",
+      "source_food_id": "tr-common-beet-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 43,
+      "protein_g": 1.61,
+      "carbs_g": 9.56,
+      "fat_g": 0.17,
+      "fiber_g": 2.8,
+      "sugar_g": 6.76,
+      "sodium_mg": 78,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "kırmızı pancar",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "çiğ pancar",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169145",
+        "original_name": "Beets, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kereviz Sapı",
+      "source_food_id": "tr-common-celery-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 14,
+      "protein_g": 0.69,
+      "carbs_g": 2.97,
+      "fat_g": 0.17,
+      "fiber_g": 1.6,
+      "sugar_g": 1.34,
+      "sodium_mg": 80,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "sap kereviz",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "celery",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 75,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169988",
+        "original_name": "Celery, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Pırasa",
+      "source_food_id": "tr-common-leek-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 61,
+      "protein_g": 1.5,
+      "carbs_g": 14.15,
+      "fat_g": 0.3,
+      "fiber_g": 1.8,
+      "sugar_g": 3.9,
+      "sodium_mg": 20,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ pırasa",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "leek",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169246",
+        "original_name": "Leeks, (bulb and lower leaf-portion), raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Tatlı Patates, Çiğ",
+      "source_food_id": "tr-common-sweet-potato-raw",
+      "source_data_type": "curated_generic",
+      "category": "Sebzeler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 86,
+      "protein_g": 1.57,
+      "carbs_g": 20.12,
+      "fat_g": 0.05,
+      "fiber_g": 3,
+      "sugar_g": 4.18,
+      "sodium_mg": 55,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ tatlı patates",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "sweet potato",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": false,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "168482",
+        "original_name": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Portakal",
+      "source_food_id": "tr-common-orange-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 47,
+      "protein_g": 0.94,
+      "carbs_g": 11.75,
+      "fat_g": 0.12,
+      "fiber_g": 2.4,
+      "sugar_g": 9.35,
+      "sodium_mg": 0,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "orange",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169097",
+        "original_name": "Oranges, raw, all commercial varieties",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Mandalina",
+      "source_food_id": "tr-common-mandarin-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 53,
+      "protein_g": 0.81,
+      "carbs_g": 13.34,
+      "fat_g": 0.31,
+      "fiber_g": 1.8,
+      "sugar_g": 10.58,
+      "sodium_mg": 2,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "tangerine",
+          "language": "en",
+          "source": "manual"
+        },
+        {
+          "alias": "mandarin",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169105",
+        "original_name": "Tangerines, (mandarin oranges), raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Armut",
+      "source_food_id": "tr-common-pear-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 57,
+      "protein_g": 0.36,
+      "carbs_g": 15.23,
+      "fat_g": 0.14,
+      "fiber_g": 3.1,
+      "sugar_g": 9.75,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pear",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [
+        {
+          "label": "orta",
+          "amount": 1,
+          "unit": "adet",
+          "gram_equivalent": 178,
+          "source": "manual"
+        }
+      ],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169118",
+        "original_name": "Pears, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Çilek",
+      "source_food_id": "tr-common-strawberry-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 32,
+      "protein_g": 0.67,
+      "carbs_g": 7.68,
+      "fat_g": 0.3,
+      "fiber_g": 2,
+      "sugar_g": 4.89,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "strawberry",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "167762",
+        "original_name": "Strawberries, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Üzüm",
+      "source_food_id": "tr-common-grapes-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 69,
+      "protein_g": 0.72,
+      "carbs_g": 18.1,
+      "fat_g": 0.16,
+      "fiber_g": 0.9,
+      "sugar_g": 15.48,
+      "sodium_mg": 2,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "kırmızı üzüm",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "yeşil üzüm",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "grapes",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "174683",
+        "original_name": "Grapes, red or green (European type, such as Thompson seedless), raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Şeftali",
+      "source_food_id": "tr-common-peach-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 39,
+      "protein_g": 0.91,
+      "carbs_g": 9.54,
+      "fat_g": 0.25,
+      "fiber_g": 1.5,
+      "sugar_g": 8.39,
+      "sodium_mg": 0,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "peach",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169928",
+        "original_name": "Peaches, yellow, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kayısı",
+      "source_food_id": "tr-common-apricot-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 48,
+      "protein_g": 1.4,
+      "carbs_g": 11.12,
+      "fat_g": 0.39,
+      "fiber_g": 2,
+      "sugar_g": 9.24,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "apricot",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171697",
+        "original_name": "Apricots, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Karpuz",
+      "source_food_id": "tr-common-watermelon-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 30,
+      "protein_g": 0.61,
+      "carbs_g": 7.55,
+      "fat_g": 0.15,
+      "fiber_g": 0.4,
+      "sugar_g": 6.2,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "watermelon",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "167765",
+        "original_name": "Watermelon, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kavun",
+      "source_food_id": "tr-common-cantaloupe-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 34,
+      "protein_g": 0.84,
+      "carbs_g": 8.16,
+      "fat_g": 0.19,
+      "fiber_g": 0.9,
+      "sugar_g": 7.86,
+      "sodium_mg": 16,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "cantaloupe",
+          "language": "en",
+          "source": "manual"
+        },
+        {
+          "alias": "melon",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169092",
+        "original_name": "Melons, cantaloupe, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kivi",
+      "source_food_id": "tr-common-kiwi-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 61,
+      "protein_g": 1.14,
+      "carbs_g": 14.66,
+      "fat_g": 0.52,
+      "fiber_g": 3,
+      "sugar_g": 8.99,
+      "sodium_mg": 3,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "kiwi",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "168153",
+        "original_name": "Kiwifruit, green, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kiraz",
+      "source_food_id": "tr-common-sweet-cherries-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 63,
+      "protein_g": 1.06,
+      "carbs_g": 16.01,
+      "fat_g": 0.2,
+      "fiber_g": 2.1,
+      "sugar_g": 12.82,
+      "sodium_mg": 0,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "tatlı kiraz",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "cherry",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171719",
+        "original_name": "Cherries, sweet, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Ananas",
+      "source_food_id": "tr-common-pineapple-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 50,
+      "protein_g": 0.54,
+      "carbs_g": 13.12,
+      "fat_g": 0.12,
+      "fiber_g": 1.4,
+      "sugar_g": 9.85,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pineapple",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169124",
+        "original_name": "Pineapple, raw, all varieties",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Erik",
+      "source_food_id": "tr-common-plum-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 46,
+      "protein_g": 0.7,
+      "carbs_g": 11.42,
+      "fat_g": 0.28,
+      "fiber_g": 1.4,
+      "sugar_g": 9.92,
+      "sodium_mg": 0,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "plum",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169949",
+        "original_name": "Plums, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Nar",
+      "source_food_id": "tr-common-pomegranate-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 83,
+      "protein_g": 1.67,
+      "carbs_g": 18.7,
+      "fat_g": 1.17,
+      "fiber_g": 4,
+      "sugar_g": 13.67,
+      "sodium_mg": 3,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "pomegranate",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169134",
+        "original_name": "Pomegranates, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Avokado",
+      "source_food_id": "tr-common-avocado-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 160,
+      "protein_g": 2,
+      "carbs_g": 8.53,
+      "fat_g": 14.66,
+      "fiber_g": 6.7,
+      "sugar_g": 0.66,
+      "sodium_mg": 7,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "avocado",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171705",
+        "original_name": "Avocados, raw, all commercial varieties",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Yaban Mersini",
+      "source_food_id": "tr-common-blueberry-raw",
+      "source_data_type": "curated_generic",
+      "category": "Meyveler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 57,
+      "protein_g": 0.74,
+      "carbs_g": 14.49,
+      "fat_g": 0.33,
+      "fiber_g": 2.4,
+      "sugar_g": 9.96,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "blueberry",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171711",
+        "original_name": "Blueberries, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Badem",
+      "source_food_id": "tr-common-almonds",
+      "source_data_type": "curated_generic",
+      "category": "Kuruyemiş ve tohumlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 579,
+      "protein_g": 21.15,
+      "carbs_g": 21.55,
+      "fat_g": 49.93,
+      "fiber_g": 12.5,
+      "sugar_g": 4.35,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "almond",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170567",
+        "original_name": "Nuts, almonds",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Ceviz",
+      "source_food_id": "tr-common-walnuts-english",
+      "source_data_type": "curated_generic",
+      "category": "Kuruyemiş ve tohumlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 654,
+      "protein_g": 15.23,
+      "carbs_g": 13.71,
+      "fat_g": 65.21,
+      "fiber_g": 6.7,
+      "sugar_g": 2.61,
+      "sodium_mg": 2,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "walnut",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170187",
+        "original_name": "Nuts, walnuts, english",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Fındık",
+      "source_food_id": "tr-common-hazelnuts",
+      "source_data_type": "curated_generic",
+      "category": "Kuruyemiş ve tohumlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 628,
+      "protein_g": 14.95,
+      "carbs_g": 16.7,
+      "fat_g": 60.75,
+      "fiber_g": 9.7,
+      "sugar_g": 4.34,
+      "sodium_mg": 0,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "hazelnut",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170581",
+        "original_name": "Nuts, hazelnuts or filberts",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Yer Fıstığı, Çiğ",
+      "source_food_id": "tr-common-peanuts-raw",
+      "source_data_type": "curated_generic",
+      "category": "Kuruyemiş ve tohumlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 567,
+      "protein_g": 25.8,
+      "carbs_g": 16.13,
+      "fat_g": 49.24,
+      "fiber_g": 8.5,
+      "sugar_g": 4.72,
+      "sodium_mg": 18,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ yer fıstığı",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "peanut",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "172430",
+        "original_name": "Peanuts, all types, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Antep Fıstığı, Çiğ",
+      "source_food_id": "tr-common-pistachios-raw",
+      "source_data_type": "curated_generic",
+      "category": "Kuruyemiş ve tohumlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 560,
+      "protein_g": 20.16,
+      "carbs_g": 27.17,
+      "fat_g": 45.32,
+      "fiber_g": 10.6,
+      "sugar_g": 7.66,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ antep fıstığı",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "pistachio",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170184",
+        "original_name": "Nuts, pistachio nuts, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kaju, Çiğ",
+      "source_food_id": "tr-common-cashews-raw",
+      "source_data_type": "curated_generic",
+      "category": "Kuruyemiş ve tohumlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 553,
+      "protein_g": 18.22,
+      "carbs_g": 30.19,
+      "fat_g": 43.85,
+      "fiber_g": 3.3,
+      "sugar_g": 5.91,
+      "sodium_mg": 12,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "çiğ kaju",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "cashew",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170162",
+        "original_name": "Nuts, cashew nuts, raw",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Ay Çekirdeği, Tuzsuz",
+      "source_food_id": "tr-common-sunflower-seeds-dried",
+      "source_data_type": "curated_generic",
+      "category": "Kuruyemiş ve tohumlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 584,
+      "protein_g": 20.78,
+      "carbs_g": 20,
+      "fat_g": 51.46,
+      "fiber_g": 8.6,
+      "sugar_g": 2.62,
+      "sodium_mg": 9,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "tuzsuz ay çekirdeği",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "ay çekirdeği",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170562",
+        "original_name": "Seeds, sunflower seed kernels, dried",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Kabak Çekirdeği, Tuzsuz",
+      "source_food_id": "tr-common-pumpkin-seeds-dried",
+      "source_data_type": "curated_generic",
+      "category": "Kuruyemiş ve tohumlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 559,
+      "protein_g": 30.23,
+      "carbs_g": 10.71,
+      "fat_g": 49.05,
+      "fiber_g": 6,
+      "sugar_g": 1.4,
+      "sodium_mg": 7,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "tuzsuz kabak çekirdeği",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "kabak çekirdeği",
+          "language": "tr",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 80,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "170556",
+        "original_name": "Seeds, pumpkin and squash seed kernels, dried",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Ayçiçek Yağı",
+      "source_food_id": "tr-common-sunflower-oil",
+      "source_data_type": "curated_generic",
+      "category": "Yağlar",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 884,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 100,
+      "fiber_g": 0,
+      "sugar_g": 0,
+      "sodium_mg": 0,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "ayçiçek yağı",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "sunflower oil",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171025",
+        "original_name": "Oil, sunflower, linoleic, (approx. 65%)",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Mayonez",
+      "source_food_id": "tr-common-mayonnaise-regular",
+      "source_data_type": "curated_generic",
+      "category": "Soslar ve ek ürünler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 680,
+      "protein_g": 0.96,
+      "carbs_g": 0.57,
+      "fat_g": 74.85,
+      "fiber_g": 0,
+      "sugar_g": 0.57,
+      "sodium_mg": 635,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "mayonnaise",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "171009",
+        "original_name": "Salad dressing, mayonnaise, regular",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Ketçap",
+      "source_food_id": "tr-common-ketchup",
+      "source_data_type": "curated_generic",
+      "category": "Soslar ve ek ürünler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 101,
+      "protein_g": 1.04,
+      "carbs_g": 27.4,
+      "fat_g": 0.1,
+      "fiber_g": 0.3,
+      "sugar_g": 21.27,
+      "sodium_mg": 907,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "ketchup",
+          "language": "en",
+          "source": "manual"
+        },
+        {
+          "alias": "catsup",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "168556",
+        "original_name": "Catsup",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Hardal",
+      "source_food_id": "tr-common-mustard-yellow",
+      "source_data_type": "curated_generic",
+      "category": "Soslar ve ek ürünler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 60,
+      "protein_g": 3.74,
+      "carbs_g": 5.83,
+      "fat_g": 3.34,
+      "fiber_g": 4,
+      "sugar_g": 0.92,
+      "sodium_mg": 1104,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "sarı hardal",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "mustard",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 85,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "172234",
+        "original_name": "Mustard, prepared, yellow",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Bal",
+      "source_food_id": "tr-common-honey",
+      "source_data_type": "curated_generic",
+      "category": "Soslar ve ek ürünler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 304,
+      "protein_g": 0.3,
+      "carbs_g": 82.4,
+      "fat_g": 0,
+      "fiber_g": 0.2,
+      "sugar_g": 82.12,
+      "sodium_mg": 4,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "honey",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169640",
+        "original_name": "Honey",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    },
+    {
+      "canonical_name": "Toz Şeker",
+      "source_food_id": "tr-common-granulated-sugar",
+      "source_data_type": "curated_generic",
+      "category": "Soslar ve ek ürünler",
+      "basis_type": "per_100g",
+      "basis_amount": 100,
+      "basis_unit": "g",
+      "calories": 387,
+      "protein_g": 0,
+      "carbs_g": 99.98,
+      "fat_g": 0,
+      "fiber_g": 0,
+      "sugar_g": 99.8,
+      "sodium_mg": 1,
+      "reliability": "manually_verified",
+      "aliases": [
+        {
+          "alias": "şeker",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "beyaz şeker",
+          "language": "tr",
+          "source": "manual"
+        },
+        {
+          "alias": "sugar",
+          "language": "en",
+          "source": "manual"
+        }
+      ],
+      "portions": [],
+      "source_metadata": {
+        "record_kind": "curated_generic",
+        "default_for_query": true,
+        "search_priority": 90,
+        "reference_provider": "USDA FoodData Central",
+        "reference_id": "169655",
+        "original_name": "Sugars, granulated",
+        "reference_basis": "per 100 g",
+        "license": "CC0 1.0",
+        "curation_version": 2
+      }
+    }
+  ]
+}

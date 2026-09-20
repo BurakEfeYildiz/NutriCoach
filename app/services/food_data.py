@@ -1,25 +1,24 @@
 """Canonical food search, provenance-preserving upsert and deterministic portion math."""
-import re
-import unicodedata
 from decimal import Decimal, ROUND_HALF_UP
 from uuid import uuid4
 
 from fastapi import HTTPException
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import and_, case, delete, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.models.food import FavoriteFood, Food, FoodAlias, FoodPortion
 from app.models.nutrition import Meal, MealItem
 from app.models.user import utc_now
+from app.food_catalog.normalization import normalize_text, search_variants
+from app.food_catalog.quality import stored_or_calculated_quality
 from app.schemas.food import CustomFoodCreate, FoodLogCreate, FoodLogPreview, FoodLogPreviewRequest
 
 REQUIRED = ("calories", "protein_g", "carbs_g", "fat_g")
 
 
 def normalize_term(value: str) -> str:
-    value = value.casefold().translate(str.maketrans({"ı": "i"}))
-    value = "".join(ch for ch in unicodedata.normalize("NFKD", value) if not unicodedata.combining(ch))
-    return re.sub(r"[^a-z0-9]+", " ", value).strip()
+    """Compatibility wrapper around the catalog's canonical normalizer."""
+    return normalize_text(value)
 
 
 def validate_complete(data: dict) -> None:
@@ -45,18 +44,95 @@ def owned_food(session: Session, user_id: str, food_id: str) -> Food:
 
 
 def search_foods(session: Session, user_id: str, query: str, limit: int = 20) -> list[Food]:
-    needle = normalize_term(query)
-    if not needle:
+    needles = search_variants(query)
+    if not needles:
         return []
-    alias_ids = select(FoodAlias.food_id).where(FoodAlias.normalized_alias.like(f"%{needle}%"))
+    needle = needles[-1]
+    variant_matches = []
+    for variant in needles:
+        token_matches = []
+        for token in variant.split():
+            alias_ids = select(FoodAlias.food_id).where(FoodAlias.normalized_alias.like(f"%{token}%"))
+            token_matches.append(or_(
+                Food.normalized_name.like(f"%{token}%"),
+                func.lower(Food.brand).like(f"%{token}%"),
+                Food.id.in_(alias_ids),
+            ))
+        if token_matches:
+            variant_matches.append(and_(*token_matches))
     stmt = food_read_query().where(
-        visible_food_query(user_id), or_(Food.normalized_name.like(f"%{needle}%"), func.lower(Food.brand).like(f"%{needle}%"), Food.id.in_(alias_ids))
-    ).limit(min(limit * 3, 60))
+        visible_food_query(user_id), or_(*variant_matches)
+    ).order_by(
+        case((Food.normalized_name == needle, 0), else_=1),
+        case((Food.source_data_type == "curated_generic", 0), else_=1),
+        case((Food.source == "starbucks_tr", 0), else_=1),
+    ).limit(min(limit * 5, 100))
     rows = list(session.scalars(stmt).unique())
+    query_tokens = set(needle.split())
+
     def rank(food: Food):
-        alias_exact = any(a.normalized_alias == needle for a in food.aliases)
-        return (0 if food.normalized_name == needle or alias_exact else 1, 0 if food.normalized_name.startswith(needle) else 1, 0 if food.owner_user_id == user_id else 1, len(food.normalized_name))
-    return sorted(rows, key=rank)[:limit]
+        aliases = {alias.normalized_alias for alias in food.aliases}
+        metadata = food.source_metadata if isinstance(food.source_metadata, dict) else {}
+        brand = normalize_term(food.brand or "")
+        searchable = " ".join((food.normalized_name, brand, *aliases))
+        searchable_tokens = set(searchable.split())
+        score = 0
+
+        # User-created exact concepts remain personal and useful.
+        if food.owner_user_id == user_id:
+            score += 1100
+        if food.normalized_name == needle:
+            score += 1000
+        if needle in aliases:
+            score += 300
+
+        # Curated Turkish concepts form the default UX layer. Raw source rows
+        # remain searchable as provenance/reference records below them.
+        if food.source_data_type == "curated_generic" or metadata.get("record_kind") == "curated_generic":
+            score += 1000
+            if metadata.get("default_for_query"):
+                score += 200
+            try:
+                score += max(-100, min(100, int(metadata.get("search_priority", 0))))
+            except (TypeError, ValueError):
+                pass
+
+        if query_tokens and query_tokens.issubset(searchable_tokens):
+            score += 180
+        if food.normalized_name.startswith(needle):
+            score += 100
+
+        # A stated brand is strong intent and should beat generic concepts.
+        brand_tokens = set(brand.split())
+        if brand and brand_tokens and brand_tokens.issubset(query_tokens):
+            score += 1200
+            if needle == brand:
+                score += 100
+
+        if food.reliability == "manually_verified":
+            score += 80
+        elif food.reliability == "government_reference":
+            score += 40
+        elif food.reliability == "crowdsourced_label" and not food.brand:
+            score -= 50
+        if food.source == "starbucks_tr":
+            score += 120
+        if food.source == "usda" and food.source_data_type != "curated_generic":
+            score -= 400
+        if food.source == "open_food_facts":
+            quality = stored_or_calculated_quality(food)
+            score += {"A": 40, "B": 15, "C": -25, "REJECT": -10000}[quality.tier]
+
+        # Deterministic tie breakers: score, exact token coverage, personal
+        # ownership, then concise display names and stable id.
+        missing_tokens = len(query_tokens - searchable_tokens)
+        return (-score, missing_tokens, 0 if food.owner_user_id == user_id else 1, len(food.normalized_name), food.id)
+
+    searchable_rows = [
+        food for food in rows
+        if food.source != "open_food_facts" or stored_or_calculated_quality(food).tier != "REJECT"
+    ]
+    return sorted(searchable_rows, key=rank)[:limit]
 
 
 def upsert_external_food(session: Session, data: dict, aliases: list[str] | None = None, *, commit: bool = True) -> Food:

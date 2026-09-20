@@ -69,6 +69,8 @@ Beslenme endpointleri ve veri sözleşmesi: [Aşama 2 rehberi](docs/phase2.md). 
 
 Ayrıntılar: [Mimari ve geliştirme planı](docs/architecture.md).
 
+Kalıcı USDA/Open Food Facts kataloğunu güvenli dry-run ile hazırlama, yalnızca yerel SQLite'a aktarma, manuel veri seti sözleşmesi ve lisans notları için [Food Catalog rehberine](docs/food-catalog.md) bakın.
+
 
 ## Arayüz geliştirme
 

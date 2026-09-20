@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nutricoach.local/schemas/food-catalog-v1.json",
+  "title": "NutriCoach manually verified food catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "foods"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "foods": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/food"}
+    }
+  },
+  "$defs": {
+    "alias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alias", "source"],
+      "properties": {
+        "alias": {"type": "string", "minLength": 1, "maxLength": 240},
+        "language": {"type": "string", "default": "tr"},
+        "source": {"type": "string", "maxLength": 30}
+      }
+    },
+    "portion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "unit", "source"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "amount": {"type": "number", "exclusiveMinimum": 0, "default": 1},
+        "unit": {"type": "string", "minLength": 1, "maxLength": 40},
+        "gram_equivalent": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "ml_equivalent": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "serving_equivalent": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "source": {"type": "string", "maxLength": 30}
+      },
+      "anyOf": [
+        {"required": ["gram_equivalent"], "properties": {"gram_equivalent": {"type": "number", "exclusiveMinimum": 0}}},
+        {"required": ["ml_equivalent"], "properties": {"ml_equivalent": {"type": "number", "exclusiveMinimum": 0}}},
+        {"required": ["serving_equivalent"], "properties": {"serving_equivalent": {"type": "number", "exclusiveMinimum": 0}}}
+      ]
+    },
+    "food": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_name", "source_food_id", "basis_type", "basis_amount", "basis_unit", "calories", "protein_g", "carbs_g", "fat_g"],
+      "properties": {
+        "canonical_name": {"type": "string", "minLength": 1, "maxLength": 240},
+        "brand": {"type": ["string", "null"]},
+        "source": {"const": "manual"},
+        "source_food_id": {"type": "string", "minLength": 1, "maxLength": 120},
+        "source_data_type": {"type": ["string", "null"]},
+        "category": {"type": ["string", "null"]},
+        "barcode": {"type": ["string", "null"]},
+        "country": {"type": ["string", "null"]},
+        "basis_type": {"enum": ["per_100g", "per_100ml", "per_serving"]},
+        "basis_amount": {"type": "number", "exclusiveMinimum": 0},
+        "basis_unit": {"enum": ["g", "ml", "serving"]},
+        "calories": {"type": ["number", "null"], "minimum": 0},
+        "protein_g": {"type": ["number", "null"], "minimum": 0},
+        "carbs_g": {"type": ["number", "null"], "minimum": 0},
+        "fat_g": {"type": ["number", "null"], "minimum": 0},
+        "fiber_g": {"type": ["number", "null"], "minimum": 0},
+        "sugar_g": {"type": ["number", "null"], "minimum": 0},
+        "sodium_mg": {"type": ["number", "null"], "minimum": 0},
+        "reliability": {"const": "manually_verified"},
+        "source_metadata": {"type": "object"},
+        "aliases": {"type": "array", "items": {"$ref": "#/$defs/alias"}},
+        "portions": {"type": "array", "items": {"$ref": "#/$defs/portion"}}
+      }
+    }
+  }
+}
