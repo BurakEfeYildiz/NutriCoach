@@ -289,10 +289,11 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--primary-soft);
-  color: var(--link);
-  font-weight: 700;
-  font-size: 1.1rem;
+  color: #fff;
+}
+.brand-pick-logo .icon {
+  width: 22px;
+  height: 22px;
 }
 .brand-pick-text {
   display: grid;

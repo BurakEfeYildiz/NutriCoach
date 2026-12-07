@@ -56,8 +56,9 @@ def delete_saved_meal(session: Session, user_id: str, saved_id: str) -> None:
 # ---- Brand menu ------------------------------------------------------------
 
 # Add a chain here once its catalog is in app/data/catalog; it appears in the picker automatically.
-BRANDS = {"starbucks": ("Starbucks", "starbucks_tr")}
-BRAND_SOURCES = {slug: source for slug, (_, source) in BRANDS.items()}
+# slug: (display name, catalog source, kind shown under the name, badge colour)
+BRANDS = {"starbucks": ("Starbucks", "starbucks_tr", "Kahve", "#00704A")}
+BRAND_SOURCES = {slug: brand[1] for slug, brand in BRANDS.items()}
 SIZE_ORDER = {"Short": 0, "Tall": 1, "Grande": 2, "Venti": 3}
 ADD_ON_WORDS = ("şurup", "ekstra", "sos", "köpük")
 _menu_cache: dict[str, tuple[int, list[MenuCategory]]] = {}
@@ -91,10 +92,10 @@ def _product_name(food: Food, meta: dict) -> str:
 def list_brands(session: Session) -> list[BrandRead]:
     """Chains with at least one menu item, most items first."""
     brands = []
-    for slug, (name, source) in BRANDS.items():
+    for slug, (name, source, kind, color) in BRANDS.items():
         count = session.scalar(select(func.count()).select_from(Food).where(Food.source == source, Food.owner_user_id.is_(None))) or 0
         if count:
-            brands.append(BrandRead(slug=slug, name=name, products=count))
+            brands.append(BrandRead(slug=slug, name=name, kind=kind, color=color, products=count))
     return sorted(brands, key=lambda brand: -brand.products)
 
 

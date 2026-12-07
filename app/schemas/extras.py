@@ -49,4 +49,6 @@ class MenuCategory(Schema):
 class BrandRead(Schema):
     slug: str
     name: str
+    kind: str
+    color: str
     products: int

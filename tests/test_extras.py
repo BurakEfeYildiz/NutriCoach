@@ -61,7 +61,7 @@ def test_brand_menu_groups_sizes_and_options(tmp_path):
         assert product["name"] == "Caffe Latte"
         assert [v["size"] for v in product["variants"]] == ["Tall", "Grande", "Venti"]
         assert client.get("/api/v1/me/foods/brands/unknown/menu").status_code == 404
-        assert client.get("/api/v1/me/foods/brands").json() == [{"slug": "starbucks", "name": "Starbucks", "products": 3}]
+        assert client.get("/api/v1/me/foods/brands").json() == [{"slug": "starbucks", "name": "Starbucks", "kind": "Kahve", "color": "#00704A", "products": 3}]
     finally:
         client.__exit__(None, None, None)
 
