@@ -16,6 +16,23 @@
     height: calc(var(--visual-height, 100dvh) - var(--header-height) - var(--tabbar-height) - 24px);
   }
 }
+/* Keyboard open (mobile): chat fills exactly the visible area above the keyboard. */
+.keyboard-open .page-coach .coach-view,
+.page-coach.keyboard-open .coach-view {
+  position: fixed;
+  inset: var(--visual-top, 0) 0 auto 0;
+  height: var(--visual-height, 100dvh);
+  z-index: 40;
+  background: var(--bg);
+  padding-top: env(safe-area-inset-top);
+}
+.keyboard-open .page-coach .tabbar,
+.keyboard-open .page-coach .app-header {
+  visibility: hidden;
+}
+.keyboard-open .page-coach .composer-note {
+  display: none;
+}
 .coach-bar {
   display: flex;
   align-items: center;

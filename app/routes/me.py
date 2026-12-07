@@ -154,7 +154,7 @@ async def analyze_meal_photo(
     elif img.mode != "RGB":
         img = img.convert("RGB")
 
-    max_dim = 1600
+    max_dim = 1280
     if max(img.width, img.height) > max_dim:
         img.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
 

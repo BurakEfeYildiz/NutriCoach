@@ -44,7 +44,7 @@
         <button class="chip" type="button" data-prompt="Protein hedefime nasıl ulaşırım?">Protein</button>
       </div>
       <form class="composer-form" id="chatForm">
-        <input type="file" id="coachPhotoInput" accept="image/jpeg,image/png,image/webp" capture="environment" hidden />
+        <input type="file" id="coachPhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
         <button type="button" class="composer-btn" id="btnCoachPhoto" aria-label="Fotoğraftan öğün ekle">{{ icon('camera') }}</button>
         <label class="sr-only" for="chatInput">Mesajın</label>
         <textarea id="chatInput" class="composer-input" rows="1" placeholder="Koçuna yaz…" required></textarea>
@@ -54,4 +54,4 @@
     </div>
   </div>
 {% endblock %}
-{% block scripts %}<script src="/static/js/coach.js?v=8"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/coach.js?v=9"></script>{% endblock %}

@@ -150,11 +150,13 @@ class GoogleGeminiProvider:
             max_output_tokens=8192,
             response_mime_type='application/json',
             response_json_schema=wire_schema_meal_image(),
+            # Deep thinking on a photo routinely took longer than the request timeout.
+            thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW),
         )
         try:
             with genai.Client(
                 api_key=secret.get_secret_value(), vertexai=False,
-                http_options=types.HttpOptions(timeout=self.settings.gemini_timeout_seconds * 1000,
+                http_options=types.HttpOptions(timeout=max(self.settings.gemini_timeout_seconds, 90) * 1000,
                                               retry_options=types.HttpRetryOptions(attempts=1)),
             ) as client:
                 response = client.models.generate_content(

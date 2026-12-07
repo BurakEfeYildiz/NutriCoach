@@ -28,12 +28,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     sessionStorage.removeItem("nutricoach_coach_draft");
   }
 
-  const updateViewport = () =>
-    document.documentElement.style.setProperty(
-      "--visual-height",
-      `${window.visualViewport?.height || window.innerHeight}px`,
-    );
+  // iOS keeps the layout viewport full height when the keyboard opens and scrolls the page instead.
+  // Pin the chat to the visible area so the composer sits right above the keyboard.
+  const root = document.documentElement;
+  const updateViewport = () => {
+    const vv = window.visualViewport;
+    const height = vv?.height || window.innerHeight;
+    root.style.setProperty("--visual-height", `${height}px`);
+    root.style.setProperty("--visual-top", `${vv?.offsetTop || 0}px`);
+    const keyboardOpen = !!vv && window.innerHeight - height > 120;
+    root.classList.toggle("keyboard-open", keyboardOpen);
+    if (keyboardOpen) document.querySelector(".chat-stream")?.scrollTo({ top: 1e9 });
+  };
   window.visualViewport?.addEventListener("resize", updateViewport);
+  window.visualViewport?.addEventListener("scroll", updateViewport);
   updateViewport();
   // Auto-expand textarea
   chatInput?.addEventListener("input", () => {
