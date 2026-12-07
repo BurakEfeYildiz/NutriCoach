@@ -33,13 +33,31 @@ document.addEventListener("DOMContentLoaded", async () => {
   const root = document.documentElement;
   const updateViewport = () => {
     const vv = window.visualViewport;
-    const height = vv?.height || window.innerHeight;
-    root.style.setProperty("--visual-height", `${height}px`);
+    root.style.setProperty("--visual-height", `${vv?.height || window.innerHeight}px`);
     root.style.setProperty("--visual-top", `${vv?.offsetTop || 0}px`);
-    const keyboardOpen = !!vv && window.innerHeight - height > 120;
-    root.classList.toggle("keyboard-open", keyboardOpen);
-    if (keyboardOpen) document.querySelector(".chat-stream")?.scrollTo({ top: 1e9 });
   };
+  // iOS Safari shrinks innerHeight together with the visual viewport, so a size comparison
+  // cannot detect the keyboard; the composer having focus on a touch screen is the signal.
+  const touchScreen = window.matchMedia("(pointer: coarse)").matches;
+  const setKeyboard = (open) => {
+    root.classList.toggle("keyboard-open", open);
+    updateViewport();
+    if (open) {
+      // The keyboard animates in; re-measure while it settles.
+      [80, 250, 500].forEach((delay) => setTimeout(() => {
+        updateViewport();
+        document.querySelector(".chat-stream")?.scrollTo({ top: 1e9 });
+      }, delay));
+    }
+  };
+  if (touchScreen && chatInput) {
+    chatInput.addEventListener("focus", () => setKeyboard(true));
+    chatInput.addEventListener("blur", () => setKeyboard(false));
+    // Keep focus (and the keyboard layout) while tapping send or a quick prompt, so the tap
+    // is not lost to the layout jumping back mid-press.
+    document.querySelectorAll("#btnSend, .composer-prompts .chip").forEach((button) =>
+      button.addEventListener("pointerdown", (event) => event.preventDefault()));
+  }
   window.visualViewport?.addEventListener("resize", updateViewport);
   window.visualViewport?.addEventListener("scroll", updateViewport);
   updateViewport();

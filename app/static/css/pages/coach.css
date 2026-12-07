@@ -26,6 +26,10 @@
   background: var(--bg);
   padding-top: env(safe-area-inset-top);
 }
+.keyboard-open,
+.keyboard-open body {
+  overflow: hidden;
+}
 .keyboard-open .page-coach .tabbar,
 .keyboard-open .page-coach .app-header {
   visibility: hidden;
