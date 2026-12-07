@@ -1,7 +1,10 @@
 {
   "name": "NutriCoach",
   "short_name": "NutriCoach",
+  "id": "/today",
   "start_url": "/today",
+  "scope": "/",
+  "description": "Beslenme koçun: öğün, kilo ve su takibi.",
   "display": "standalone",
   "theme_color": "#7C6CF2",
   "background_color": "#FAF8FC",
@@ -9,6 +12,7 @@
   "icons": [
     { "src": "/static/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/static/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/static/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "/static/brand/app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

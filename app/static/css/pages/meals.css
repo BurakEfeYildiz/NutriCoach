@@ -252,7 +252,8 @@
 }
 .sheet-quick {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--space-2);
 }
 .sheet-action {
@@ -524,4 +525,107 @@
 }
 .scanner-message {
   font-weight: 600;
+}
+
+/* Saved meals */
+.food-row-delete:hover {
+  color: var(--danger);
+}
+.btn-save-meal.is-saved {
+  color: var(--link);
+}
+.btn-save-meal.is-saved .icon {
+  fill: currentColor;
+}
+
+/* Brand menu */
+.brand-sheet .dialog-header {
+  gap: var(--space-2);
+}
+.brand-sheet .dialog-header .dialog-title {
+  flex: 1;
+}
+.brand-browse {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-3);
+  min-height: 0;
+  flex: 1;
+}
+.brand-row {
+  width: 100%;
+  text-align: left;
+  min-height: 60px;
+}
+.brand-row .food-row-main {
+  flex: 1;
+}
+.brand-row-kcal {
+  display: grid;
+  justify-items: end;
+  line-height: 1.1;
+  padding-right: var(--space-1);
+}
+.brand-row-kcal strong {
+  font-size: var(--fs-card);
+}
+.brand-row-kcal small {
+  color: var(--text-muted);
+  font-size: var(--fs-tiny);
+}
+.brand-detail {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  overflow-y: auto;
+}
+.brand-detail-head {
+  display: grid;
+  gap: 2px;
+}
+.brand-detail-cat {
+  color: var(--text-muted);
+  font-size: var(--fs-label);
+}
+.brand-detail-head h3 {
+  font-size: var(--fs-page);
+  letter-spacing: -0.02em;
+}
+.brand-kcal {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.brand-kcal strong {
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.brand-kcal span {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.brand-kcal small {
+  color: var(--text-muted);
+}
+.brand-sizes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: 100%;
+}
+.brand-sizes button {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  min-height: 52px;
+  line-height: 1.15;
+}
+.brand-sizes button small {
+  font-size: var(--fs-tiny);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.brand-sizes button:disabled {
+  opacity: 0.4;
 }

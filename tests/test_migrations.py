@@ -42,7 +42,7 @@ def test_adopts_phase1_preserves_file_and_rows(tmp_path):
         assert [row[:len(before['user_profiles'][0])] for row in profiles] == before['user_profiles']
     upgrade_database(url)  # Re-running is safe.
     with sqlite3.connect(path) as connection:
-        assert connection.execute('SELECT version_num FROM alembic_version').fetchone() == ('0009',)
+        assert connection.execute('SELECT version_num FROM alembic_version').fetchone() == ('0010',)
         assert connection.execute('PRAGMA foreign_key_check').fetchall() == []
         assert connection.execute('SELECT calorie_target FROM user_profiles').fetchone() == (2200,)
     with TestClient(create_app(Settings(_env_file=None, database_url=url))) as client:
@@ -56,7 +56,7 @@ def test_fresh_database_and_metadata_match(tmp_path):
     with engine.begin() as connection:
         config = migration_config(); config.attributes['connection'] = connection
         command.check(config)
-        assert {'users', 'user_profiles', 'meals', 'meal_items', 'weight_logs', 'conversations', 'messages', 'ai_requests', 'memories', 'auth_sessions', 'foods', 'food_aliases', 'food_portions', 'favorite_foods', 'daily_steps', 'workouts', 'recipes', 'recipe_ingredients', 'alembic_version'} == set(inspect(connection).get_table_names())
+        assert {'users', 'user_profiles', 'meals', 'meal_items', 'weight_logs', 'conversations', 'messages', 'ai_requests', 'memories', 'auth_sessions', 'foods', 'food_aliases', 'food_portions', 'favorite_foods', 'daily_steps', 'workouts', 'recipes', 'recipe_ingredients', 'water_logs', 'saved_meals', 'alembic_version'} == set(inspect(connection).get_table_names())
         assert set(TABLE_ORDER) == set(inspect(connection).get_table_names()) - {'alembic_version'}
         position = {name: index for index, name in enumerate(TABLE_ORDER)}
         for table in TABLE_ORDER:
@@ -108,7 +108,7 @@ def test_phase2_to_chat_preserves_all_nutrition_rows(tmp_path):
     with sqlite3.connect(backup) as connection:
         assert {table: connection.execute(f'SELECT * FROM {table} ORDER BY 1').fetchall() for table in tables} == before
     with sqlite3.connect(path) as connection:
-        assert connection.execute('SELECT version_num FROM alembic_version').fetchone() == ('0009',)
+        assert connection.execute('SELECT version_num FROM alembic_version').fetchone() == ('0010',)
         assert connection.execute('PRAGMA foreign_key_check').fetchall() == []
 
 

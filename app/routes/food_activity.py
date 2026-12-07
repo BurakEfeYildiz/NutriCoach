@@ -9,7 +9,8 @@ from app.routes.dependencies import Database, require_current_user, verify_csrf
 from app.schemas.activity import ActivityToday, DailyStepsRead, DailyStepsWrite, WorkoutRead, WorkoutWrite
 from app.schemas.food import CustomFoodCreate, ExternalCacheRequest, ExternalFoodCandidate, FoodLogCreate, FoodLogPreview, FoodLogPreviewRequest, FoodRead, FoodSearchResponse
 from app.schemas.nutrition import MealRead
-from app.services import activity, food_data, nutrition
+from app.schemas.extras import MenuCategory, SavedMealRead, SavedMealWrite, WaterRead, WaterWrite
+from app.services import activity, extras, food_data, nutrition
 from app.services.food_providers.open_food_facts import OpenFoodFactsProvider
 
 router = APIRouter(prefix="/me", tags=["food-data", "activity"])
@@ -107,3 +108,34 @@ def remove_workout(workout_id: UUID, user: CurrentUser, session: Database): acti
 
 @router.get("/activity/today", response_model=ActivityToday)
 def get_activity_today(user: CurrentUser, session: Database): return activity.today_summary(session, user)
+
+
+@router.get("/water", response_model=WaterRead)
+def get_water(day: date, user: CurrentUser, session: Database):
+    return extras.get_water(session, user.id, day)
+
+
+@router.put("/water", response_model=WaterRead, dependencies=[CSRF])
+def set_water(data: WaterWrite, user: CurrentUser, session: Database):
+    return extras.set_water(session, user.id, data)
+
+
+@router.get("/saved-meals", response_model=list[SavedMealRead])
+def list_saved_meals(user: CurrentUser, session: Database):
+    return extras.list_saved_meals(session, user.id)
+
+
+@router.post("/saved-meals", response_model=SavedMealRead, status_code=201, dependencies=[CSRF])
+def create_saved_meal(data: SavedMealWrite, user: CurrentUser, session: Database):
+    return extras.create_saved_meal(session, user.id, data)
+
+
+@router.delete("/saved-meals/{saved_id}", status_code=204, dependencies=[CSRF])
+def delete_saved_meal(saved_id: UUID, user: CurrentUser, session: Database):
+    extras.delete_saved_meal(session, user.id, str(saved_id))
+    return Response(status_code=204)
+
+
+@router.get("/foods/brands/{brand}/menu", response_model=list[MenuCategory])
+def brand_menu(brand: str, user: CurrentUser, session: Database):
+    return extras.brand_menu(session, brand)

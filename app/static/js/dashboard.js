@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("todayDate").textContent = ui.formatDate(ui.localDate());
   document.addEventListener("nutricoach:logged", load);
+  setupWater();
   load();
 
   async function load() {
@@ -115,5 +116,43 @@ document.addEventListener("DOMContentLoaded", () => {
     const proteinDone = proteinTarget && Number(daily.totals?.protein_g || 0) >= proteinTarget && consumed <= target * 1.05;
     if (calorieDone) ui.celebrateOnce("Bugünkü hedefini tutturdun!");
     else if (proteinDone) ui.celebrateOnce("Protein hedefine ulaştın!");
+  }
+
+  // ---- Water: one tap per 250 ml glass, saved per local day ----
+  function setupWater() {
+    const box = document.getElementById("waterGlasses");
+    if (!box) return;
+    const day = ui.localDate();
+    let glasses = 0;
+    let target = 8;
+    let saveTimer = null;
+    const render = () => {
+      const shown = Math.max(target, glasses);
+      box.replaceChildren(...Array.from({ length: shown }, (_, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `water-glass${i < glasses ? " is-full" : ""}`;
+        button.setAttribute("aria-label", `${i + 1}. bardak`);
+        button.setAttribute("aria-pressed", String(i < glasses));
+        button.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="/static/assets/icons.svg?v=6#droplet"></use></svg>';
+        button.addEventListener("click", () => update(i + 1 === glasses ? i : i + 1));
+        return button;
+      }));
+      document.getElementById("waterTotal").textContent = `${glasses} / ${target} bardak`;
+      document.getElementById("waterLiters").textContent = `${ui.formatNumber(glasses * 0.25, 2)} L`;
+      document.getElementById("waterMinus").disabled = glasses === 0;
+    };
+    const update = (value) => {
+      const reachedTarget = glasses < target && value >= target;
+      glasses = Math.max(0, Math.min(40, value));
+      render();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => api.setWater(day, glasses).catch(() => ui.showToast("Su kaydedilemedi.", "error")), 400);
+      if (reachedTarget) ui.showToast("Günlük su hedefine ulaştın. Harika!", "success");
+    };
+    document.getElementById("waterPlus").addEventListener("click", () => update(glasses + 1));
+    document.getElementById("waterMinus").addEventListener("click", () => update(glasses - 1));
+    render();
+    api.getWater(day).then((data) => { glasses = data.glasses; target = data.target || 8; render(); }).catch(() => {});
   }
 });

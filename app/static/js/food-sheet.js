@@ -75,12 +75,12 @@ const foodSheet = (() => {
         : `<span class="food-row-note">Makro bilgisi eksik</span>`;
       row.innerHTML = `
         <button type="button" class="food-row-main" ${disabled ? "disabled" : ""}>
-          <span class="food-row-name">${ui.escapeHtml(food.canonical_name)}</span>
+          <span class="food-row-name">${ui.escapeHtml(ui.capitalize(food.canonical_name))}</span>
           <span class="food-row-meta"><span class="num">${ui.formatCompactNumber(food.calories)} kcal</span> · ${basisLabel(food)}${food.brand ? ` · ${ui.escapeHtml(food.brand)}` : ""}</span>
           ${macros}
         </button>
-        ${external ? "" : `<button type="button" class="food-row-fav" aria-label="Favorilere ekle" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=3#star"></use></svg></button>`}
-        <button type="button" class="btn-round-add food-row-add" aria-label="${ui.escapeHtml(food.canonical_name)} ekle" ${disabled ? "disabled" : ""}><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=3#plus"></use></svg></button>`;
+        ${external ? "" : `<button type="button" class="food-row-fav" aria-label="Favorilere ekle" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=6#star"></use></svg></button>`}
+        <button type="button" class="btn-round-add food-row-add" aria-label="${ui.escapeHtml(food.canonical_name)} ekle" ${disabled ? "disabled" : ""}><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=6#plus"></use></svg></button>`;
       const choose = async () => {
         try {
           selectedFood = external ? await api.cacheExternalFood(food.source_food_id) : food;
@@ -122,10 +122,243 @@ const foodSheet = (() => {
     const box = $("sheetResults");
     box.innerHTML = '<div class="skeleton-card"></div>';
     try {
-      renderFoods(kind === "favorites" ? await api.favoriteFoods() : await api.recentFoods());
+      if (kind === "saved") renderSaved(await api.listSavedMeals());
+      else renderFoods(kind === "favorites" ? await api.favoriteFoods() : await api.recentFoods());
     } catch (error) {
       box.innerHTML = `<div class="empty-state compact"><p>${ui.escapeHtml(error.message || "Liste yüklenemedi.")}</p></div>`;
     }
+  }
+
+  // ---- Saved meals: log a whole meal again with one tap ----
+  const sumKcal = (items) => items.reduce((total, item) => total + Number(item.calories || 0), 0);
+
+  function renderSaved(list) {
+    const box = $("sheetResults");
+    box.replaceChildren();
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-state compact"><p>Henüz kayıtlı öğünün yok. Öğünler sayfasında bir öğünün yanındaki kaydet simgesine dokun.</p></div>';
+      return;
+    }
+    list.forEach((saved) => {
+      const row = document.createElement("div");
+      row.className = "food-row";
+      const names = saved.items.map((item) => ui.capitalize(item.name)).join(", ");
+      row.innerHTML = `
+        <button type="button" class="food-row-main">
+          <span class="food-row-name">${ui.escapeHtml(saved.name)}</span>
+          <span class="food-row-meta"><span class="num">${ui.formatNumber(sumKcal(saved.items))} kcal</span> · ${saved.items.length} yiyecek</span>
+          <span class="food-row-note">${ui.escapeHtml(names)}</span>
+        </button>
+        <button type="button" class="food-row-fav food-row-delete" aria-label="${ui.escapeHtml(saved.name)} kaydını sil"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=6#trash"></use></svg></button>
+        <button type="button" class="btn-round-add food-row-add" aria-label="${ui.escapeHtml(saved.name)} ekle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=6#plus"></use></svg></button>`;
+      const add = async (event) => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+          await api.createMeal({
+            occurred_at: occurredAtFor(state.date),
+            meal_type: state.mealType || guessMealType(),
+            original_description: `Öğün: ${saved.name}`,
+            nutrition_source: "manual",
+            items: saved.items,
+          });
+          $("foodSheet").close();
+          ui.showToast(`${saved.name} eklendi.`, "success");
+          notifyLogged({ mealType: state.mealType });
+        } catch (error) {
+          ui.showToast(error.message || "Eklenemedi.", "error");
+        } finally {
+          button.disabled = false;
+        }
+      };
+      row.querySelector(".food-row-main").addEventListener("click", add);
+      row.querySelector(".food-row-add").addEventListener("click", add);
+      row.querySelector(".food-row-delete").addEventListener("click", async () => {
+        if (!(await ui.confirmDialog("Kayıtlı öğünü sil", `"${saved.name}" kayıtlı öğünlerden kaldırılsın mı? Geçmiş kayıtların etkilenmez.`))) return;
+        try {
+          await api.deleteSavedMeal(saved.id);
+          loadList("saved");
+        } catch (error) {
+          ui.showToast(error.message || "Silinemedi.", "error");
+        }
+      });
+      box.appendChild(row);
+    });
+  }
+
+  // ---- Brand menu (Starbucks): browse like a delivery-app menu, pick size and milk ----
+  const SIZE_LABELS = { Short: "Mini", Tall: "Küçük", Grande: "Orta", Venti: "Büyük" };
+  const DEFAULT_OPTION = "%2 Yağlı Süt";
+  const brand = { menu: null, loading: null, category: null, product: null, size: null, option: null };
+
+  function loadBrandMenu() {
+    if (!brand.loading) {
+      brand.loading = api.brandMenu("starbucks")
+        .then((menu) => { brand.menu = menu || []; return brand.menu; })
+        .catch(() => { brand.loading = null; return []; });
+    }
+    return brand.loading;
+  }
+
+  const sizeLabel = (size) => SIZE_LABELS[size] || size;
+  const sizesOf = (product) => [...new Set(product.variants.map((v) => v.size).filter(Boolean))];
+  const optionsOf = (product) => [...new Set(product.variants.map((v) => v.option).filter(Boolean))];
+
+  function defaultVariant(product) {
+    const sizes = sizesOf(product);
+    const options = optionsOf(product);
+    const size = sizes.includes("Grande") ? "Grande" : sizes.includes("Tall") ? "Tall" : sizes[0] || null;
+    const option = options.includes(DEFAULT_OPTION) ? DEFAULT_OPTION : options[0] || null;
+    return pickVariant(product, size, option);
+  }
+
+  function pickVariant(product, size, option) {
+    const match = (v) => (size == null || v.size === size) && (option == null || v.option === option);
+    return product.variants.find(match)
+      || product.variants.find((v) => size == null || v.size === size)
+      || product.variants[0];
+  }
+
+  function renderBrandCats() {
+    const box = $("brandCats");
+    box.replaceChildren(...brand.menu.map((category) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip";
+      chip.setAttribute("role", "tab");
+      chip.setAttribute("aria-selected", String(category.name === brand.category));
+      chip.textContent = category.name.replace(/®/g, "").replace(/Karişim/g, "Karışım").replace(/Bazli/g, "Bazlı").replace(/Aromali/g, "Aromalı");
+      chip.addEventListener("click", () => {
+        brand.category = category.name;
+        $("brandSearch").value = "";
+        renderBrandCats();
+        renderBrandList();
+      });
+      return chip;
+    }));
+  }
+
+  function renderBrandList() {
+    const box = $("brandList");
+    const query = $("brandSearch").value.trim().toLocaleLowerCase("tr-TR");
+    const rows = [];
+    brand.menu.forEach((category) => {
+      if (!query && category.name !== brand.category) return;
+      category.products.forEach((product) => {
+        if (query && !product.name.toLocaleLowerCase("tr-TR").includes(query)) return;
+        rows.push([category, product]);
+      });
+    });
+    box.replaceChildren();
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty-state compact"><p>Menüde bulamadım. Başka bir adla dene.</p></div>';
+      return;
+    }
+    rows.slice(0, 120).forEach(([category, product]) => {
+      const variant = defaultVariant(product);
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "food-row brand-row";
+      const sizes = sizesOf(product);
+      row.innerHTML = `
+        <span class="food-row-main">
+          <span class="food-row-name">${ui.escapeHtml(product.name)}</span>
+          <span class="food-row-meta">${variant.size ? `${sizeLabel(variant.size)} boy` : "1 adet"}${sizes.length > 1 ? ` · ${sizes.length} boy` : ""}${query ? ` · ${ui.escapeHtml(category.name.replace(/®/g, ""))}` : ""}</span>
+        </span>
+        <span class="brand-row-kcal"><strong class="num">${variant.calories != null ? ui.formatNumber(variant.calories) : "—"}</strong><small>kcal</small></span>`;
+      row.addEventListener("click", () => openBrandProduct(category, product));
+      box.appendChild(row);
+    });
+  }
+
+  function showBrandBrowse() {
+    $("brandDetail").hidden = true;
+    $("brandBrowse").hidden = false;
+    $("brandBack").hidden = true;
+    $("brandSheetTitle").textContent = "Starbucks menüsü";
+  }
+
+  function renderBrandDetail() {
+    const product = brand.product;
+    const variant = pickVariant(product, brand.size, brand.option);
+    brand.size = variant.size;
+    brand.option = variant.option;
+    $("brandKcal").textContent = variant.calories != null ? ui.formatNumber(variant.calories) : "—";
+    $("brandServing").textContent = variant.serving ? `· ${variant.serving}` : "";
+    const sizes = sizesOf(product);
+    $("brandSizeField").hidden = sizes.length < 2;
+    $("brandSizes").replaceChildren(...sizes.map((size) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      const available = product.variants.some((v) => v.size === size && (brand.option == null || v.option === brand.option));
+      button.innerHTML = `<span>${ui.escapeHtml(sizeLabel(size))}</span><small>${ui.escapeHtml(size)}</small>`;
+      button.className = size === brand.size ? "active" : "";
+      button.setAttribute("aria-pressed", String(size === brand.size));
+      button.disabled = !available;
+      button.addEventListener("click", () => { brand.size = size; renderBrandDetail(); });
+      return button;
+    }));
+    const options = [...new Set(product.variants.filter((v) => v.size === brand.size).map((v) => v.option).filter(Boolean))];
+    $("brandOptionField").hidden = options.length < 2;
+    $("brandOption").innerHTML = options.map((o) => `<option${o === brand.option ? " selected" : ""}>${ui.escapeHtml(o)}</option>`).join("");
+    $("brandAdd").disabled = variant.calories == null;
+  }
+
+  function openBrandProduct(category, product) {
+    const variant = defaultVariant(product);
+    brand.product = product;
+    brand.size = variant.size;
+    brand.option = variant.option;
+    $("brandDetailCat").textContent = category.name.replace(/®/g, "");
+    $("brandDetailName").textContent = product.name;
+    $("brandMealType").value = state.mealType || guessMealType();
+    $("brandBrowse").hidden = true;
+    $("brandDetail").hidden = false;
+    $("brandBack").hidden = false;
+    $("brandSheetTitle").textContent = "Starbucks";
+    renderBrandDetail();
+  }
+
+  async function addBrandProduct() {
+    const product = brand.product;
+    const variant = pickVariant(product, brand.size, brand.option);
+    if (!variant || variant.calories == null) return;
+    const details = [variant.size ? sizeLabel(variant.size) : null, variant.option].filter(Boolean).join(", ");
+    const name = `Starbucks ${product.name}${details ? ` (${details})` : ""}`;
+    const button = $("brandAdd");
+    button.disabled = true;
+    try {
+      await api.createMeal({
+        occurred_at: occurredAtFor(state.date),
+        meal_type: $("brandMealType").value,
+        original_description: name,
+        nutrition_source: "manual",
+        items: [{
+          name, quantity: 1, unit: variant.size ? `${sizeLabel(variant.size)} boy` : "adet",
+          calories: Number(variant.calories), protein_g: 0, carbs_g: 0, fat_g: 0, source: "manual",
+          assumptions: "Starbucks Türkiye resmi besin tablosu; yalnızca kalori bilgisi mevcut.",
+        }],
+      });
+      $("brandSheet").close();
+      $("foodSheet").close();
+      ui.showToast(`${product.name} eklendi.`, "success");
+      notifyLogged({ mealType: $("brandMealType").value });
+    } catch (error) {
+      ui.showToast(error.message || "Eklenemedi.", "error");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function openBrandMenu() {
+    const menu = await loadBrandMenu();
+    if (!menu.length) { ui.showToast("Menü şu an yüklenemedi.", "error"); return; }
+    brand.category = brand.category || menu[0].name;
+    $("brandSearch").value = "";
+    showBrandBrowse();
+    renderBrandCats();
+    renderBrandList();
+    $("brandSheet").showModal();
   }
 
   async function search(query) {
@@ -279,6 +512,7 @@ const foodSheet = (() => {
     $("sheetSearchInput").value = "";
     $("foodSheet").showModal();
     loadList("recent");
+    loadBrandMenu().then((menu) => { $("sheetBrandBtn").hidden = !menu.length; });
   }
 
   function closeOnBackdrop(dialog) {
@@ -312,6 +546,13 @@ const foodSheet = (() => {
     $("sheetPhotoBtn").addEventListener("click", () => $("sheetPhotoInput").click());
     $("sheetPhotoInput").addEventListener("change", handlePhoto);
     $("sheetManualBtn").addEventListener("click", openManual);
+    $("sheetBrandBtn").addEventListener("click", openBrandMenu);
+    $("brandBack").addEventListener("click", showBrandBrowse);
+    $("brandAdd").addEventListener("click", addBrandProduct);
+    $("brandOption").addEventListener("change", () => { brand.option = $("brandOption").value; renderBrandDetail(); });
+    $("brandSearchForm").addEventListener("submit", (event) => event.preventDefault());
+    $("brandSearch").addEventListener("input", renderBrandList);
+    document.querySelectorAll("[data-close-brand]").forEach((b) => b.addEventListener("click", () => $("brandSheet").close()));
     $("sheetCustomFoodBtn").addEventListener("click", () => {
       $("customFoodForm").reset();
       $("customFoodName").value = $("sheetSearchInput").value.trim();
@@ -321,7 +562,7 @@ const foodSheet = (() => {
     document.querySelectorAll("[data-close-log]").forEach((b) => b.addEventListener("click", () => $("foodLogSheet").close()));
     document.querySelectorAll("[data-close-manual]").forEach((b) => b.addEventListener("click", () => $("manualMealSheet").close()));
     document.querySelectorAll("[data-close-custom]").forEach((b) => b.addEventListener("click", () => $("customFoodSheet").close()));
-    ["foodSheet", "foodLogSheet", "manualMealSheet", "customFoodSheet"].forEach((id) => closeOnBackdrop($(id)));
+    ["foodSheet", "foodLogSheet", "manualMealSheet", "customFoodSheet", "brandSheet"].forEach((id) => closeOnBackdrop($(id)));
     $("foodLogQuantity").addEventListener("input", refreshPreview);
     $("foodLogMeasure").addEventListener("change", () => {
       const [kind, value] = $("foodLogMeasure").value.split(":");

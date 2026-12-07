@@ -17,11 +17,13 @@
     <div class="sheet-quick">
       <button type="button" class="sheet-action" id="sheetPhotoBtn">{{ icon('camera') }}<span>Fotoğrafla ekle</span></button>
       <button type="button" class="sheet-action" id="sheetManualBtn">{{ icon('edit') }}<span>Elle gir</span></button>
+      <button type="button" class="sheet-action" id="sheetBrandBtn" data-brand="starbucks" hidden>{{ icon('cup') }}<span>Starbucks</span></button>
       <input type="file" id="sheetPhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
     </div>
     <div class="chip-row" role="tablist" aria-label="Liste">
       <button type="button" class="chip" role="tab" data-sheet-list="recent" aria-selected="true">Son kullanılanlar</button>
       <button type="button" class="chip" role="tab" data-sheet-list="favorites" aria-selected="false">{{ icon('star') }} Favoriler</button>
+      <button type="button" class="chip" role="tab" data-sheet-list="saved" aria-selected="false">{{ icon('bookmark') }} Kayıtlı öğünler</button>
     </div>
     <div id="sheetResults" class="food-list" aria-live="polite"></div>
     <div class="sheet-footer">
@@ -95,4 +97,44 @@
     </div>
     <div class="dialog-actions"><button type="submit" class="btn btn-primary">Oluştur</button></div>
   </form>
+</dialog>
+
+<dialog id="brandSheet" class="app-dialog food-sheet brand-sheet" aria-labelledby="brandSheetTitle">
+  <div class="dialog-card">
+    <div class="dialog-header">
+      <button type="button" class="btn btn-ghost btn-icon" id="brandBack" aria-label="Menüye dön" hidden>{{ icon('chevron-left') }}</button>
+      <h2 class="dialog-title" id="brandSheetTitle">Starbucks menüsü</h2>
+      <button type="button" class="dialog-close" data-close-brand aria-label="Kapat">{{ icon('close') }}</button>
+    </div>
+    <div id="brandBrowse" class="brand-browse">
+      <form class="search-field" id="brandSearchForm" role="search">
+        {{ icon('search') }}
+        <label class="sr-only" for="brandSearch">Menüde ara</label>
+        <input class="form-control" id="brandSearch" type="search" autocomplete="off" placeholder="Latte, mocha, cheesecake…" />
+      </form>
+      <div class="chip-row brand-cats" id="brandCats" role="tablist" aria-label="Kategori"></div>
+      <div id="brandList" class="food-list" aria-live="polite"></div>
+    </div>
+    <div id="brandDetail" class="brand-detail" hidden>
+      <div class="brand-detail-head">
+        <span class="brand-detail-cat" id="brandDetailCat"></span>
+        <h3 id="brandDetailName"></h3>
+      </div>
+      <div class="brand-kcal"><strong class="num" id="brandKcal">—</strong><span>kcal</span><small id="brandServing"></small></div>
+      <div class="form-field" id="brandSizeField">
+        <span class="form-label">Boy</span>
+        <div class="segmented brand-sizes" id="brandSizes" role="group" aria-label="Boy"></div>
+      </div>
+      <div class="form-field" id="brandOptionField">
+        <label class="form-label" for="brandOption">Süt / seçenek</label>
+        <select id="brandOption" class="form-control"></select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="brandMealType">Öğün</label>
+        <select id="brandMealType" class="form-control"><option value="breakfast">Kahvaltı</option><option value="lunch">Öğle</option><option value="dinner">Akşam</option><option value="snack">Ara öğün</option><option value="extra">Ekstra</option></select>
+      </div>
+      <p class="form-help">Starbucks Türkiye resmi tablosunda yalnızca kalori bilgisi var; protein, karbonhidrat ve yağ eklenmez.</p>
+      <div class="dialog-actions"><button type="button" class="btn btn-primary btn-block" id="brandAdd">Öğüne ekle</button></div>
+    </div>
+  </div>
 </dialog>

@@ -25,6 +25,8 @@ TABLE_ORDER = [
     "weight_logs",
     "daily_steps",
     "workouts",
+    "water_logs",
+    "saved_meals",
     "recipes",
     "recipe_ingredients",
     "conversations",

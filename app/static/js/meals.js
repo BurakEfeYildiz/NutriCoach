@@ -4,7 +4,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (id) => document.getElementById(id);
   const fmt = (value, decimals = 0) => ui.formatNumber(value, decimals);
-  const ICON = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=3#${name}"></use></svg>`;
+  const SAVED_SOURCES = ["manual", "label", "estimate", "user_corrected", "usda", "open_food_facts", "user", "structured", "ai_estimate", "photo_estimate"];
+  const ICON = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=6#${name}"></use></svg>`;
 
   const today = ui.localDate();
   let selectedDate = today;
@@ -77,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function itemRow(item) {
-    return `<li class="meal-item"><span class="meal-item-name">${ui.escapeHtml(item.name)}</span><span class="meal-item-qty num">${ui.formatCompactNumber(item.quantity)} ${ui.escapeHtml(item.unit)}</span><span class="meal-item-kcal num">${fmt(item.calories)} kcal</span></li>`;
+    return `<li class="meal-item"><span class="meal-item-name">${ui.escapeHtml(ui.capitalize(item.name))}</span><span class="meal-item-qty num">${ui.formatCompactNumber(item.quantity)} ${ui.escapeHtml(item.unit)}</span><span class="meal-item-kcal num">${fmt(item.calories)} kcal</span></li>`;
   }
 
   function mealCard(meal) {
@@ -85,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const totals = meal.totals || {};
     const description = String(meal.original_description || "").trim();
     const title = ui.mealTitle(meal);
-    const showNote = description && !description.startsWith("Tarif: ") && description.localeCompare(title, "tr", { sensitivity: "base" }) !== 0
+    const showNote = description && !/^(Tarif|Öğün): /.test(description) && description.localeCompare(title, "tr", { sensitivity: "base" }) !== 0
       && !(items.length === 1 && description.localeCompare(items[0].name || "", "tr", { sensitivity: "base" }) === 0);
     return `<article class="meal-entry" id="meal-${meal.id}">
       <div class="meal-entry-head">
@@ -94,8 +95,9 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
       ${items.length > 1 ? `<ul class="meal-items">${items.map(itemRow).join("")}</ul>` : items.length === 1 ? `<p class="meal-entry-single num">${ui.formatCompactNumber(items[0].quantity)} ${ui.escapeHtml(items[0].unit)}</p>` : ""}
       <div class="meal-entry-foot">
-        <span class="macro-chips"><span><i class="macro-dot dot-protein"></i>P ${fmt(totals.protein_g || 0)} g</span><span><i class="macro-dot dot-carb"></i>K ${fmt(totals.carbs_g || 0)} g</span><span><i class="macro-dot dot-fat"></i>Y ${fmt(totals.fat_g || 0)} g</span></span>
+        ${(Number(totals.protein_g) || Number(totals.carbs_g) || Number(totals.fat_g) || !Number(totals.calories)) ? `<span class="macro-chips"><span><i class="macro-dot dot-protein"></i>P ${fmt(totals.protein_g || 0)} g</span><span><i class="macro-dot dot-carb"></i>K ${fmt(totals.carbs_g || 0)} g</span><span><i class="macro-dot dot-fat"></i>Y ${fmt(totals.fat_g || 0)} g</span></span>` : `<span class="macro-chips muted">Yalnızca kalori bilgisi</span>`}
         <span class="meal-entry-actions">
+          <button type="button" class="btn btn-ghost btn-icon btn-save-meal" data-id="${meal.id}" aria-label="Öğünü kaydet">${ICON("bookmark")}</button>
           <button type="button" class="btn btn-ghost btn-icon btn-edit-meal" data-id="${meal.id}" aria-label="Öğünü düzenle">${ICON("edit")}</button>
           <button type="button" class="btn btn-danger-ghost btn-icon btn-delete-meal" data-id="${meal.id}" aria-label="Öğünü sil">${ICON("trash")}</button>
         </span>
@@ -128,6 +130,27 @@ document.addEventListener("DOMContentLoaded", () => {
       </section>`;
     }).join("");
 
+    list.querySelectorAll(".btn-save-meal").forEach((button) => button.addEventListener("click", async () => {
+      const meal = meals.find((item) => item.id === button.dataset.id);
+      button.disabled = true;
+      try {
+        await api.saveMeal({
+          name: ui.mealTitle(meal).slice(0, 200),
+          meal_type: meal.meal_type,
+          items: (meal.items || []).map((item) => ({
+            name: item.name, quantity: item.quantity, unit: item.unit, calories: item.calories,
+            protein_g: item.protein_g, carbs_g: item.carbs_g, fat_g: item.fat_g,
+            source: SAVED_SOURCES.includes(item.source) ? item.source : "manual", assumptions: item.assumptions || null,
+          })),
+        });
+        button.classList.add("is-saved");
+        button.setAttribute("aria-label", "Kayıtlı öğünlerde");
+        ui.showToast("Kayıtlı öğünlere eklendi. Yiyecek ekle → Kayıtlı öğünler'den tek dokunuşla tekrar ekleyebilirsin.", "success");
+      } catch (error) {
+        button.disabled = false;
+        ui.showToast(error.message || "Kaydedilemedi.", "error");
+      }
+    }));
     list.querySelectorAll(".btn-edit-meal").forEach((button) => button.addEventListener("click", () => {
       const meal = meals.find((item) => item.id === button.dataset.id);
       ui.openPhotoReviewModal(meal, null, load, meal);

@@ -615,13 +615,19 @@ const ui = (() => {
     { type: "snack", label: "Ara öğün", emoji: "🍎", share: 0.1 },
   ];
 
+  /** First letter upper-cased with Turkish rules (ı/i → I/İ); the rest is left as typed. */
+  function capitalize(text) {
+    const value = String(text || "").trim();
+    return value ? value.charAt(0).toLocaleUpperCase("tr-TR") + value.slice(1) : value;
+  }
+
   /** A short, readable title built from item names; the raw chat sentence is never the title. */
   function mealTitle(meal) {
-    const recipe = String(meal.original_description || "").match(/^Tarif: (.{1,80})$/);
+    const recipe = String(meal.original_description || "").match(/^(?:Tarif|Öğün): (.{1,80})$/);
     if (recipe) return recipe[1];
     const names = (meal.items || []).map((item) => String(item.name || "").trim()).filter(Boolean);
     if (names.length) {
-      const shown = names.slice(0, 2).map((name) => name.charAt(0).toLocaleUpperCase("tr-TR") + name.slice(1));
+      const shown = names.slice(0, 2).map(capitalize);
       return names.length > 2 ? `${shown.join(", ")} +${names.length - 2}` : shown.join(", ");
     }
     const description = String(meal.original_description || "").trim();
@@ -659,6 +665,7 @@ const ui = (() => {
   return {
     MEAL_SLOTS,
     mealTitle,
+    capitalize,
     celebrateOnce,
     setRing,
     escapeHtml,
@@ -679,3 +686,8 @@ const ui = (() => {
     initTheme,
   };
 })();
+
+// Installable app: register the service worker (served from /sw.js for full scope).
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}

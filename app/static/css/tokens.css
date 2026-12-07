@@ -27,6 +27,7 @@
   --protein: #FF8F70;
   --carb: #F7C35F;
   --fat: #5FB8E8;
+  --water: #2BA9A3;
 
   /* States */
   --success: #2FA57A;
@@ -104,6 +105,7 @@
   --protein: #FF9C80;
   --carb: #FAD06F;
   --fat: #74C6F0;
+  --water: #4FD1C9;
 
   --success: #4CC795;
   --success-text: #4CC795;

@@ -251,6 +251,12 @@ const api = (() => {
       });
     },
     async getTodayActivity() { return apiFetch("/me/activity/today"); },
+    async getWater(day) { return apiFetch(`/me/water?day=${encodeURIComponent(day)}`); },
+    async setWater(day, glasses) { return apiFetch("/me/water", { method: "PUT", body: { day, glasses } }); },
+    async listSavedMeals() { return apiFetch("/me/saved-meals"); },
+    async saveMeal(data) { return apiFetch("/me/saved-meals", { method: "POST", body: data }); },
+    async deleteSavedMeal(id) { return apiFetch(`/me/saved-meals/${id}`, { method: "DELETE" }); },
+    async brandMenu(brand) { return apiFetch(`/me/foods/brands/${encodeURIComponent(brand)}/menu`); },
     async putDailySteps(data) { return apiFetch("/me/daily-steps", { method: "PUT", body: data }); },
     async createWorkout(data) { return apiFetch("/me/workouts", { method: "POST", body: data }); },
     async deleteWorkout(id) { return apiFetch(`/me/workouts/${id}`, { method: "DELETE" }); },

@@ -77,10 +77,25 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="waterTitle">
+    <div class="section-head">
+      <h2 id="waterTitle">Su</h2>
+      <span class="water-total num" id="waterTotal">0 / 8 bardak</span>
+    </div>
+    <div class="card water-card">
+      <div class="water-glasses" id="waterGlasses" role="group" aria-label="İçtiğin bardak sayısı"></div>
+      <div class="water-actions">
+        <button type="button" class="btn btn-ghost btn-icon" id="waterMinus" aria-label="Bir bardak çıkar">{{ icon('minus') }}</button>
+        <span class="water-liters num" id="waterLiters">0 L</span>
+        <button type="button" class="btn btn-secondary btn-icon" id="waterPlus" aria-label="Bir bardak ekle">{{ icon('plus') }}</button>
+      </div>
+    </div>
+  </section>
+
   <a class="card coach-note" id="coachNote" href="/coach" hidden>
     <img src="/static/brand/coach-avatar.svg" alt="" width="40" height="40" />
     <span class="coach-note-text"><span class="label">Koçun diyor ki</span><span id="coachNoteText"></span></span>
     {{ icon('chevron-right') }}
   </a>
 {% endblock %}
-{% block scripts %}<script src="/static/js/dashboard.js?v=3"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/dashboard.js?v=6"></script>{% endblock %}
