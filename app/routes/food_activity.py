@@ -9,7 +9,7 @@ from app.routes.dependencies import Database, require_current_user, verify_csrf
 from app.schemas.activity import ActivityToday, DailyStepsRead, DailyStepsWrite, WorkoutRead, WorkoutWrite
 from app.schemas.food import CustomFoodCreate, ExternalCacheRequest, ExternalFoodCandidate, FoodLogCreate, FoodLogPreview, FoodLogPreviewRequest, FoodRead, FoodSearchResponse
 from app.schemas.nutrition import MealRead
-from app.schemas.extras import MenuCategory, SavedMealRead, SavedMealWrite, WaterRead, WaterWrite
+from app.schemas.extras import BrandRead, MenuCategory, SavedMealRead, SavedMealWrite, WaterRead, WaterWrite
 from app.services import activity, extras, food_data, nutrition
 from app.services.food_providers.open_food_facts import OpenFoodFactsProvider
 
@@ -134,6 +134,11 @@ def create_saved_meal(data: SavedMealWrite, user: CurrentUser, session: Database
 def delete_saved_meal(saved_id: UUID, user: CurrentUser, session: Database):
     extras.delete_saved_meal(session, user.id, str(saved_id))
     return Response(status_code=204)
+
+
+@router.get("/foods/brands", response_model=list[BrandRead])
+def list_brands(user: CurrentUser, session: Database):
+    return extras.list_brands(session)
 
 
 @router.get("/foods/brands/{brand}/menu", response_model=list[MenuCategory])

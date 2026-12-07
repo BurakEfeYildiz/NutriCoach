@@ -44,3 +44,9 @@ class MenuProduct(Schema):
 class MenuCategory(Schema):
     name: str
     products: list[MenuProduct]
+
+
+class BrandRead(Schema):
+    slug: str
+    name: str
+    products: int

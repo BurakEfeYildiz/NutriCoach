@@ -246,6 +246,65 @@
 .food-sheet {
   height: min(92dvh, 760px);
 }
+/* Only the result list may shrink and scroll; header rows keep their height. */
+.food-sheet .dialog-card > * {
+  flex-shrink: 0;
+}
+.food-sheet .dialog-card > .food-list,
+.food-sheet .dialog-card > .brand-browse,
+.food-sheet .dialog-card > .brand-picker {
+  flex: 1 1 auto;
+  flex-shrink: 1;
+  min-height: 0;
+}
+.brand-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-y: auto;
+}
+.brand-pick-list {
+  display: grid;
+  gap: var(--space-2);
+}
+.brand-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+.brand-pick:hover {
+  background: var(--surface-2);
+}
+.brand-pick-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--link);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.brand-pick-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.brand-pick-text small {
+  color: var(--text-muted);
+}
+.brand-picker-more {
+  text-align: center;
+}
 .meal-type-switch {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -262,8 +321,10 @@
   justify-content: center;
   gap: 8px;
   min-height: 48px;
+  padding: 0 var(--space-2);
   border-radius: var(--radius-md);
   background: var(--primary-soft);
+  white-space: nowrap;
   color: var(--link);
   font-weight: 600;
   font-size: var(--fs-label);

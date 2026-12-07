@@ -15,9 +15,9 @@
       <input class="form-control" id="sheetSearchInput" type="search" minlength="2" autocomplete="off" placeholder="Ne yedin? Örn. yumurta, yoğurt" enterkeyhint="search" />
     </form>
     <div class="sheet-quick">
-      <button type="button" class="sheet-action" id="sheetPhotoBtn">{{ icon('camera') }}<span>Fotoğrafla ekle</span></button>
+      <button type="button" class="sheet-action" id="sheetPhotoBtn">{{ icon('camera') }}<span>Fotoğraf</span></button>
       <button type="button" class="sheet-action" id="sheetManualBtn">{{ icon('edit') }}<span>Elle gir</span></button>
-      <button type="button" class="sheet-action" id="sheetBrandBtn" data-brand="starbucks" hidden>{{ icon('cup') }}<span>Starbucks</span></button>
+      <button type="button" class="sheet-action" id="sheetBrandBtn" hidden>{{ icon('cup') }}<span>Mağaza</span></button>
       <input type="file" id="sheetPhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
     </div>
     <div class="chip-row" role="tablist" aria-label="Liste">
@@ -102,15 +102,20 @@
 <dialog id="brandSheet" class="app-dialog food-sheet brand-sheet" aria-labelledby="brandSheetTitle">
   <div class="dialog-card">
     <div class="dialog-header">
-      <button type="button" class="btn btn-ghost btn-icon" id="brandBack" aria-label="Menüye dön" hidden>{{ icon('chevron-left') }}</button>
-      <h2 class="dialog-title" id="brandSheetTitle">Starbucks menüsü</h2>
+      <button type="button" class="btn btn-ghost btn-icon" id="brandBack" aria-label="Geri" hidden>{{ icon('chevron-left') }}</button>
+      <h2 class="dialog-title" id="brandSheetTitle">Mağazalar</h2>
       <button type="button" class="dialog-close" data-close-brand aria-label="Kapat">{{ icon('close') }}</button>
     </div>
-    <div id="brandBrowse" class="brand-browse">
+    <div id="brandPicker" class="brand-picker">
+      <p class="form-help">Bir mağaza seç, menüsündeki ürünlerin kalorisini sipariş vermeden önce gör.</p>
+      <div id="brandPickerList" class="brand-pick-list"></div>
+      <p class="form-help brand-picker-more">Yeni mağazalar eklendikçe burada görünecek.</p>
+    </div>
+    <div id="brandBrowse" class="brand-browse" hidden>
       <form class="search-field" id="brandSearchForm" role="search">
         {{ icon('search') }}
         <label class="sr-only" for="brandSearch">Menüde ara</label>
-        <input class="form-control" id="brandSearch" type="search" autocomplete="off" placeholder="Latte, mocha, cheesecake…" />
+        <input class="form-control" id="brandSearch" type="search" autocomplete="off" placeholder="Menüde ara…" />
       </form>
       <div class="chip-row brand-cats" id="brandCats" role="tablist" aria-label="Kategori"></div>
       <div id="brandList" class="food-list" aria-live="polite"></div>

@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.models.activity import SavedMeal, WaterLog
 from app.models.food import Food
-from app.schemas.extras import MenuCategory, MenuProduct, MenuVariant, SavedMealWrite, WaterRead, WaterWrite
+from app.schemas.extras import BrandRead, MenuCategory, MenuProduct, MenuVariant, SavedMealWrite, WaterRead, WaterWrite
 
 # ---- Water -----------------------------------------------------------------
 
@@ -55,7 +55,9 @@ def delete_saved_meal(session: Session, user_id: str, saved_id: str) -> None:
 
 # ---- Brand menu ------------------------------------------------------------
 
-BRAND_SOURCES = {"starbucks": "starbucks_tr"}
+# Add a chain here once its catalog is in app/data/catalog; it appears in the picker automatically.
+BRANDS = {"starbucks": ("Starbucks", "starbucks_tr")}
+BRAND_SOURCES = {slug: source for slug, (_, source) in BRANDS.items()}
 SIZE_ORDER = {"Short": 0, "Tall": 1, "Grande": 2, "Venti": 3}
 ADD_ON_WORDS = ("şurup", "ekstra", "sos", "köpük")
 _menu_cache: dict[str, tuple[int, list[MenuCategory]]] = {}
@@ -84,6 +86,16 @@ def _product_name(food: Food, meta: dict) -> str:
     name = re.sub(r"\s*\([^()]*şehi?r[^()]*geçerlidir\.?\)", " · bölgesel", name, flags=re.IGNORECASE)
     name = re.sub(r"^Starbucks\s+", "", name.strip())
     return name.strip() or food.canonical_name
+
+
+def list_brands(session: Session) -> list[BrandRead]:
+    """Chains with at least one menu item, most items first."""
+    brands = []
+    for slug, (name, source) in BRANDS.items():
+        count = session.scalar(select(func.count()).select_from(Food).where(Food.source == source, Food.owner_user_id.is_(None))) or 0
+        if count:
+            brands.append(BrandRead(slug=slug, name=name, products=count))
+    return sorted(brands, key=lambda brand: -brand.products)
 
 
 def brand_menu(session: Session, brand: str) -> list[MenuCategory]:

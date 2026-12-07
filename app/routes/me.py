@@ -169,7 +169,17 @@ async def analyze_meal_photo(
             detail="AI sağlayıcısı yapılandırılmamış.",
         )
 
-    provider_result = provider.analyze_meal_image(processed_bytes, "image/jpeg")
+    from fastapi.concurrency import run_in_threadpool
+    from app.services.gemini_service import ProviderError
+    try:
+        provider_result = await run_in_threadpool(provider.analyze_meal_image, processed_bytes, "image/jpeg")
+    except ProviderError as error:
+        messages = {
+            "timeout": "Fotoğraf analizi zaman aşımına uğradı. Yeniden dene.",
+            "rate_limit": "Şu an çok fazla istek var. Biraz bekleyip yeniden dene.",
+        }
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                            detail=messages.get(error.kind, "Fotoğraf analizi şu an yapılamıyor. Biraz sonra yeniden dene.")) from None
 
     try:
         result = MealImageAnalysisResult.model_validate_json(provider_result.text)
