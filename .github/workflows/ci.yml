@@ -32,6 +32,7 @@ jobs:
 
       - name: Check Alembic migration parity
         run: |
+          alembic upgrade head
           alembic check
 
       - name: Run test suite
