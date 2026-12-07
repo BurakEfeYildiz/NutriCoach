@@ -1,10 +1,19 @@
 {% from "components/primitives.html" import icon %}
-{% for route,label in [('today','Bugün'),('meals','Öğünler'),('coach','Koç'),('progress','İlerleme'),('recipes','Tarifler')] %}
+{% if mobile %}
+{% for route,label in [('today','Bugün'),('progress','İlerleme')] %}
   <a
     href="/{{ route }}"
-    class="{{ 'bottom-nav-item' if mobile else 'nav-item' }} {% if active_tab == route %}active{% endif %}"
-    {% if not mobile %}id="nav-{{ route }}"{% endif %}
+    class="bottom-nav-item {% if active_tab == route %}active{% endif %}"
     {% if active_tab == route %}aria-current="page"{% endif %}
     >{{ icon(route, 'nav-icon') }}<span>{{ label }}</span></a
   >
 {% endfor %}
+<button class="bottom-nav-add" id="mobileAddButton" type="button" aria-label="Yeni kayıt ekle" aria-haspopup="dialog">{{ icon('plus', 'nav-icon') }}</button>
+{% for route,label in [('coach','Koç'),('profile','Profil')] %}
+  <a href="/{{ route }}" class="bottom-nav-item {% if active_tab == route %}active{% endif %}" {% if active_tab == route %}aria-current="page"{% endif %}>{{ icon(route, 'nav-icon') }}<span>{{ label }}</span></a>
+{% endfor %}
+{% else %}
+{% for route,label in [('today','Bugün'),('meals','Günlük'),('coach','Koç'),('progress','İlerleme'),('recipes','Tarifler')] %}
+  <a href="/{{ route }}" class="nav-item {% if active_tab == route %}active{% endif %}" id="nav-{{ route }}" {% if active_tab == route %}aria-current="page"{% endif %}>{{ icon(route, 'nav-icon') }}<span>{{ label }}</span></a>
+{% endfor %}
+{% endif %}

@@ -1,28 +1,69 @@
 {% extends "base.html" %}
-{% block title %}Beslenme planım — NutriCoach{% endblock %}
+{% block title %}Profil ve hedefler — NutriCoach{% endblock %}
 {% block content %}
 <div class="view-container profile-view">
-  <header class="page-heading"><span class="eyebrow">SANA GÖRE</span><h1>Beslenme planım</h1><p class="page-description">Vücut bilgilerini ve hedefini güncellediğinde planın deterministik olarak yeniden hesaplanır.</p></header>
-  <section class="card plan-summary-card" aria-labelledby="planTitle">
-    <div class="card-header-flex"><div><span class="hero-label">GÜNCEL PLAN</span><h2 id="planTitle" class="card-headline">Günlük hedeflerin</h2></div><span class="badge" id="planStatus">Yükleniyor</span></div>
-    <div id="planNotice" class="auth-alert hidden" role="status"></div>
-    <div class="metric-grid plan-metrics">
-      <div class="metric-card"><span>Kalori</span><strong id="planCalories">—</strong><small>kcal / gün</small></div><div class="metric-card"><span>Protein</span><strong id="planProtein">—</strong><small>gram / gün</small></div><div class="metric-card"><span>Karbonhidrat</span><strong id="planCarbs">—</strong><small>gram / gün</small></div><div class="metric-card"><span>Yağ</span><strong id="planFat">—</strong><small>gram / gün</small></div>
+  <header class="page-heading">
+    <span class="eyebrow">PROFİL VE HEDEFLER</span>
+    <h1>Planın sana göre.</h1>
+    <p class="page-description">Önce günlük hedefini gör, gerektiğinde hesaplama bilgilerini düzenle.</p>
+  </header>
+
+  <section class="plan-summary" aria-labelledby="planTitle">
+    <div class="plan-summary-head">
+      <div><span class="eyebrow">BESLENME PLANIN</span><h2 id="planTitle">Günlük hedeflerin</h2></div>
+      <span class="badge" id="planStatus">Yükleniyor</span>
     </div>
-    <dl class="plan-details"><div><dt>Güncel kilo</dt><dd id="planWeight">—</dd></div><div><dt>Tahmini günlük harcama</dt><dd id="planExpenditure">—</dd></div><div><dt>Planlanan değişim</dt><dd id="planRate">—</dd></div><div><dt>Planlanan tarih aralığı</dt><dd id="planEta">—</dd></div></dl>
-    <p class="form-help">Enerji harcaması başlangıç tahminidir. Tarih aralığı bir garanti değil, mevcut plana dayalı projeksiyondur.</p>
+    <div id="planNotice" class="auth-alert hidden" role="status"></div>
+    <div class="plan-primary">
+      <div class="plan-calorie"><strong id="planCalories">—</strong><span>kcal / gün</span></div>
+      <div class="plan-goal-copy"><span>Güncel kilo</span><strong id="planWeight">—</strong><small id="planRate">—</small></div>
+    </div>
+    <div class="plan-macros" aria-label="Günlük makro hedefleri">
+      <div class="plan-macro protein"><span>Protein</span><strong id="planProtein">—</strong><small>gram</small></div>
+      <div class="plan-macro carbs"><span>Karbonhidrat</span><strong id="planCarbs">—</strong><small>gram</small></div>
+      <div class="plan-macro fat"><span>Yağ</span><strong id="planFat">—</strong><small>gram</small></div>
+    </div>
+    <dl class="plan-details">
+      <div><dt>Tahmini günlük harcama</dt><dd id="planExpenditure">—</dd></div>
+      <div><dt>Tahmini hedef aralığı</dt><dd id="planEta">—</dd></div>
+    </dl>
+    <p class="form-help">Harcama ve tarih aralığı mevcut plana dayalı tahmindir.</p>
   </section>
-  <section class="card profile-card">
-    <div class="card-header-flex"><div><span class="hero-label">PLAN GİRDİLERİ</span><h2 class="card-headline">Hedefini güncelle</h2></div></div><p id="profileSaveState" class="form-help" role="status">Kaydettiğinde hedeflerin yeniden hesaplanır.</p>
-    <form id="formProfile" class="profile-form">
-      <div class="form-row-3"><div class="form-field"><label class="form-label" for="profBirthDate">Doğum tarihi</label><input type="date" id="profBirthDate" class="form-control" required></div><div class="form-field"><label class="form-label" for="profSex">Fizyolojik cinsiyet</label><select id="profSex" class="form-control" required><option value="female">Kadın</option><option value="male">Erkek</option></select></div><div class="form-field"><label class="form-label" for="profHeight">Boy (cm)</label><input type="number" id="profHeight" class="form-control" min="100" max="250" step="0.1" required></div></div>
-      <div class="form-row-3"><div class="form-field"><label class="form-label" for="profGoal">Hedef</label><select id="profGoal" class="form-control" required><option value="lose">Kilo vermek</option><option value="maintain">Kiloyu korumak</option><option value="gain">Kilo almak</option></select></div><div class="form-field"><label class="form-label" for="profGoalWeight">Hedef kilo (kg)</label><input type="number" id="profGoalWeight" class="form-control" min="25" max="400" step="0.1" required></div><div class="form-field"><label class="form-label" for="profActivityLevel">Günlük hareket</label><select id="profActivityLevel" class="form-control" required><option value="sedentary">Çoğunlukla oturarak</option><option value="light">Hafif hareketli</option><option value="moderate">Orta hareketli</option><option value="active">Çok hareketli</option><option value="very_active">Yoğun fiziksel tempo</option></select></div></div>
-      <div class="form-row-3"><div class="form-field"><label class="form-label" for="profTraining">Antrenman sıklığı</label><select id="profTraining" class="form-control" required><option value="none">Yok</option><option value="one_two">Haftada 1–2</option><option value="three_four">Haftada 3–4</option><option value="five_plus">Haftada 5+</option></select></div><div class="form-field"><label class="form-label" for="profPace">Haftalık hız</label><select id="profPace" class="form-control" required><option value="0.25">Nazik · %0,25</option><option value="0.50">Dengeli · %0,50</option><option value="0.75">Hızlı · %0,75</option><option value="0">Koruma · %0</option></select></div><div class="form-field"><label class="form-label" for="profPregnancy">Hamilelik / emzirme</label><select id="profPregnancy" class="form-control" required><option value="false">Hayır</option><option value="true">Evet</option></select></div></div>
-      <div class="form-actions"><a class="btn btn-secondary" href="/progress">Kilo kayıtlarına git</a><button class="btn btn-primary" id="btnSaveProfile" type="submit">Planı yeniden hesapla</button></div>
-    </form>
-  </section>
-  <section class="card dietary-card" aria-labelledby="dietaryTitle"><div class="card-header-flex"><div><span class="eyebrow">BESLENME TERCİHLERİ</span><h2 class="card-headline" id="dietaryTitle">Hariç tuttukların</h2></div><a href="/recipes" class="link-subtle">Tarif önerilerine git {{ icon('arrow') }}</a></div><p class="section-description">Alerji, intolerans veya tüketmediğin yiyecekleri tarif önerilerinden çıkarmak için kaydet.</p><form id="profileDietaryForm" class="dietary-form"><label class="form-label" for="profileDietaryExclusions">Hariç tutulacak yiyecekler</label><input id="profileDietaryExclusions" class="form-control" type="text" placeholder="Örn: süt, badem" maxlength="800"><button class="btn btn-secondary" type="submit">Tercihleri kaydet</button></form></section>
-  <section class="card memories-card"><div class="card-header-flex"><div><span class="hero-label">KOÇUNUN HAFIZASI</span><h2 class="card-headline">Koçunun hatırladıkları</h2></div><span class="badge" id="memoryCountBadge">0 kayıt</span></div><p class="section-description">Sohbetlerde belirttiğin kalıcı yemek tercihleri, sevmediklerin ve pratik kısıtların. İstediğin kaydı kaldırabilirsin.</p><div class="memories-list" id="memoriesList"><div class="skeleton-card"></div></div></section>
+
+  <details class="profile-editor" id="profileEditor">
+    <summary><span><strong>Planı düzenle</strong><small>Vücut bilgileri, hedef ve aktivite</small></span><span aria-hidden="true">＋</span></summary>
+    <div class="profile-editor-body">
+      <p id="profileSaveState" class="form-help" role="status">Kaydettiğinde hedeflerin yeniden hesaplanır.</p>
+      <form id="formProfile" class="profile-form">
+        <fieldset class="profile-form-section"><legend>Vücut bilgilerin</legend><div class="form-row-3">
+          <div class="form-field"><label class="form-label" for="profBirthDate">Doğum tarihi</label><input type="date" id="profBirthDate" class="form-control" required></div>
+          <div class="form-field"><label class="form-label" for="profSex">Fizyolojik cinsiyet</label><select id="profSex" class="form-control" required><option value="female">Kadın</option><option value="male">Erkek</option></select></div>
+          <div class="form-field"><label class="form-label" for="profHeight">Boy (cm)</label><input type="number" id="profHeight" class="form-control" min="100" max="250" step="0.1" required></div>
+        </div></fieldset>
+        <fieldset class="profile-form-section"><legend>Hedefin</legend><div class="form-row-3">
+          <div class="form-field"><label class="form-label" for="profGoal">Hedef</label><select id="profGoal" class="form-control" required><option value="lose">Kilo vermek</option><option value="maintain">Kiloyu korumak</option><option value="gain">Kilo almak</option></select></div>
+          <div class="form-field"><label class="form-label" for="profGoalWeight">Hedef kilo (kg)</label><input type="number" id="profGoalWeight" class="form-control" min="25" max="400" step="0.1" required></div>
+          <div class="form-field"><label class="form-label" for="profPace">Haftalık hız</label><select id="profPace" class="form-control" required><option value="0.25">Nazik · %0,25</option><option value="0.50">Dengeli · %0,50</option><option value="0.75">Hızlı · %0,75</option><option value="0">Koruma · %0</option></select></div>
+        </div></fieldset>
+        <fieldset class="profile-form-section"><legend>Aktivite ve özel durum</legend><div class="form-row-3">
+          <div class="form-field"><label class="form-label" for="profActivityLevel">Günlük hareket</label><select id="profActivityLevel" class="form-control" required><option value="sedentary">Çoğunlukla oturarak</option><option value="light">Hafif hareketli</option><option value="moderate">Orta hareketli</option><option value="active">Çok hareketli</option><option value="very_active">Yoğun fiziksel tempo</option></select></div>
+          <div class="form-field"><label class="form-label" for="profTraining">Antrenman sıklığı</label><select id="profTraining" class="form-control" required><option value="none">Yok</option><option value="one_two">Haftada 1–2</option><option value="three_four">Haftada 3–4</option><option value="five_plus">Haftada 5+</option></select></div>
+          <div class="form-field"><label class="form-label" for="profPregnancy">Hamilelik / emzirme</label><select id="profPregnancy" class="form-control" required><option value="false">Hayır</option><option value="true">Evet</option></select></div>
+        </div></fieldset>
+        <div class="form-actions"><a class="btn btn-secondary" href="/progress">Kilo kayıtları</a><button class="btn btn-primary" id="btnSaveProfile" type="submit">Planı hesapla</button></div>
+      </form>
+    </div>
+  </details>
+
+  <div class="profile-secondary-grid">
+    <section class="preference-panel" id="dietaryPreferences" aria-labelledby="dietaryTitle">
+      <div><span class="eyebrow">BESLENME TERCİHLERİ</span><h2 id="dietaryTitle">Hariç tuttukların</h2><p class="section-description">Tariflerde görmek istemediğin yiyecekleri virgülle ayır.</p></div>
+      <form id="profileDietaryForm" class="dietary-form"><label class="sr-only" for="profileDietaryExclusions">Hariç tutulacak yiyecekler</label><input id="profileDietaryExclusions" class="form-control" type="text" placeholder="Süt, badem…" maxlength="800"><button class="btn btn-secondary" type="submit">Kaydet</button></form>
+      <a href="/recipes" class="link-subtle">Tariflere git {{ icon('arrow') }}</a>
+    </section>
+    <section class="memory-panel"><div class="card-header-flex"><div><span class="eyebrow">KOÇ HAFIZASI</span><h2>Hatırladıkları</h2></div><span class="badge" id="memoryCountBadge">0 kayıt</span></div><p class="section-description">Koçla paylaştığın kalıcı tercih ve kısıtlar.</p><div class="memories-list" id="memoriesList"><div class="skeleton-card"></div></div></section>
+  </div>
+  <nav class="profile-footer-links" aria-label="Profil bağlantıları"><a href="/account">Hesap ve görünüm ayarları {{ icon('arrow') }}</a><a href="/recipes">Tarif önerileri {{ icon('arrow') }}</a></nav>
 </div>
 {% endblock %}
-{% block scripts %}<script src="/static/js/profile.js?v=finalqa4"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/profile.js?v=ui-v2"></script>{% endblock %}

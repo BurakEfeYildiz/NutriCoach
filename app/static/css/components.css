@@ -225,10 +225,10 @@ textarea.form-control,
 .memory-item-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
   min-width: 0;
-  box-shadow: var(--shadow-xs);
+  box-shadow: none;
 }
 .card-muted {
   background: var(--color-surface-secondary);
@@ -320,8 +320,8 @@ textarea.form-control,
   max-width: 100%;
 }
 .action-pill {
-  color: var(--color-on-accent);
-  background: var(--color-accent-soft);
+  color: var(--color-ai);
+  background: var(--color-ai-soft);
   align-self: flex-start;
 }
 .action-pill svg {
@@ -426,6 +426,17 @@ textarea.form-control,
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
   flex-shrink: 0;
+}
+.action-sheet { width: min(440px, calc(100% - 24px)); }
+.action-sheet-list { display: grid; gap: var(--space-2); }
+.action-sheet-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); min-height: 68px; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); color: var(--color-text); }
+.action-sheet-item:hover { border-color: var(--color-primary); background: var(--color-accent-soft); }
+.action-sheet-item > .icon:first-child { width: 42px; height: 42px; padding: 10px; border-radius: var(--radius-md); color: var(--color-primary); background: var(--color-accent-soft); }
+.action-sheet-item > span { display: grid; }
+.action-sheet-item small { color: var(--color-text-muted); }
+@media (max-width: 600px) {
+  .action-sheet { width: 100%; max-height: 75dvh; margin: auto 0 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; border-inline: 0; border-bottom: 0; }
+  .action-sheet .dialog-card { padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom)); }
 }
 .modal-photo-dialog {
   width: min(800px, calc(100% - 32px));

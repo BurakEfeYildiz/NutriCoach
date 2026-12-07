@@ -29,8 +29,24 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   let chartWeights = [];
   let chartTrendKg = null;
+  let chartRangeDays = 30;
   setupWeightModal();
+  setupChartRange();
   await loadProgressData();
+
+  function setupChartRange() {
+    document.querySelectorAll("[data-weight-range]").forEach((button) => {
+      button.addEventListener("click", () => {
+        chartRangeDays = button.dataset.weightRange === "all" ? null : Number(button.dataset.weightRange);
+        document.querySelectorAll("[data-weight-range]").forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        renderSvgChart(chartWeights);
+      });
+    });
+  }
 
   async function loadProgressData() {
     weightLogsList.innerHTML = '<div class="skeleton-card"></div>';
@@ -180,10 +196,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     chartPlaceholder.style.display = "none";
     weightSvgChart.style.display = "block";
 
-    // Sort ascending by time
-    const sorted = [...weights].sort(
+    const allSorted = [...weights].sort(
       (a, b) => new Date(a.occurred_at) - new Date(b.occurred_at),
     );
+    const latestTime = new Date(allSorted[allSorted.length - 1].occurred_at).getTime();
+    const cutoff = chartRangeDays == null ? -Infinity : latestTime - chartRangeDays * 86400000;
+    const sorted = allSorted.filter((item) => new Date(item.occurred_at).getTime() >= cutoff);
 
     if (sorted.length === 1) {
       chartPlaceholder.textContent = `Tek ölçüm mevcut: ${ui.formatNumber(sorted[0].weight_kg, 1)} kg. Eğilim için birkaç ölçüm daha gerekli.`;

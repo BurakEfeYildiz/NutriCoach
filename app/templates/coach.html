@@ -7,11 +7,11 @@
     <section class="coach-header-card">
       <div class="coach-avatar" aria-hidden="true">{{ brand(true) }}</div>
       <div class="coach-details">
-        <h1 class="coach-name">Beslenme koçun</h1>
+        <h1 class="coach-name">NutriCoach AI</h1>
         <span class="coach-status-text"
           >Kişisel hedeflerine ve kayıtlarına göre öneriler sunar</span
         >
-        <span class="coach-context-line" id="coachContextLine">Bugünkü bağlam yükleniyor…</span>
+        <span class="coach-context-line" id="coachContextLine">Bugünkü özet hazırlanıyor…</span>
       </div>
     </section>
     <div class="coach-quick-prompts" aria-label="Koça hızlı sorular"><button class="chip" type="button" data-prompt="Bugün beslenmem nasıl gidiyor?">Bugünüm</button><button class="chip" type="button" data-prompt="Bugün ne yemeliyim?">Ne yemeliyim?</button><button class="chip" type="button" data-prompt="Bu haftamı değerlendirir misin?">Haftam</button></div>
@@ -42,10 +42,9 @@
             ></path>
           </svg>
         </div>
-        <h2>Nasıl yardımcı olabilirim?</h2>
+        <h2>Bugün nasıl gidiyor?</h2>
         <p>
-          Bugün yediklerini doğal dilde yazabilir, kalori durumunu sorabilir
-          veya beslenme tavsiyesi alabilirsin.
+          Yediklerini yaz, gününü değerlendir veya bir sonraki öğün için fikir al.
         </p>
         <div class="suggestion-chips">
           <button class="chip" data-prompt="Bugün durumum nasıl?">
@@ -143,5 +142,5 @@
 {% endblock %}
 
 {% block scripts %}
-  <script src="/static/js/coach.js?v=finalqa4"></script>
+  <script src="/static/js/coach.js?v=ui-v2"></script>
 {% endblock %}

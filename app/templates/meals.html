@@ -6,11 +6,9 @@
 {% block content %}
   <div class="view-container meals-view">
     <header class="page-heading">
-      <span class="eyebrow">BESLENME GÜNLÜĞÜN</span>
-      <h1>Öğünlerin, bir arada.</h1>
-      <p class="page-description">
-        Her kayıt, kendini daha iyi tanımak için bir adım.
-      </p>
+      <span class="eyebrow">GÜNLÜK</span>
+      <h1>Ne yediğini kolayca gör.</h1>
+      <p class="page-description">Öğünlerini tara, düzenle veya yeni bir yiyecek ekle.</p>
     </header>
 
     <section class="date-nav-bar">
@@ -59,53 +57,44 @@
       </div>
     </section>
 
-    <section class="card food-picker" aria-labelledby="foodPickerTitle">
-      <div class="card-header-flex">
-        <div><span class="hero-label">YİYECEK EKLE</span><h2 class="card-headline" id="foodPickerTitle">Ne yedin?</h2></div>
-        <button class="btn btn-secondary btn-sm" id="btnNewCustomFood">Kendi yiyeceğini oluştur</button>
-      </div>
-      <div class="food-entry-tabs" aria-label="Kayıt yöntemi">
-        <span class="badge">Yiyecek ara</span>
-        <button class="btn btn-ghost btn-sm" type="button" id="btnFoodPhoto">{{ icon('camera') }} Fotoğrafla analiz et</button>
-        <input type="file" id="foodPhotoInput" accept="image/jpeg,image/png,image/webp" hidden>
-        <a class="btn btn-ghost btn-sm" href="/coach">{{ icon('coach') }} Koça anlat</a>
-      </div>
-      <form class="food-search-row" id="foodSearchForm">
-        <input class="form-control" id="foodSearchInput" minlength="2" placeholder="Yumurta, yoğurt, muz…" aria-label="Yiyecek ara" required>
-        <label class="external-search-toggle"><input type="checkbox" id="includeExternalFood"> Paketli ürünlerde Open Food Facts’i de ara</label>
-        <button class="btn btn-primary" type="submit">Ara</button>
-      </form>
-      <div class="food-shortcuts">
-        <button class="btn btn-ghost btn-sm" data-food-list="recent">Son kullanılanlar</button>
-        <button class="btn btn-ghost btn-sm" data-food-list="favorites">Favoriler</button>
-        <button class="btn btn-ghost btn-sm" data-food-query="yumurta">Hızlı: Yumurta</button>
-        <button class="btn btn-ghost btn-sm" data-food-query="yoğurt">Hızlı: Yoğurt</button>
-        <button class="btn btn-secondary btn-sm" id="btnQuickExtra" type="button">Ekstra kaydet</button>
-      </div>
-      <p class="footnote-text">Genel yiyeceklerde USDA, paketli ürünlerde topluluk etiketi kullanılır. Seçtiğin porsiyonun besin değeri kaydetmeden önce hesaplanır.</p>
-      <div id="foodSearchResults" class="food-results" aria-live="polite"></div>
-    </section>
-
     <section class="meals-action-bar">
-      <h2 class="section-title">Kayıtlı Öğünler</h2>
-      <button class="btn btn-primary" id="btnAddNewMeal">
-        <svg
-          viewBox="0 0 24 24"
-          width="16"
-          height="16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-        >
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
-        <span>Öğün Ekle</span>
-      </button>
+      <h2 class="section-title">Öğünler</h2>
     </section>
 
     <section class="meals-list" id="mealsList">
       <div class="skeleton-card"></div>
+    </section>
+
+    <section class="food-picker" aria-labelledby="foodPickerTitle">
+      <div class="logging-launcher-header"><div><span class="hero-label">HIZLI KAYIT</span><h2 class="card-headline" id="foodPickerTitle">Günlüğe ekle</h2></div></div>
+      <div class="logging-launcher-actions" aria-label="Kayıt yöntemi">
+        <button class="logging-action logging-action-primary" type="button" id="btnOpenFoodSearch" aria-expanded="false" aria-controls="foodSearchPanel">{{ icon('meals') }}<span><strong>Yiyecek ara</strong><small>Katalogdan seç</small></span></button>
+        <button class="logging-action" type="button" id="btnFoodPhoto">{{ icon('camera') }}<span><strong>Fotoğraf</strong><small>Tabağını analiz et</small></span></button>
+        <button class="logging-action" type="button" id="btnAddNewMeal">{{ icon('plus') }}<span><strong>Manuel ekle</strong><small>Değerleri kendin gir</small></span></button>
+        <input type="file" id="foodPhotoInput" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+      <div class="food-search-panel" id="foodSearchPanel" hidden>
+        <form class="food-search-row" id="foodSearchForm">
+          <input class="form-control" id="foodSearchInput" minlength="2" placeholder="Yumurta, yoğurt, muz…" aria-label="Yiyecek ara" required>
+          <button class="btn btn-primary" type="submit">Ara</button>
+        </form>
+        <div class="food-shortcuts" aria-label="Yiyecek kısayolları">
+          <button class="btn btn-ghost btn-sm" data-food-list="recent" type="button">Son kullanılanlar</button>
+          <button class="btn btn-ghost btn-sm" data-food-list="favorites" type="button">Favoriler</button>
+          <button class="btn btn-ghost btn-sm" data-food-query="yumurta" type="button">Yumurta</button>
+          <button class="btn btn-ghost btn-sm" data-food-query="yoğurt" type="button">Yoğurt</button>
+        </div>
+        <details class="food-search-options">
+          <summary>Daha fazla seçenek</summary>
+          <div class="food-search-options-body">
+            <label class="external-search-toggle"><input type="checkbox" id="includeExternalFood"> Paketli ürünleri de ara</label>
+            <button class="btn btn-ghost btn-sm" id="btnQuickExtra" type="button">Ekstra olarak ekle</button>
+            <button class="btn btn-ghost btn-sm" id="btnNewCustomFood" type="button">Kendi yiyeceğini oluştur</button>
+            <a class="btn btn-ghost btn-sm" href="/coach">{{ icon('coach') }} Koça anlat</a>
+          </div>
+        </details>
+        <div id="foodSearchResults" class="food-results" aria-live="polite"></div>
+      </div>
     </section>
   </div>
 
@@ -287,5 +276,5 @@
 {% endblock %}
 
 {% block scripts %}
-  <script src="/static/js/meals.js?v=finalqa4"></script>
+  <script src="/static/js/meals.js?v=ui-v2-polish"></script>
 {% endblock %}

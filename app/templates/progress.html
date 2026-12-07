@@ -4,12 +4,9 @@
 
 {% block content %}
   <div class="view-container progress-view">
-    <header class="page-heading">
-      <span class="eyebrow">KENDİ RİTMİNDE</span>
-      <h1>Değişimi fark et.</h1>
-      <p class="page-description">
-        Tek bir sayıdan fazlası: zaman içindeki yolculuğun.
-      </p>
+    <header class="page-heading progress-heading">
+      <div><span class="eyebrow">İLERLEMEN</span><h1>Ritmini takip et</h1><p class="page-description">Kilo eğilimini, kayıt düzenini ve haftalık beslenmeni birlikte gör.</p></div>
+      <button class="btn btn-primary" id="btnOpenAddWeight">+ Kilo ekle</button>
     </header>
     <section class="card weight-hero-card">
       <div class="card-header-flex">
@@ -17,24 +14,12 @@
           <span class="hero-label">KİLO TAKİBİ</span>
           <h2 class="card-headline">Hedefe doğru</h2>
         </div>
-        <button class="btn btn-primary btn-sm" id="btnOpenAddWeight">
-          <svg
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          >
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-          <span>Kilo Gir</span>
-        </button>
+        <div class="chart-range-filter" role="group" aria-label="Grafik zaman aralığı"><button type="button" data-weight-range="7">7G</button><button type="button" data-weight-range="30" class="active">30G</button><button type="button" data-weight-range="90">90G</button><button type="button" data-weight-range="all">Tümü</button></div>
       </div>
 
       <div class="weight-metrics-row">
         <div class="weight-main-stat">
+          <span class="latest-weight-label">Son ölçüm</span>
           <span class="weight-display-val" id="currentWeightVal">—</span>
           <span class="weight-display-unit">kg</span>
           <span class="trend-pill" id="weightTrendPill">Veri bekleniyor</span>
@@ -42,11 +27,11 @@
 
         <div class="weight-meta-stats">
           <div class="stat-box">
-            <span class="stat-box-label">Kilo eğilimi</span>
+            <span class="stat-box-label" title="Ölçümlerin günlük dalgalanmaları yumuşatılmış hâli">Trend ağırlığı</span>
             <span class="stat-box-val" id="trendWeightVal">—</span>
           </div>
           <div class="stat-box">
-            <span class="stat-box-label">Hedef Kilo</span>
+            <span class="stat-box-label">Hedef kilo</span>
             <span class="stat-box-val" id="goalWeightVal">—</span>
           </div>
           <div class="stat-box">
@@ -54,7 +39,7 @@
             <span class="stat-box-val" id="remainingWeightVal">—</span>
           </div>
           <div class="stat-box">
-            <span class="stat-box-label">Haftalık eğilim değişimi</span>
+            <span class="stat-box-label">Haftalık değişim</span>
             <span class="stat-box-val" id="weightDeltaVal">—</span>
           </div>
         </div>
@@ -108,11 +93,11 @@
 
       <div class="weekly-stats-grid">
         <div class="weekly-stat">
-          <span class="wstat-label">Yeterli Kayıt Günleri Ortalaması</span>
+          <span class="wstat-label">Kayıtlı gün ortalaması</span>
           <span class="wstat-value" id="weeklyAvgCalories">— kcal</span>
         </div>
         <div class="weekly-stat">
-          <span class="wstat-label">Eksik Gün Sayısı</span>
+          <span class="wstat-label">Eksik gün</span>
           <span class="wstat-value" id="weeklyMissingDays">— gün</span>
         </div>
       </div>
@@ -128,7 +113,7 @@
     <section class="card weekly-review-card" aria-labelledby="weeklyReviewTitle"><div class="card-header-flex"><div><span class="eyebrow">SON 7 GÜN</span><h2 class="card-headline" id="weeklyReviewTitle">Haftalık değerlendirme</h2></div><a href="/coach" id="weeklyCoachLink" class="btn btn-secondary btn-sm" data-coach-draft="Bu haftaki beslenme ve kilo eğilimimi değerlendirir misin?">Koçla yorumla</a></div><p id="adaptiveWeekly" class="muted">Değerlendirme yükleniyor…</p><div class="weekly-review-metrics"><div><span>Yeterli kayıt</span><strong id="reviewUsableDays">—</strong></div><div><span>Ortalama enerji</span><strong id="reviewCalories">—</strong></div><div><span>Protein hedefi</span><strong id="reviewProtein">—</strong></div><div><span>Aktivite</span><strong id="reviewActivity">—</strong></div></div><p id="adaptiveTargetSuggestion" class="form-help"></p></section>
 
     <section class="weight-history-section">
-      <h2 class="section-title">Geçmiş Ölçümler</h2>
+      <h2 class="section-title">Geçmiş ölçümler</h2>
       <div class="weight-logs-list" id="weightLogsList">
         <div class="skeleton-card"></div>
       </div>
@@ -142,7 +127,7 @@
   >
     <form method="dialog" class="dialog-card" id="formProgressWeight">
       <div class="dialog-header">
-        <h3 class="dialog-title">Kilo Kaydet</h3>
+        <h3 class="dialog-title">Kilo kaydet</h3>
         <button
           type="button"
           class="dialog-close"
@@ -203,5 +188,5 @@
 {% endblock %}
 
 {% block scripts %}
-  <script src="/static/js/progress.js?v=finalqa4"></script>
+  <script src="/static/js/progress.js?v=ui-v2-polish"></script>
 {% endblock %}

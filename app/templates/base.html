@@ -17,16 +17,12 @@
       <aside class="sidebar" aria-label="Ana menü">
         <a class="sidebar-brand" href="/today" aria-label="NutriCoach ana sayfa"
           >{{ brand() }}</a
-        ><span class="nav-caption">SANA ÖZEL</span>
+        ><span class="nav-caption">MENÜ</span>
         <nav class="sidebar-nav">
           {% set mobile = false %}{% include "components/navigation.html" %}
         </nav>
         <div class="sidebar-bottom">
           <div class="sidebar-secondary-links"><a href="/profile" class="nav-item" {% if active_tab == 'profile' %}aria-current="page"{% endif %}>{{ icon('profile', 'nav-icon') }}<span>Beslenme planım</span></a><a href="/account" class="nav-item" {% if active_tab == 'account' %}aria-current="page"{% endif %}>{{ icon('settings', 'nav-icon') }}<span>Hesap ayarları</span></a></div>
-          <div class="sidebar-note">
-            {{ icon('leaf') }}
-            <p>Küçük adımlar.<br /><strong>Kalıcı alışkanlıklar.</strong></p>
-          </div>
           {{ themes() }}<a class="sidebar-user" href="/account"
             ><span class="user-avatar" id="sidebarAvatar"
               >{{ user.name[0]|upper if user and user.name else 'N' }}</span
@@ -47,11 +43,9 @@
             class="mobile-header-brand"
             aria-label="NutriCoach ana sayfa"
             >{{ brand() }}</a
-          ><span class="topbar-context">Kişisel beslenme alanın</span>
+          ><span class="topbar-context">Bugünün küçük adımları</span>
           <div class="topbar-actions">
-            <span class="topbar-status"
-              ><span class="status-dot"></span>Her gün biraz daha iyi</span
-            ><button
+            <a class="topbar-quick-add" href="/meals?add=search#foodPickerTitle">{{ icon('plus') }} Yiyecek ekle</a><button
               type="button"
               class="btn btn-ghost btn-icon"
               id="mobileThemeToggle"
@@ -75,14 +69,24 @@
       </div>
     </div>
     {% include "components/dialogs.html" %}
+    <dialog id="mobileAddSheet" class="app-dialog action-sheet" aria-labelledby="mobileAddTitle">
+      <div class="dialog-card">
+        <div class="dialog-header"><div><span class="eyebrow">HIZLI KAYIT</span><h2 class="dialog-title" id="mobileAddTitle">Ne eklemek istersin?</h2></div><button class="dialog-close" id="mobileAddClose" type="button" aria-label="Kapat">&times;</button></div>
+        <div class="action-sheet-list">
+          <a class="action-sheet-item" href="/meals?add=search#foodPickerTitle">{{ icon('meals') }}<span><strong>Yiyecek ara</strong><small>Katalogdan porsiyon seç</small></span>{{ icon('arrow') }}</a>
+          <a class="action-sheet-item" href="/meals?add=photo#foodPickerTitle">{{ icon('camera') }}<span><strong>Fotoğrafla ekle</strong><small>Tabağını analiz et</small></span>{{ icon('arrow') }}</a>
+          <a class="action-sheet-item" href="/meals?add=manual#foodPickerTitle">{{ icon('plus') }}<span><strong>Manuel öğün</strong><small>Değerleri kendin gir</small></span>{{ icon('arrow') }}</a>
+        </div>
+      </div>
+    </dialog>
     <div
       id="toastContainer"
       class="toast-container"
       aria-live="polite"
       aria-atomic="false"
     ></div>
-    <script src="/static/js/api.js?v=finalqa4"></script>
-    <script src="/static/js/ui.js?v=finalqa4"></script>
+    <script src="/static/js/api.js?v=ui-v2-polish"></script>
+    <script src="/static/js/ui.js?v=ui-v2-polish"></script>
     {% block scripts %}{% endblock %}
   </body>
 </html>

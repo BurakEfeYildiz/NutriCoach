@@ -1,17 +1,15 @@
 {% extends "base.html" %}{% block title %}Bugün — NutriCoach{% endblock %}{% block content %}
   <div class="view-container dashboard-view">
-    <section class="dashboard-header">
+    <header class="dashboard-header">
       <div class="greeting-content">
-        <p class="eyebrow" id="greetingDate">BUGÜNE BİR BAKIŞ</p>
+        <p class="eyebrow" id="greetingDate">BUGÜN</p>
         <h1 class="greeting-title" id="greetingTitle">Merhaba</h1>
-        <p class="page-description">Küçük seçimler, iyi hissettiren bir gün.</p>
+        <p class="page-description">Günün dengesi bir bakışta.</p>
       </div>
-      <a class="btn btn-primary" href="/meals#foodPickerTitle">{{ icon('plus') }}<span>Yiyecek ekle</span></a>
-    </section>
-    <div class="dashboard-overview">
-      <section class="card nutrition-hero-card" id="nutritionHeroCard">
+    </header>
+    <section class="card nutrition-hero-card" id="nutritionHeroCard">
         <div class="hero-header">
-          <span class="eyebrow">GÜNLÜK ENERJİ</span
+          <span class="eyebrow">GÜNLÜK HEDEF</span
           ><span class="hero-badge" id="heroStatusBadge">Yükleniyor</span>
         </div>
         <div class="hero-body">
@@ -29,16 +27,16 @@
             </svg>
             <div class="calorie-focus">
               <span class="calorie-value" id="calorieValue">—</span
-              ><span class="calorie-unit">kcal tüketildi</span>
+              ><span class="calorie-unit">kcal kaldı</span>
             </div>
           </div>
           <div class="calorie-meta" id="calorieMeta">
             <div class="meta-item">
-              <span class="meta-label">Günlük hedef</span
+              <span class="meta-label">Hedef</span
               ><span class="meta-value" id="calorieTargetVal">—</span>
             </div>
             <div class="meta-item">
-              <span class="meta-label">Kalan enerji</span
+              <span class="meta-label">Tüketilen</span
               ><span class="meta-value" id="calorieRemainingVal">—</span>
             </div>
           </div>
@@ -49,10 +47,9 @@
           </div>
         </div>
         <p class="hero-subtext" id="heroSubtext">Günün kayıtları yükleniyor…</p>
-      </section>
-      <section class="card macros-section">
+      <div class="macros-section">
         <div class="section-header-flex">
-          <h2 class="section-title">Besin dengesi</h2>
+          <h2 class="section-title">Makrolar</h2>
           <span class="muted">Tüketilen / hedef</span>
         </div>
         <div class="macros-grid">
@@ -78,13 +75,7 @@
         <a href="/profile" class="link-subtle"
           >Hedeflerini düzenle {{ icon('arrow') }}</a
         >
-      </section>
-    </div>
-    <section class="card adaptive-summary-card" aria-labelledby="dailyInsightsTitle">
-      <div class="section-header-flex"><div><span class="eyebrow">BUGÜNÜN ODAĞI</span><h2 class="section-title" id="dailyInsightsTitle">Sana özel içgörüler</h2></div><a href="/recipes" class="link-subtle">Tarif önerileri {{ icon('arrow') }}</a></div>
-      <p class="muted" id="loggingQuality">Kayıt durumu yükleniyor…</p>
-      <div id="dailyInsights" class="adaptive-insights" aria-live="polite"><p class="muted">İçgörüler yükleniyor…</p></div>
-      <p class="muted" id="loggingConsistency"></p>
+      </div>
     </section>
     <div class="dashboard-lower">
       <section class="meals-section">
@@ -99,32 +90,26 @@
         </div>
       </section>
       <aside class="dashboard-aside">
-        <section class="card dashboard-quick-actions" aria-labelledby="quickActionsTitle"><span class="eyebrow">HIZLI EYLEMLER</span><h2 class="section-title" id="quickActionsTitle">Kolayca kaydet</h2><div class="quick-action-row"><button class="btn btn-secondary" id="btnQuickAddMeal" type="button">{{ icon('plus') }} Elle öğün ekle</button><a class="btn btn-ghost" href="/progress">{{ icon('progress') }} Hareketi gör</a></div><p class="muted" id="dashboardActivity">Aktivite bilgisi yükleniyor…</p></section>
-        <section class="card scanner-entry">
-          <span class="scanner-entry-icon">{{ icon('camera') }}</span
-          ><span class="eyebrow">FOTOĞRAFLA KEŞFET</span>
-          <h2>Tabağında neler var?</h2>
-          <p>
-            Fotoğrafını yükle, tahmini besin değerlerini birlikte inceleyelim.
-          </p>
+        <section class="coach-insight" aria-labelledby="dailyInsightsTitle">
+          <div class="coach-insight-head"><span class="coach-spark" aria-hidden="true">✦</span><div><span class="eyebrow">NUTRICOACH</span><h2 class="section-title" id="dailyInsightsTitle">Bugünün içgörüsü</h2></div></div>
+          <p class="muted" id="loggingQuality">Kayıt durumu yükleniyor…</p>
+          <div id="dailyInsights" class="adaptive-insights" aria-live="polite"><p class="muted">İçgörüler yükleniyor…</p></div>
+          <p class="sr-only" id="loggingConsistency"></p>
+          <a href="/coach" class="link-subtle">Koça sor {{ icon('arrow') }}</a>
+        </section>
+        <section class="quick-log-panel" aria-labelledby="quickActionsTitle">
+          <h2 class="section-title" id="quickActionsTitle">Hızlı ekle</h2>
+          <div class="quick-log-actions"><a class="quick-log-action" href="/meals?add=search#foodPickerTitle">{{ icon('meals') }}<span>Yiyecek ara</span></a><button class="quick-log-action" id="btnQuickPhotoMeal" type="button">{{ icon('camera') }}<span>Fotoğraf</span></button><button class="quick-log-action" id="btnQuickAddMeal" type="button">{{ icon('plus') }}<span>Manuel</span></button></div>
           <input
             type="file"
             id="dashboardPhotoInput"
             accept="image/jpeg,image/png,image/webp"
             capture="environment"
             hidden
-          /><button class="btn btn-secondary" id="btnQuickPhotoMeal">
-            {{ icon('camera') }}Fotoğraf seç
-          </button>
+          />
+          <p class="muted" id="dashboardActivity">Aktivite bilgisi yükleniyor…</p>
         </section>
-        <a href="/coach" class="card coach-entry"
-          >{{ icon('coach') }}<span
-            ><strong>Birlikte düşünelim.</strong
-            ><span>Beslenme koçuna danış</span></span
-          >{{ icon('arrow') }}</a
-        ><button class="btn btn-ghost weight-quick" id="btnQuickAddWeight">
-          {{ icon('progress') }}Bugünkü kilonu kaydet
-        </button>
+        <div class="dashboard-minor-links"><a href="/recipes">{{ icon('recipes') }} Tarifler</a><button id="btnQuickAddWeight" type="button">{{ icon('progress') }} Kilo kaydet</button></div>
       </aside>
     </div>
   </div>
@@ -302,5 +287,5 @@
 {% endblock %}
 
 {% block scripts %}
-  <script src="/static/js/dashboard.js?v=finalqa4"></script>
+  <script src="/static/js/dashboard.js?v=ui-v2-polish"></script>
 {% endblock %}

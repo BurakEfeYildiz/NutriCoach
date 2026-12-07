@@ -84,13 +84,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const calValEl = document.getElementById("calorieValue");
     const badgeEl = document.getElementById("heroStatusBadge");
     const targetEl = document.getElementById("calorieTargetVal");
-    const remainingEl = document.getElementById("calorieRemainingVal");
+    const consumedEl = document.getElementById("calorieRemainingVal");
     const barEl = document.getElementById("calorieProgressBar");
     const subtextEl = document.getElementById("heroSubtext");
     const ring = document.getElementById("calorieRingFill");
     ring.style.strokeDashoffset = "100";
     ring.style.visibility = daily?.has_records ? "visible" : "hidden";
-    remainingEl.style.color = "";
+    consumedEl.style.color = "";
 
     if (!daily || !daily.has_records) {
       calValEl.textContent = "—";
@@ -100,14 +100,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       targetEl.textContent = profile?.calorie_target
         ? `${ui.formatNumber(profile.calorie_target)} kcal`
         : "Belirlenmedi";
-      remainingEl.textContent = "—";
+      consumedEl.textContent = "—";
       barEl.style.width = "0%";
       subtextEl.textContent = "Henüz bugün için bir öğün kaydetmedin.";
       return;
     }
 
     const consumed = Number(daily.totals?.calories || 0);
-    calValEl.textContent = ui.formatNumber(consumed);
+    consumedEl.textContent = `${ui.formatNumber(consumed)} kcal`;
     badgeEl.textContent = "Aktif";
     badgeEl.style.background = "var(--accent-soft)";
     badgeEl.style.color = "var(--accent-text)";
@@ -123,12 +123,12 @@ document.addEventListener("DOMContentLoaded", async () => {
           : target - consumed;
 
       if (remaining >= 0) {
-        remainingEl.textContent = `${ui.formatNumber(remaining)} kcal`;
-        subtextEl.textContent = profile?.plan_status === "goal_reached" ? "Hedefine ulaştın; bugün düzenini gözlemlemeye devam et." : `Günlük hedefe göre ${ui.formatNumber(remaining)} kcal kaldı.`;
+        calValEl.textContent = ui.formatNumber(remaining);
+        subtextEl.textContent = `${ui.formatNumber(consumed)} / ${ui.formatNumber(target)} kcal`;
       } else {
-        remainingEl.textContent = `+${ui.formatNumber(Math.abs(remaining))} kcal aşıldı`;
-        remainingEl.style.color = "var(--warning)";
-        subtextEl.textContent = "Bugünkü kalori hedefini aştın.";
+        calValEl.textContent = "0";
+        consumedEl.style.color = "var(--warning)";
+        subtextEl.textContent = `${ui.formatNumber(consumed)} / ${ui.formatNumber(target)} kcal · ${ui.formatNumber(Math.abs(remaining))} kcal üzerinde`;
       }
 
       const pct = Math.min(
@@ -140,8 +140,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (consumed > target) barEl.style.background = "var(--warning)";
       else barEl.style.background = "var(--accent)";
     } else {
+      calValEl.textContent = "—";
       targetEl.textContent = "Belirlenmedi";
-      remainingEl.textContent = "—";
       barEl.style.width = "100%";
       subtextEl.textContent = "Beslenme planında henüz kalori hedefi yok.";
     }
@@ -254,12 +254,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         const c = ui.formatNumber(meal.totals?.carbs_g || 0, 1);
         const f = ui.formatNumber(meal.totals?.fat_g || 0, 1);
 
-        const itemsHtml = (meal.items || [])
-          .map(
-            (item) =>
-              `<li>${ui.escapeHtml(item.name)} (${ui.formatNumber(item.quantity, 1)} ${ui.escapeHtml(item.unit)})</li>`,
-          )
-          .join("");
+        const items = meal.items || [];
+        const itemsHtml = items.map((item) => `
+          <div class="meal-item-row">
+            <span><strong>${ui.escapeHtml(item.name)}</strong><small>${ui.formatCompactNumber(item.quantity)} ${ui.escapeHtml(item.unit)}</small></span>
+            <span>${ui.formatNumber(item.calories)} kcal</span>
+          </div>`).join("");
+        const description = String(meal.original_description || "").trim();
+        const isDuplicateNote = items.length === 1 && description.localeCompare(items[0].name || "", "tr", { sensitivity: "base" }) === 0;
+        const noteHtml = description && !isDuplicateNote ? `<details class="meal-note"><summary>Notu göster</summary><p>${ui.escapeHtml(description)}</p></details>` : "";
 
         return `
                 <div class="meal-card" id="meal-${meal.id}">
@@ -267,8 +270,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                         <span class="meal-type-tag">${typeLabel}</span>
                         <span class="meal-time">${timeStr}</span>
                     </div>
-                    <div class="meal-desc">${ui.escapeHtml(meal.original_description)}</div>
-                    ${itemsHtml ? `<ul class="meal-items-list">${itemsHtml}</ul>` : ""}
+                    ${itemsHtml ? `<div class="meal-items-list">${itemsHtml}</div>` : `<div class="meal-desc">${ui.escapeHtml(description || typeLabel)}</div>`}
+                    ${noteHtml}
                     <div class="meal-nutrition-footer">
                         <span class="meal-cals">${cals} kcal</span>
                         <span class="meal-macros-compact">${p}g P · ${c}g K · ${f}g Y</span>

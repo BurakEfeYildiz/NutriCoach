@@ -637,3 +637,14 @@ const ui = (() => {
     initTheme,
   };
 })();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const trigger = document.getElementById("mobileAddButton");
+  const sheet = document.getElementById("mobileAddSheet");
+  const close = document.getElementById("mobileAddClose");
+  trigger?.addEventListener("click", () => sheet?.showModal());
+  close?.addEventListener("click", () => sheet?.close());
+  sheet?.addEventListener("click", (event) => {
+    if (event.target === sheet) sheet.close();
+  });
+});

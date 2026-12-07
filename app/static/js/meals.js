@@ -107,14 +107,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         mealsList.innerHTML = `
                     <div class="card empty-state-box">
                         <p>Bu tarih için henüz kayıtlı öğün bulunmuyor.</p>
-                        <p>Yukarıdaki "Öğün Ekle" butonu ile yeni bir öğün kaydedebilirsiniz.</p>
+                        <p>Aşağıdaki hızlı kayıt seçeneklerinden birini kullanabilirsin.</p>
                     </div>
                 `;
         return;
       }
 
-      mealsList.innerHTML = meals
-        .map((meal) => {
+      const renderMeal = (meal) => {
           const timeStr = ui.formatTime(meal.occurred_at);
           const typeLabel = ui.translateMealType(meal.meal_type);
           const cals = ui.formatNumber(meal.totals?.calories || 0);
@@ -122,34 +121,39 @@ document.addEventListener("DOMContentLoaded", async () => {
           const c = ui.formatNumber(meal.totals?.carbs_g || 0, 1);
           const f = ui.formatNumber(meal.totals?.fat_g || 0, 1);
 
-          const itemsHtml = (meal.items || [])
-            .map(
-              (item) =>
-                `<li>${ui.escapeHtml(item.name)} — ${ui.formatNumber(item.quantity, 1)} ${ui.escapeHtml(item.unit)} (${ui.formatNumber(item.calories)} kcal)</li>`,
-            )
-            .join("");
+          const items = meal.items || [];
+          const itemsHtml = items.map((item) => `
+            <div class="meal-item-row">
+              <span><strong>${ui.escapeHtml(item.name)}</strong><small>${ui.formatCompactNumber(item.quantity)} ${ui.escapeHtml(item.unit)}</small></span>
+              <span>${ui.formatNumber(item.calories)} kcal</span>
+            </div>`).join("");
+          const description = String(meal.original_description || "").trim();
+          const isDuplicateNote = items.length === 1 && description.localeCompare(items[0].name || "", "tr", { sensitivity: "base" }) === 0;
+          const noteHtml = description && !isDuplicateNote ? `<details class="meal-note"><summary>Notu göster</summary><p>${ui.escapeHtml(description)}</p></details>` : "";
 
           return `
                     <div class="meal-card" id="meal-${meal.id}">
                         <div class="meal-card-top">
-                            <span class="meal-type-tag">${typeLabel}</span>
+                            <span class="meal-time">${timeStr}</span>
                             <div class="meal-actions">
-                                <span class="meal-time">${timeStr}</span><button type="button" class="btn btn-ghost btn-sm btn-edit-meal" data-id="${meal.id}" aria-label="Öğünü düzenle">Düzenle</button>
+                                <button type="button" class="btn btn-ghost btn-sm btn-edit-meal" data-id="${meal.id}" aria-label="Öğünü düzenle">Düzenle</button>
                                 <button class="btn-icon-subtle btn-delete-meal" data-id="${meal.id}" aria-label="Öğünü Sil">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                                 </button>
                             </div>
                         </div>
-                        <div class="meal-desc">${ui.escapeHtml(meal.original_description)}</div>
-                        ${itemsHtml ? `<ul class="meal-items-list">${itemsHtml}</ul>` : ""}
+                        ${itemsHtml ? `<div class="meal-items-list">${itemsHtml}</div>` : `<div class="meal-desc">${ui.escapeHtml(description || typeLabel)}</div>`}
+                        ${noteHtml}
                         <div class="meal-nutrition-footer">
                             <span class="meal-cals">${cals} kcal</span>
-                            <span class="meal-macros-compact">${p}g Protein · ${c}g Karbonhidrat · ${f}g Yağ</span>
+                            <span class="meal-macros-compact">${p}g P · ${c}g K · ${f}g Y</span>
                         </div>
                     </div>
                 `;
-        })
-        .join("");
+        };
+      const order = ["breakfast", "lunch", "dinner", "snack", "extra", "other"];
+      const groups = order.map((type) => ({ type, meals: meals.filter((meal) => meal.meal_type === type) })).filter((group) => group.meals.length);
+      mealsList.innerHTML = groups.map((group) => `<section class="meal-group"><div class="meal-group-heading"><h3>${ui.translateMealType(group.type)}</h3><span>${group.meals.length} kayıt</span></div>${group.meals.map(renderMeal).join("")}</section>`).join("");
 
       document.querySelectorAll(".btn-edit-meal").forEach((button) =>
         button.addEventListener("click", () => {
@@ -253,24 +257,35 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const foodResults = document.getElementById("foodSearchResults");
   const foodSearchForm = document.getElementById("foodSearchForm");
+  const foodSearchPanel = document.getElementById("foodSearchPanel");
+  const foodSearchInput = document.getElementById("foodSearchInput");
   const foodLogDialog = document.getElementById("modalFoodLog");
   const foodLogForm = document.getElementById("formFoodLog");
   let selectedFood = null;
   let preferredMealType = null;
 
-  function sourceLabel(source) {
-    return { usda: "USDA verisi", open_food_facts: "Topluluk etiketi", user: "Kendi yiyeceğin" }[source] || "Besin kaydı";
+  function openFoodSearch({ focus = true } = {}) {
+    foodSearchPanel.hidden = false;
+    document.getElementById("btnOpenFoodSearch")?.setAttribute("aria-expanded", "true");
+    if (focus) foodSearchInput?.focus();
   }
+
+  document.getElementById("btnOpenFoodSearch")?.addEventListener("click", () => {
+    const opening = foodSearchPanel.hidden;
+    foodSearchPanel.hidden = !opening;
+    document.getElementById("btnOpenFoodSearch")?.setAttribute("aria-expanded", String(opening));
+    if (opening) foodSearchInput?.focus();
+  });
 
   function renderFoods(foods, external = false, append = false, favorites = false) {
     if (!append) foodResults.replaceChildren();
     if (!foods.length) {
-      if (!append) foodResults.innerHTML = '<div class="empty-state-box">Eşleşen yiyecek bulunamadı. Kendi yiyeceğini oluşturabilir veya AI’a anlatabilirsin.</div>';
+      if (!append) foodResults.innerHTML = '<div class="empty-state-box">Eşleşen yiyecek bulunamadı. Farklı bir adla arayabilir veya kendi yiyeceğini oluşturabilirsin.</div>';
       return;
     }
     const section = document.createElement("div");
     section.className = "food-results";
-    section.innerHTML = `<h3 class="form-section-label">${external ? "Paketli ürünler" : favorites ? "Favorilerin" : "Yiyecek kataloğu"}</h3>` + foods.map((food, index) => `<div class="food-result"><div class="food-result-main"><strong>${ui.escapeHtml(food.canonical_name)}</strong><span class="food-source">${ui.escapeHtml(food.brand || "Genel yiyecek")} · ${sourceLabel(food.source)} · ${ui.formatCompactNumber(food.calories)} kcal / ${food.basis_type === "per_serving" ? "servis" : food.basis_type === "per_100ml" ? "100 ml" : "100 g"}${external && !food.has_complete_nutrition ? " · temel makrolar eksik" : ""}</span><span class="food-macros">${[food.protein_g, food.carbs_g, food.fat_g].some(value => value == null) ? "Makrolar kısmi" : `${ui.formatCompactNumber(food.protein_g)} g protein · ${ui.formatCompactNumber(food.carbs_g)} g karbonhidrat · ${ui.formatCompactNumber(food.fat_g)} g yağ`}</span></div><div class="row">${external || favorites ? "" : `<button class="btn btn-ghost btn-icon favorite-food" data-index="${index}" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/assets/icons-v2.svg#star"></use></svg></button>`}<button class="btn btn-primary btn-sm choose-food" data-index="${index}" ${external && !food.has_complete_nutrition ? "disabled" : ""}>${external ? "Doğrula ve seç" : "Seç"}</button></div></div>`).join("");
+    section.innerHTML = `<h3 class="form-section-label">${external ? "Paketli ürünler" : favorites ? "Favorilerin" : "Yiyecekler"}</h3>` + foods.map((food, index) => `<div class="food-result"><div class="food-result-main"><strong>${ui.escapeHtml(food.canonical_name)}</strong><span class="food-source">${ui.escapeHtml(food.brand || "Genel yiyecek")} · ${ui.formatCompactNumber(food.calories)} kcal / ${food.basis_type === "per_serving" ? "servis" : food.basis_type === "per_100ml" ? "100 ml" : "100 g"}${external && !food.has_complete_nutrition ? " · temel besin değerleri eksik" : ""}</span><span class="food-macros">${[food.protein_g, food.carbs_g, food.fat_g].some(value => value == null) ? "Bazı besin değerleri eksik" : `${ui.formatCompactNumber(food.protein_g)} g protein · ${ui.formatCompactNumber(food.carbs_g)} g karbonhidrat · ${ui.formatCompactNumber(food.fat_g)} g yağ`}</span></div><div class="row">${external || favorites ? "" : `<button class="btn btn-ghost btn-icon favorite-food" data-index="${index}" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/assets/icons-v2.svg#star"></use></svg></button>`}<button class="btn btn-primary btn-sm choose-food" data-index="${index}" ${external && !food.has_complete_nutrition ? "disabled" : ""}>${external ? "Seç" : "Seç"}</button></div></div>`).join("");
     foodResults.appendChild(section);
     section.querySelectorAll(".choose-food").forEach((button) => button.addEventListener("click", async () => {
       try {
@@ -334,9 +349,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   const photoInput = document.getElementById("foodPhotoInput");
-  document.getElementById("btnQuickExtra")?.addEventListener("click", () => { preferredMealType = "extra"; document.getElementById("foodSearchInput").focus(); document.getElementById("foodSearchInput").scrollIntoView({ behavior: "smooth", block: "center" }); });
+  document.getElementById("btnQuickExtra")?.addEventListener("click", () => { preferredMealType = "extra"; openFoodSearch(); foodSearchInput.scrollIntoView({ behavior: "smooth", block: "center" }); });
   const photoButton = document.getElementById("btnFoodPhoto");
   photoButton?.addEventListener("click", () => photoInput.click());
   photoInput?.addEventListener("change", async () => { const file = photoInput.files?.[0]; if (!file) return; photoButton.disabled = true; photoButton.setAttribute("aria-busy", "true"); try { const analysis = await ui.analyzePhoto(file); ui.openPhotoReviewModal(analysis, file, loadMealsForDate); } catch (error) { ui.showToast(error.message, "error"); } finally { photoInput.value = ""; photoButton.disabled = false; photoButton.removeAttribute("aria-busy"); } });
+  const addMode = new URLSearchParams(window.location.search).get("add");
+  if (addMode === "search") openFoodSearch();
+  if (addMode === "photo") {
+    photoButton?.focus();
+    photoButton?.classList.add("attention");
+  }
+  if (addMode === "manual") btnAddNewMeal?.click();
   await loadMealsForDate();
 });

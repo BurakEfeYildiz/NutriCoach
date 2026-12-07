@@ -16,3 +16,6 @@ __pycache__/
 # Local environment link and preserved cloud-placeholder environment
 .venv
 .venv.dataless-backup/
+
+# IDE
+.idea/
