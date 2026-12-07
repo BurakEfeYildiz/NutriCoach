@@ -48,7 +48,13 @@ jobs:
       - name: Run Database Migrations (Cloud Run Job)
         # Migrations run in a dedicated, isolated execution before traffic switches.
         # This prevents multi-instance migration race conditions.
+        # The job pins its image digest at update time, so point it at this build first.
+        env:
+          IMAGE_URI: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.GCP_AR_REPO }}/nutricoach:${{ github.sha }}
         run: |
+          gcloud run jobs update nutricoach-migrator \
+            --image "$IMAGE_URI" \
+            --region ${{ vars.GCP_REGION }}
           gcloud run jobs execute nutricoach-migrator \
             --region ${{ vars.GCP_REGION }} \
             --wait
