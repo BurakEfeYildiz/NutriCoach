@@ -81,3 +81,22 @@ def test_service_worker_served_from_root(tmp_path):
         assert response.status_code == 200
         assert "javascript" in response.headers["content-type"]
         assert "/api/" in response.text
+
+
+def test_bundled_catalog_seeds_once(nutrition_app):
+    from sqlalchemy import func, select
+    from app.main import _seed_bundled_catalog, _seed_curated_recipes
+    from app.models.food import Food
+    from app.models.recipe import Recipe
+    factory = nutrition_app.state.session_factory
+    _seed_bundled_catalog(factory)
+    with factory() as session:
+        starbucks = session.scalar(select(func.count()).select_from(Food).where(Food.source == "starbucks_tr"))
+        total = session.scalar(select(func.count()).select_from(Food))
+    assert starbucks == 2108
+    _seed_bundled_catalog(factory)  # second run is a no-op
+    with factory() as session:
+        assert session.scalar(select(func.count()).select_from(Food)) == total
+    _seed_curated_recipes(factory)
+    with factory() as session:
+        assert session.scalar(select(func.count()).select_from(Recipe)) > 0

@@ -19,6 +19,31 @@ ROOT = Path(__file__).resolve().parents[1]
 STATIC_DIR = ROOT / "app" / "static"
 
 
+def _seed_bundled_catalog(session_factory) -> None:
+    """Sync the reviewed catalogs shipped in app/data/catalog; skipped when already complete."""
+    import logging
+    from pathlib import Path
+    from sqlalchemy import func, select
+    from app.food_catalog.importer import import_foods
+    from app.food_catalog.providers import ManualJSONProvider
+    from app.models.food import Food
+    log = logging.getLogger(__name__)
+    for path in sorted((Path(__file__).parent / "data" / "catalog").glob("*.json")):
+        try:
+            provider = ManualJSONProvider(path)
+            foods = list(provider.fetch(limit=100_000))
+            sources = {food.source for food in foods}
+            with session_factory() as session:
+                present = session.scalar(select(func.count()).select_from(Food).where(
+                    Food.owner_user_id.is_(None), Food.source.in_(sources))) or 0
+                if present >= len(foods):
+                    continue
+                report = import_foods(session, foods, provider="manual", dry_run=False)
+            log.info("Catalog %s synced: %s", path.name, report.render())
+        except Exception:  # another instance may be seeding at the same time
+            log.warning("Catalog seeding skipped for %s", path.name, exc_info=True)
+
+
 def _seed_curated_recipes(session_factory) -> None:
     """Add any missing curated recipes; idempotent and never blocks startup."""
     import logging
@@ -41,6 +66,7 @@ def create_app(settings: Settings | None = None, *, provider: GeminiProvider | N
         try:
             require_current_schema(engine)
             if settings.app_environment == "production":
+                _seed_bundled_catalog(session_factory)
                 _seed_curated_recipes(session_factory)
             yield
         finally:

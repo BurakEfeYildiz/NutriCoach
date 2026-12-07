@@ -16,7 +16,7 @@ Aynı kaynak tekrar çalıştırıldığında alias çoğalmaz. Yalnızca o sağ
 
 ## Türkçe canonical katman ve arama sıralaması
 
-`data/manual/turkish_common_foods.json`, kaynak kayıtlarından ayrı 90 kontrollü kullanıcı kavramı içerir. Bunların `source_data_type` değeri `curated_generic`, reliability değeri `manually_verified` ve her birinin metadata alanında özgün USDA/CoFID kayıt adı, kimliği, temeli ve lisansı bulunur. Ham İngilizce USDA satırı silinmez; provenance/reference kaydı olarak daha düşük sırada kalır.
+`app/data/catalog/turkish_common_foods.json`, kaynak kayıtlarından ayrı 90 kontrollü kullanıcı kavramı içerir. Bunların `source_data_type` değeri `curated_generic`, reliability değeri `manually_verified` ve her birinin metadata alanında özgün USDA/CoFID kayıt adı, kimliği, temeli ve lisansı bulunur. Ham İngilizce USDA satırı silinmez; provenance/reference kaydı olarak daha düşük sırada kalır.
 
 Veri seti; süt ürünleri, yumurta, et ve kümes hayvanları, balık, tahıl, ekmek, baklagil, sebze, meyve, kuruyemiş/tohum, yağ ve temel sosları kapsar. Türk mutfağına özgü birleşik yemekler ile güvenilir ve birebir referansı bulunmayan genel ürün adları bu katmana alınmaz. Özellikle peynir türleri veya ayran gibi üretim tarifine göre ciddi değişen kavramlar, uygun Türkiye kaynağı bulunmadan yabancı bir ürünle eşleştirilmez.
 
@@ -26,10 +26,10 @@ Küratörlü veriyi dry-run veya yerel import etmek için:
 
 ```sh
 python -m app.food_catalog.importer \
-  --provider manual --file data/manual/turkish_common_foods.json --dry-run
+  --provider manual --file app/data/catalog/turkish_common_foods.json --dry-run
 
 python -m app.food_catalog.importer \
-  --provider manual --file data/manual/turkish_common_foods.json
+  --provider manual --file app/data/catalog/turkish_common_foods.json
 ```
 
 USDA SR Legacy resmi CSV arşivinden aynı dosyayı yeniden üretmek ve kalite denetimini çalıştırmak için:
@@ -39,7 +39,7 @@ python scripts/build_turkish_common_foods.py \
   --usda-csv-dir /path/to/FoodData_Central_sr_legacy_food_csv_2018-04
 
 python -m app.food_catalog.audit \
-  --file data/manual/turkish_common_foods.json \
+  --file app/data/catalog/turkish_common_foods.json \
   --json-report /tmp/nutricoach-curated-audit.json
 ```
 
@@ -55,7 +55,7 @@ Küratörlü süt referansları CoFID tarafından 100 g temeliyle yayımlandığ
 
 - **USDA FoodData Central:** Ortak gıdalar için küçük, açıkça küratörlü sorgu listesi ve yalnızca tam ad eşleşmesi kullanılır. `reliability=government_reference`.
 - **Open Food Facts:** `countries_tags_en=turkey` filtresiyle paketli ürünleri sayfalar. Geçerli ad, GTIN ve temel kalori/makroları olmayan kayıtlar elenir. İçeceklerde bildirilen 100 ml temeli korunur; bilinmeyen yoğunlukla gram/ml dönüşümü yapılmaz. `reliability=crowdsourced_label`.
-- **Starbucks Türkiye:** `data/manual/starbucks_tr.json`, Starbucks Türkiye'nin resmî içecek ve yiyecek enerji tablolarından alınan kayıtları taşır. İçecek boyutu ve süt/içecek seçeneği başına ayrı besin kaydı kullanılır; böylece farklı Tall/Grande/Venti enerjileri tek değerde birleştirilmez. Kaynak yalnızca enerji yayımladığı için makro, şeker, lif ve sodyum alanları `NULL` kalır. `reliability=official_brand_reference`.
+- **Starbucks Türkiye:** `app/data/catalog/starbucks_tr.json`, Starbucks Türkiye'nin resmî içecek ve yiyecek enerji tablolarından alınan kayıtları taşır. İçecek boyutu ve süt/içecek seçeneği başına ayrı besin kaydı kullanılır; böylece farklı Tall/Grande/Venti enerjileri tek değerde birleştirilmez. Kaynak yalnızca enerji yayımladığı için makro, şeker, lif ve sodyum alanları `NULL` kalır. `reliability=official_brand_reference`.
 - **Manual JSON:** İnsan tarafından doğrulanmış gelecek veri setleri için `data/manual/food-catalog.schema.json` sözleşmesini kullanır. `reliability=manually_verified`.
 
 Türkçe arama normalizasyonu Unicode NFKC/NFKD, case folding, `ı/İ` dönüşümü, noktalama ve boşluk normalizasyonunu tek uygulamada yapar. Görünen ad korunur. Arama `İçim/icim`, `Ülker/ulker`, `Sütaş/sutas` ve `2 yumurta` gibi girdileri destekler. Alias üretimi yalnızca kaynak adı ve güvenilir küratörlü karşılıklarla sınırlıdır.
@@ -86,9 +86,9 @@ python -m app.food_catalog.importer \
 
 # Starbucks Türkiye resmî enerji tabloları
 python -m app.food_catalog.importer \
-  --provider manual --file data/manual/starbucks_tr.json --dry-run
+  --provider manual --file app/data/catalog/starbucks_tr.json --dry-run
 python -m app.food_catalog.importer \
-  --provider manual --file data/manual/starbucks_tr.json
+  --provider manual --file app/data/catalog/starbucks_tr.json
 ```
 
 Starbucks Türkiye kaydı resmi enerji tablolarındaki kcal ve kJ değerlerini

@@ -156,7 +156,7 @@ def build_record(mapping, foods, values):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--usda-csv-dir", type=Path, required=True)
-    parser.add_argument("--dataset", type=Path, default=Path("data/manual/turkish_common_foods.json"))
+    parser.add_argument("--dataset", type=Path, default=Path("app/data/catalog/turkish_common_foods.json"))
     args = parser.parse_args()
     payload = json.loads(args.dataset.read_text(encoding="utf-8"))
     mapped_ids = {f"tr-common-{item[0]}" for item in MAPPINGS}

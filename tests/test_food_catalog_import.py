@@ -300,7 +300,7 @@ def test_sqlite_amount_storage_is_scaled_but_domain_values_are_semantic(catalog_
 def test_curated_generic_search_ranking_and_brand_intent(catalog_db):
     from app.models.user import User
 
-    dataset = ManualJSONProvider("data/manual/turkish_common_foods.json")
+    dataset = ManualJSONProvider("app/data/catalog/turkish_common_foods.json")
     report = import_foods(catalog_db, dataset.fetch(limit=200), provider="manual", dry_run=False)
     assert report.would_insert == 90 and report.rejected == 0
     user = User(name="Search User", timezone="Europe/Istanbul")
@@ -373,7 +373,7 @@ def test_off_quality_modestly_influences_equivalent_search_results(catalog_db):
 
 
 def test_curated_dataset_passes_quality_audit_and_is_idempotent(catalog_db):
-    foods = list(ManualJSONProvider("data/manual/turkish_common_foods.json").fetch(limit=200))
+    foods = list(ManualJSONProvider("app/data/catalog/turkish_common_foods.json").fetch(limit=200))
     audit = audit_foods(foods)
 
     assert audit.concepts == 90
@@ -392,7 +392,7 @@ def test_curated_dataset_passes_quality_audit_and_is_idempotent(catalog_db):
 
 
 def test_starbucks_official_dataset_preserves_energy_only_variants():
-    path = Path("data/manual/starbucks_tr.json")
+    path = Path("app/data/catalog/starbucks_tr.json")
     rows = list(ManualJSONProvider(path).fetch(limit=10_000))
 
     beverages = [row for row in rows if row.source_metadata["source_asset_id"] == "QTUHhBFh0N"]
@@ -421,7 +421,7 @@ def test_starbucks_official_dataset_preserves_energy_only_variants():
 def test_starbucks_import_is_idempotent_and_official_result_beats_off(catalog_db):
     from app.models.user import User
 
-    rows = list(ManualJSONProvider("data/manual/starbucks_tr.json").fetch(limit=10_000))
+    rows = list(ManualJSONProvider("app/data/catalog/starbucks_tr.json").fetch(limit=10_000))
     official = next(
         row for row in rows
         if row.source_metadata.get("original_product_name") == "WHITE CHOCOLATE MOCHA"

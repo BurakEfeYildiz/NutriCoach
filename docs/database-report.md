@@ -58,5 +58,5 @@ Sadece 2 tarif var. Tarifler sayfasının boş görünmesinin asıl sebebi bu.
 3. **Tekrarlar:** 60 grubu birleştir. Öğünlerde kullanılan kaydı koru, diğerlerini alias olarak bağla.
 4. **Şüpheli 39 kayıt:** Elle gözden geçir veya katalogdan çıkar.
 5. **İsim temizliği:** Marka tekrarını, gramaj ekini ve Latin dışı karakterleri normalizasyon katmanında düzelt.
-6. **Temel yiyecekler:** `data/manual/turkish_common_foods.json` dosyasını ~300 yaygın Türk yiyeceğine ve gerçekçi porsiyonlara (adet, kaşık, kase, dilim) genişlet.
+6. **Temel yiyecekler:** `app/data/catalog/turkish_common_foods.json` dosyasını ~300 yaygın Türk yiyeceğine ve gerçekçi porsiyonlara (adet, kaşık, kase, dilim) genişlet.
 7. **Arama sıralaması:** manual > usda > OFF (eksiksiz) > Starbucks.
