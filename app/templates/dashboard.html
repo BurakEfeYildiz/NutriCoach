@@ -1,291 +1,86 @@
-{% extends "base.html" %}{% block title %}Bugün — NutriCoach{% endblock %}{% block content %}
-  <div class="view-container dashboard-view">
-    <header class="dashboard-header">
-      <div class="greeting-content">
-        <p class="eyebrow" id="greetingDate">BUGÜN</p>
-        <h1 class="greeting-title" id="greetingTitle">Merhaba</h1>
-        <p class="page-description">Günün dengesi bir bakışta.</p>
-      </div>
-    </header>
-    <section class="card nutrition-hero-card" id="nutritionHeroCard">
-        <div class="hero-header">
-          <span class="eyebrow">GÜNLÜK HEDEF</span
-          ><span class="hero-badge" id="heroStatusBadge">Yükleniyor</span>
-        </div>
-        <div class="hero-body">
-          <div class="calorie-ring" id="calorieRing">
-            <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
-              <circle class="ring-track" cx="100" cy="100" r="86" />
-              <circle
-                class="ring-fill"
-                id="calorieRingFill"
-                cx="100"
-                cy="100"
-                r="86"
-                pathLength="100"
-              />
-            </svg>
-            <div class="calorie-focus">
-              <span class="calorie-value" id="calorieValue">—</span
-              ><span class="calorie-unit">kcal kaldı</span>
-            </div>
-          </div>
-          <div class="calorie-meta" id="calorieMeta">
-            <div class="meta-item">
-              <span class="meta-label">Hedef</span
-              ><span class="meta-value" id="calorieTargetVal">—</span>
-            </div>
-            <div class="meta-item">
-              <span class="meta-label">Tüketilen</span
-              ><span class="meta-value" id="calorieRemainingVal">—</span>
-            </div>
-          </div>
-        </div>
-        <div class="calorie-progress-container" id="calorieProgressContainer">
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="calorieProgressBar"></div>
-          </div>
-        </div>
-        <p class="hero-subtext" id="heroSubtext">Günün kayıtları yükleniyor…</p>
-      <div class="macros-section">
-        <div class="section-header-flex">
-          <h2 class="section-title">Makrolar</h2>
-          <span class="muted">Tüketilen / hedef</span>
-        </div>
-        <div class="macros-grid">
-          {% for key,name,fill,ratio,remaining in [('Protein','Protein','proteinFill','proteinRatio','proteinRemaining'),('Carbs','Karbonhidrat','carbsFill','carbsRatio','carbsRemaining'),('Fat','Yağ','fatFill','fatRatio','fatRemaining')] %}<div
-            class="macro-card"
-            id="macro{{ key }}"
-          >
-            <div class="macro-header">
-              <span class="macro-name"
-                ><span class="macro-dot {{ key|lower }}-dot"></span
-                >{{ name }}</span
-              ><span class="macro-ratio" id="{{ ratio }}">— / — g</span>
-            </div>
-            <div class="macro-progress-bg">
-              <div
-                class="macro-progress-fill {{ key|lower }}-fill"
-                id="{{ fill }}"
-              ></div>
-            </div>
-            <span class="macro-remaining" id="{{ remaining }}">—</span>
-          </div>{% endfor %}
-        </div>
-        <a href="/profile" class="link-subtle"
-          >Hedeflerini düzenle {{ icon('arrow') }}</a
-        >
-      </div>
-    </section>
-    <div class="dashboard-lower">
-      <section class="meals-section">
-        <div class="section-header-flex">
-          <h2 class="section-title">Bugünün öğünleri</h2>
-          <a href="/meals" class="link-subtle"
-            >Tümünü gör {{ icon('arrow') }}</a
-          >
-        </div>
-        <div class="meals-list" id="todayMealsList">
-          <div class="skeleton-card"></div>
-        </div>
-      </section>
-      <aside class="dashboard-aside">
-        <section class="coach-insight" aria-labelledby="dailyInsightsTitle">
-          <div class="coach-insight-head"><span class="coach-spark" aria-hidden="true">✦</span><div><span class="eyebrow">NUTRICOACH</span><h2 class="section-title" id="dailyInsightsTitle">Bugünün içgörüsü</h2></div></div>
-          <p class="muted" id="loggingQuality">Kayıt durumu yükleniyor…</p>
-          <div id="dailyInsights" class="adaptive-insights" aria-live="polite"><p class="muted">İçgörüler yükleniyor…</p></div>
-          <p class="sr-only" id="loggingConsistency"></p>
-          <a href="/coach" class="link-subtle">Koça sor {{ icon('arrow') }}</a>
-        </section>
-        <section class="quick-log-panel" aria-labelledby="quickActionsTitle">
-          <h2 class="section-title" id="quickActionsTitle">Hızlı ekle</h2>
-          <div class="quick-log-actions"><a class="quick-log-action" href="/meals?add=search#foodPickerTitle">{{ icon('meals') }}<span>Yiyecek ara</span></a><button class="quick-log-action" id="btnQuickPhotoMeal" type="button">{{ icon('camera') }}<span>Fotoğraf</span></button><button class="quick-log-action" id="btnQuickAddMeal" type="button">{{ icon('plus') }}<span>Manuel</span></button></div>
-          <input
-            type="file"
-            id="dashboardPhotoInput"
-            accept="image/jpeg,image/png,image/webp"
-            capture="environment"
-            hidden
-          />
-          <p class="muted" id="dashboardActivity">Aktivite bilgisi yükleniyor…</p>
-        </section>
-        <div class="dashboard-minor-links"><a href="/recipes">{{ icon('recipes') }} Tarifler</a><button id="btnQuickAddWeight" type="button">{{ icon('progress') }} Kilo kaydet</button></div>
-      </aside>
+{% extends "base.html" %}
+{% from "components/primitives.html" import icon %}
+{% block title %}Bugün — NutriCoach{% endblock %}
+{% block header_actions %}<button type="button" class="btn btn-secondary btn-sm header-add" data-add-food>{{ icon('plus') }}<span>Ekle</span></button>{% endblock %}
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Bugün</h1>
+      <p class="page-sub" id="todayDate">&nbsp;</p>
     </div>
-  </div>
+    <span class="streak-pill" id="streakPill" hidden>{{ icon('flame') }}<span class="num" id="streakValue">0</span><span class="sr-only">günlük kayıt serisi</span></span>
+  </header>
 
-  <dialog
-    id="modalAddMeal"
-    class="app-dialog modal-form-dialog"
-    aria-label="İşlem penceresi"
-  >
-    <form method="dialog" class="dialog-card" id="formAddMeal">
-      <div class="dialog-header">
-        <h3 class="dialog-title">Öğün Ekle</h3>
-        <button
-          type="button"
-          class="dialog-close"
-          id="btnCloseAddMeal"
-          aria-label="Kapat"
-        >
-          &times;
-        </button>
-      </div>
-      <div class="dialog-body">
-        <div class="form-field">
-          <label class="form-label" for="mealType">Öğün Tipi</label>
-          <select id="mealType" class="form-control" required>
-            <option value="breakfast">Kahvaltı</option>
-            <option value="lunch">Öğle Yemeği</option>
-            <option value="dinner">Akşam Yemeği</option>
-            <option value="snack">Ara Öğün</option>
-            <option value="other">Diğer</option>
-          </select>
+  <section class="section" aria-labelledby="summaryTitle">
+    <div class="section-head">
+      <h2 id="summaryTitle">Özet</h2>
+      <a class="link-subtle" href="/profile">Hedefler</a>
+    </div>
+    <div class="card summary-card">
+      <div class="summary-top">
+        <div class="summary-side">
+          <strong class="num" id="eatenValue">0</strong>
+          <span>Yenen</span>
         </div>
-        <div class="form-field">
-          <label class="form-label" for="mealDescription"
-            >Açıklama / Yiyecekler</label
-          >
-          <input
-            type="text"
-            id="mealDescription"
-            class="form-control"
-            placeholder="Örn: 200g tavuk ızgara ve salata"
-            required
-          />
-        </div>
-        <div class="form-row-2">
-          <div class="form-field">
-            <label class="form-label" for="itemQuantity">Miktar</label>
-            <input
-              type="number"
-              id="itemQuantity"
-              class="form-control"
-              value="1"
-              step="0.01"
-              min="0.01"
-              required
-            />
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="itemUnit">Birim</label>
-            <input
-              type="text"
-              id="itemUnit"
-              class="form-control"
-              value="porsiyon"
-              required
-            />
+        <div class="ring hero-ring" id="calorieRing">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="52" stroke-width="11" />
+            <circle class="ring-fill" cx="60" cy="60" r="52" stroke-width="11" pathLength="100" />
+          </svg>
+          <div class="ring-center">
+            <strong class="hero-num num" id="remainingValue">—</strong>
+            <span class="label" id="remainingLabel">kcal kaldı</span>
           </div>
         </div>
-        <div class="form-row-2">
-          <div class="form-field">
-            <label class="form-label" for="itemCalories">Kalori (kcal)</label>
-            <input
-              type="number"
-              id="itemCalories"
-              class="form-control"
-              placeholder="0"
-              min="0"
-              step="1"
-              required
-            />
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="itemProtein">Protein (g)</label>
-            <input
-              type="number"
-              id="itemProtein"
-              class="form-control"
-              placeholder="0"
-              min="0"
-              step="0.1"
-              required
-            />
-          </div>
-        </div>
-        <div class="form-row-2">
-          <div class="form-field">
-            <label class="form-label" for="itemCarbs">Karbonhidrat (g)</label>
-            <input
-              type="number"
-              id="itemCarbs"
-              class="form-control"
-              placeholder="0"
-              min="0"
-              step="0.1"
-              required
-            />
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="itemFat">Yağ (g)</label>
-            <input
-              type="number"
-              id="itemFat"
-              class="form-control"
-              placeholder="0"
-              min="0"
-              step="0.1"
-              required
-            />
-          </div>
+        <div class="summary-side">
+          <strong class="num" id="burnedValue">0</strong>
+          <span>Yakılan</span>
         </div>
       </div>
-      <div class="dialog-actions">
-        <button type="button" class="btn btn-secondary" id="btnCancelAddMeal">
-          Vazgeç
-        </button>
-        <button type="submit" class="btn btn-primary" id="btnSubmitAddMeal">
-          Kaydet
-        </button>
+      <div class="macro-grid">
+        {% for key,name,cls in [('carbs','Karbonhidrat','carb'),('protein','Protein','protein'),('fat','Yağ','fat')] %}
+        <div class="macro-item">
+          <span class="macro-name"><span class="macro-dot dot-{{ cls }}"></span>{{ name }}</span>
+          <div class="bar bar-{{ cls }}" id="{{ key }}Bar"><span></span></div>
+          <span class="macro-value num" id="{{ key }}Value">— g</span>
+        </div>
+        {% endfor %}
       </div>
-    </form>
-  </dialog>
+      <p class="summary-note" id="summaryNote" hidden></p>
+    </div>
+  </section>
 
-  <dialog
-    id="modalAddWeight"
-    class="app-dialog modal-form-dialog"
-    aria-label="İşlem penceresi"
-  >
-    <form method="dialog" class="dialog-card" id="formAddWeight">
-      <div class="dialog-header">
-        <h3 class="dialog-title">Kilo Kaydet</h3>
-        <button
-          type="button"
-          class="dialog-close"
-          id="btnCloseAddWeight"
-          aria-label="Kapat"
-        >
-          &times;
-        </button>
+  <section class="section" aria-labelledby="mealsTitle">
+    <div class="section-head">
+      <h2 id="mealsTitle">Öğünler</h2>
+      <a class="link-subtle" href="/meals">Tümünü gör</a>
+    </div>
+    <div class="card empty-state" id="todayEmpty" hidden>
+      <img src="/static/brand/mascot-thinking.svg" alt="" width="104" height="104" />
+      <p>Bugün henüz bir şey eklemedin. İlk öğününün fotoğrafını çek, gerisini ben hallederim.</p>
+      <button type="button" class="btn btn-primary" data-add-food>{{ icon('plus') }} Öğün ekle</button>
+    </div>
+    <div class="card slot-list" id="mealSlots" aria-live="polite">
+      {% for type,label,emoji in [('breakfast','Kahvaltı','☕'),('lunch','Öğle','🥗'),('dinner','Akşam','🍲'),('snack','Ara öğün','🍎')] %}
+      <div class="slot" data-slot="{{ type }}">
+        <a class="slot-main" href="/meals#slot-{{ type }}">
+          <span class="ring slot-ring"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-track" cx="24" cy="24" r="20" stroke-width="5"/><circle class="ring-fill" cx="24" cy="24" r="20" stroke-width="5" pathLength="100"/></svg><span class="slot-emoji" aria-hidden="true">{{ emoji }}</span></span>
+          <span class="slot-text">
+            <strong>{{ label }}</strong>
+            <span class="slot-kcal num" data-slot-kcal>0 kcal</span>
+            <span class="slot-items" data-slot-items>Henüz eklenmedi</span>
+          </span>
+        </a>
+        <button type="button" class="btn-round-add" data-add-food data-meal-type="{{ type }}" aria-label="{{ label }} için yiyecek ekle">{{ icon('plus') }}</button>
       </div>
-      <div class="dialog-body">
-        <div class="form-field">
-          <label class="form-label" for="weightKg">Güncel Kilonuz (kg)</label>
-          <input
-            type="number"
-            id="weightKg"
-            class="form-control"
-            placeholder="75.5"
-            step="0.1"
-            min="10"
-            max="500"
-            required
-          />
-        </div>
-      </div>
-      <div class="dialog-actions">
-        <button type="button" class="btn btn-secondary" id="btnCancelAddWeight">
-          Vazgeç
-        </button>
-        <button type="submit" class="btn btn-primary" id="btnSubmitAddWeight">
-          Kaydet
-        </button>
-      </div>
-    </form>
-  </dialog>
+      {% endfor %}
+    </div>
+  </section>
+
+  <a class="card coach-note" id="coachNote" href="/coach" hidden>
+    <img src="/static/brand/coach-avatar.svg" alt="" width="40" height="40" />
+    <span class="coach-note-text"><span class="label">Koçun diyor ki</span><span id="coachNoteText"></span></span>
+    {{ icon('chevron-right') }}
+  </a>
 {% endblock %}
-
-{% block scripts %}
-  <script src="/static/js/dashboard.js?v=ui-v2-polish"></script>
-{% endblock %}
+{% block scripts %}<script src="/static/js/dashboard.js?v=3"></script>{% endblock %}

@@ -14,6 +14,7 @@ from app.routes.dependencies import (
     get_current_user_optional,
     get_session,
     get_settings,
+    verify_csrf,
 )
 from app.schemas.user import UserRead
 from app.services import auth_service, users
@@ -32,6 +33,7 @@ def _render_authenticated(
     active_tab: str,
     *,
     require_onboarding: bool = True,
+    extra: dict | None = None,
 ):
     user = get_current_user_optional(request, session)
     if user is None:
@@ -42,6 +44,10 @@ def _render_authenticated(
     settings = get_settings(request)
     auth_session = getattr(request.state, "auth_session", None)
     csrf_token = get_csrf_token_for_session(auth_session, settings) if auth_session else ""
+    is_admin = settings.is_admin_email(user.email)
+    pending = 0
+    if is_admin:
+        pending = len(session.scalars(select(User.id).where(User.approval_status == "pending")).all())
 
     return templates.TemplateResponse(
         request,
@@ -50,8 +56,44 @@ def _render_authenticated(
             "active_tab": active_tab,
             "user": user,
             "csrf_token": csrf_token,
+            "is_admin": is_admin,
+            "pending_approvals": pending,
+            **(extra or {}),
         },
     )
+
+
+def _require_admin(request: Request, session: Session) -> User:
+    user = get_current_user_optional(request, session)
+    if user is None or not get_settings(request).is_admin_email(user.email):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
+    return user
+
+
+@router.get("/admin", response_class=HTMLResponse)
+def admin_page(request: Request, session: Database):
+    _require_admin(request, session)
+    pending = session.scalars(select(User).where(User.approval_status == "pending").order_by(User.created_at)).all()
+    recent = session.scalars(select(User).where(User.approval_status != "pending")
+        .order_by(User.created_at.desc()).limit(20)).all()
+    return _render_authenticated(request, session, "admin.html", "profile", require_onboarding=False,
+        extra={"pending_users": pending, "recent_users": recent})
+
+
+@router.post("/admin/users/{user_id}/{action}", dependencies=[Depends(verify_csrf)])
+def admin_decide(user_id: str, action: str, request: Request, session: Database):
+    _require_admin(request, session)
+    target = session.get(User, user_id)
+    if target is None or action not in ("approve", "reject"):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
+    if action == "approve":
+        target.approval_status, target.approved_at = "approved", auth_service.utc_now()
+    else:
+        target.approval_status, target.approved_at = "rejected", None
+        for item in target.sessions:
+            item.revoked_at = item.revoked_at or auth_service.utc_now()
+    session.commit()
+    return RedirectResponse(url="/admin", status_code=status.HTTP_303_SEE_OTHER)
 
 
 @router.get("/", response_class=RedirectResponse, status_code=status.HTTP_307_TEMPORARY_REDIRECT)

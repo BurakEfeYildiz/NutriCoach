@@ -1,5 +1,7 @@
 """Recipe nutrition and ranking from Food Engine; unresolved ingredients remain partial."""
+import json
 from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -30,31 +32,57 @@ def recipe_query():
     return select(Recipe).options(selectinload(Recipe.ingredients))
 
 
+CURATED_FILE = Path(__file__).resolve().parents[1] / "data" / "curated_recipes.json"
+ALLERGENS = {"yoğurt": ["milk", "süt"], "süzme yoğurt": ["milk", "süt"], "süt": ["milk", "süt"], "tereyağı": ["milk", "süt"],
+             "badem": ["nuts", "badem"], "ceviz": ["nuts", "ceviz"], "fındık": ["nuts", "fındık"], "yer fıstığı, çiğ": ["nuts", "fıstık"],
+             "yumurta": ["egg", "yumurta"], "haşlanmış yumurta": ["egg", "yumurta"]}
+
+
+def _catalog_food(session: Session, name: str) -> Food | None:
+    """Global catalog food by exact normalized name (manual first), then by alias."""
+    from app.models.food import FoodAlias
+    normalized = normalize_term(name)
+    for source in ("manual", "usda"):
+        food = session.scalar(select(Food).where(Food.owner_user_id.is_(None), Food.source == source,
+                                                 Food.normalized_name == normalized).limit(1))
+        if food is None:
+            food = session.scalar(select(Food).join(FoodAlias, FoodAlias.food_id == Food.id).where(
+                Food.owner_user_id.is_(None), Food.source == source, FoodAlias.normalized_alias == normalized).limit(1))
+        if food is not None:
+            return food
+    return None
+
+
+def _curated_entries() -> list[dict]:
+    entries = [{"key": normalize_term(name).replace(" ", "-"), "name": name, "description": description,
+                "servings": servings, "instructions": instructions, "tags": tags,
+                "ingredients": [[alias, quantity] for alias, quantity in ingredients]}
+               for name, description, servings, instructions, ingredients, tags in CURATED]
+    if CURATED_FILE.exists():
+        entries.extend(json.loads(CURATED_FILE.read_text(encoding="utf-8")))
+    return entries
+
+
 def seed_curated(session: Session) -> int:
-    """Idempotent catalog-derived examples; no hard-coded nutrient totals."""
-    # Global USDA foods only; exact aliases avoid private or mismatched records.
+    """Idempotent catalog-derived recipes; nutrition is always computed from Food, never hard-coded."""
     count = 0
-    for name, description, servings, instructions, ingredients, tags in CURATED:
-        source_key = normalize_term(name).replace(" ", "-")
+    for entry in _curated_entries():
+        source_key = entry["key"]
         if session.scalar(select(Recipe.id).where(Recipe.source == "curated", Recipe.source_key == source_key)):
             continue
         rows = []
-        for alias, quantity in ingredients:
-            normalized = normalize_term(alias)
-            from app.models.food import FoodAlias
-            food = session.scalar(select(Food).join(FoodAlias, FoodAlias.food_id == Food.id).where(
-                Food.owner_user_id.is_(None), Food.source == "usda", FoodAlias.normalized_alias == normalized))
+        for name, quantity in entry["ingredients"]:
+            food = _catalog_food(session, name)
             if food is None:
                 rows = []
                 break
-            allergen_tags = ["milk", "süt"] if alias == "yoğurt" else ["nuts", "badem"] if alias == "badem" else []
-            rows.append(RecipeIngredient(food_id=food.id, quantity=Decimal(quantity), unit="g",
-                                         fallback_text=None, allergen_tags=allergen_tags))
+            rows.append(RecipeIngredient(food_id=food.id, quantity=Decimal(str(quantity)), unit="g", fallback_text=None,
+                                         allergen_tags=ALLERGENS.get(name.lower(), [])))
         if not rows:
             continue
-        session.add(Recipe(owner_user_id=None, source="curated", source_key=source_key,
-            name=name, description=description, servings=servings, instructions=instructions,
-            tags=tags, ingredients=rows))
+        session.add(Recipe(owner_user_id=None, source="curated", source_key=source_key, name=entry["name"],
+                           description=entry["description"], servings=entry["servings"],
+                           instructions=entry["instructions"], tags=entry["tags"], ingredients=rows))
         count += 1
     session.commit()
     return count
@@ -151,7 +179,7 @@ def recipe_read(session: Session, user_id: str, recipe: Recipe, remaining: Total
         ingredients=ingredient_reads, why_it_fits=fit)
 
 
-def recommend(session: Session, user_id: str, meal_type: str | None = None, limit: int = 8, now=None, dashboard=None) -> list[RecipeRead]:
+def recommend(session: Session, user_id: str, meal_type: str | None = None, limit: int = 40, now=None, dashboard=None) -> list[RecipeRead]:
     user = get_user(session, user_id)
     dashboard = dashboard or build_dashboard(session, user_id, now)
     remaining = None
@@ -163,7 +191,7 @@ def recommend(session: Session, user_id: str, meal_type: str | None = None, limi
             carbs_g=Decimal(str(user.profile.carb_target_g))-current.carbs_g if user.profile.carb_target_g is not None else Decimal("0"),
             fat_g=Decimal(str(user.profile.fat_target_g))-current.fat_g if user.profile.fat_target_g is not None else Decimal("0"))
     recipes = list(session.scalars(recipe_query().where(or_(Recipe.owner_user_id.is_(None),
-        Recipe.owner_user_id == user_id)).limit(60)))
+        Recipe.owner_user_id == user_id)).limit(120)))
     restrictions = _restrictions(session, user_id)
     ranked = []
     for recipe in recipes:

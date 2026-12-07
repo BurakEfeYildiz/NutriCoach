@@ -18,6 +18,8 @@ class User(Base):
     email: Mapped[str | None] = mapped_column(String(320), unique=True)
     timezone: Mapped[str] = mapped_column(String(64), default="Europe/Istanbul")
     password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    approval_status: Mapped[str] = mapped_column(String(20), default="approved", server_default="approved")
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
     updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=True)
     profile: Mapped["UserProfile"] = relationship(

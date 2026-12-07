@@ -5,7 +5,7 @@
   display: none;
 }
 .muted {
-  color: var(--color-text-muted);
+  color: var(--text-muted);
 }
 .row {
   display: flex;
@@ -18,7 +18,7 @@
   gap: var(--space-4);
 }
 .text-small {
-  font-size: var(--font-size-sm);
+  font-size: var(--fs-label);
 }
 .sr-only {
   position: absolute;

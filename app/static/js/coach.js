@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       loadingHistory?.remove();
 
       if (!messages || messages.length === 0) {
-        welcomePlaceholder.style.display = "block";
+        welcomePlaceholder.style.display = "grid";
       } else {
         welcomePlaceholder.style.display = "none";
         messages.forEach((msg) => appendMessageBubble(msg));
@@ -218,16 +218,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     const isUser = msg.role === "user";
     const wrapper = document.createElement("div");
     wrapper.className = `chat-bubble-wrapper ${isUser ? "bubble-user" : "bubble-assistant"}`;
+    const body = document.createElement("div");
+    body.className = "bubble-body";
 
     const bubble = document.createElement("div");
     bubble.className = "chat-bubble";
     if (isUser) bubble.textContent = msg.content;
     else {
       bubble.classList.add("rich-text");
-      bubble.innerHTML = ui.richText(msg.content);
+      bubble.innerHTML = markMacros(ui.richText(msg.content));
     }
-    wrapper.setAttribute("aria-label", isUser ? "Sen" : "Beslenme koçun");
-    wrapper.appendChild(bubble);
+    wrapper.setAttribute("aria-label", isUser ? "Sen" : "Koçun");
+    body.appendChild(bubble);
 
     // Render Action Confirmation Pill (e.g. meal created, weight recorded)
     const actions = userMsgContext?.action_results || msg.action_results || [];
@@ -236,8 +238,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         const pill = document.createElement("div");
         pill.className = "action-pill";
         const label = translateActionType(act.type);
-        pill.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>${label}</span>`;
-        wrapper.appendChild(pill);
+        if (["meal_create", "meal_replace", "meal_delete"].includes(act.type)) pill.classList.add("action-pill-link");
+        pill.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>${label}</span>`;
+        body.appendChild(pill);
       });
     }
 
@@ -246,7 +249,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const timeEl = document.createElement("span");
       timeEl.className = "bubble-timestamp";
       timeEl.textContent = ui.formatTime(msg.created_at);
-      wrapper.appendChild(timeEl);
+      body.appendChild(timeEl);
     }
 
     // Render Grounding Sources Pill/List if present
@@ -269,10 +272,35 @@ document.addEventListener("DOMContentLoaded", async () => {
                     ${sources.map((s) => `<a href="${ui.escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="grounding-link">${escapeHtml(s.title || "Kaynak")} &nearr;</a>`).join("")}
                 </div>
             `;
-      wrapper.appendChild(groundCard);
+      body.appendChild(groundCard);
     }
 
+    if (!isUser) wrapper.appendChild(coachAvatar());
+    wrapper.appendChild(body);
     messagesList.appendChild(wrapper);
+  }
+
+  // Gives the first mention of each macro its data colour, matching the rest of the app.
+  function markMacros(html) {
+    const seen = new Set();
+    return html.replace(/(<[^>]+>)|(?<!\p{L})(protein|karbonhidrat|yağ)(?!\p{L})/giu, (match, tag, word) => {
+      if (tag) return tag;
+      const key = word.toLocaleLowerCase("tr-TR");
+      if (seen.has(key)) return word;
+      seen.add(key);
+      const cls = key === "protein" ? "protein" : key === "yağ" ? "fat" : "carb";
+      return `<span class="macro-word"><i class="macro-dot dot-${cls}"></i>${word}</span>`;
+    });
+  }
+
+  function coachAvatar() {
+    const img = document.createElement("img");
+    img.className = "bubble-avatar";
+    img.src = "/static/brand/coach-avatar.svg";
+    img.alt = "";
+    img.width = 32;
+    img.height = 32;
+    return img;
   }
 
   function escapeHtml(text) {
@@ -301,7 +329,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     bubble.appendChild(document.createElement("br"));
     bubble.appendChild(retryBtn);
-    wrapper.appendChild(bubble);
+    const body = document.createElement("div");
+    body.className = "bubble-body";
+    body.appendChild(bubble);
+    wrapper.append(coachAvatar(), body);
     messagesList.appendChild(wrapper);
   }
 

@@ -1,40 +1,57 @@
+/* NutriCoach design tokens. The only file that may contain raw color values. */
 :root {
   color-scheme: light;
-  --color-primary: #087a4b;
-  --color-primary-hover: #06633d;
-  --color-primary-active: #054f32;
-  --color-accent: #21c77a;
-  --color-accent-soft: #e5f8ee;
-  --color-bg: #fafaf8;
-  --color-surface: #ffffff;
-  --color-surface-secondary: #f5f6f4;
-  --color-surface-subtle: #f8f9f7;
-  --color-surface-tertiary: #eceeeb;
-  --color-text: #171a18;
-  --color-text-secondary: #434944;
-  --color-text-muted: #6e756f;
-  --color-text-subtle: #929891;
-  --color-border: #e6e9e5;
-  --color-border-strong: #d4d9d4;
-  --color-success: #087a4b;
-  --color-warning: #b66a00;
-  --color-danger: #c83f4d;
-  --color-info: #356fd1;
-  --color-on-primary: #ffffff;
-  --color-on-accent: #256652;
-  --color-protein: #df545f;
-  --color-protein-soft: #fff0f1;
-  --color-carbs: #d77d06;
-  --color-carbs-soft: #fff5df;
-  --color-fat: #4778d4;
-  --color-fat-soft: #edf3ff;
-  --color-ai: #7651cc;
-  --color-ai-soft: #f2edff;
-  --color-achievement: #c37a05;
-  --color-danger-text: #a33232;
-  --color-warning-text: #855615;
-  --color-info-text: #265c9c;
-  --color-scrim: rgb(16 21 18 / 48%);
+
+  /* Surfaces */
+  --bg: #FAF8FC;
+  --surface: #FFFFFF;
+  --surface-2: #F3F0FA;
+  --track: #ECE8F6;
+  --border: #E7E3F0;
+
+  /* Text */
+  --text: #1F1B2E;
+  --text-muted: #6E6880;
+
+  /* Brand */
+  --brand: #7C6CF2;
+  --primary: #6C5CE7;
+  --primary-hover: #5B4BD6;
+  --on-primary: #FFFFFF;
+  --primary-soft: #ECE8F6;
+  --link: #6450E0;
+  --accent: #FF8F70;
+  --accent-text: #C2522F;
+
+  /* Macros: a brand-independent data language */
+  --protein: #FF8F70;
+  --carb: #F7C35F;
+  --fat: #5FB8E8;
+
+  /* States */
+  --success: #2FA57A;
+  --success-text: #1F7A52;
+  --warning: #F2994A;
+  --warning-soft: #FFF1E6;
+  --warning-text: #A8561A;
+  --danger: #C93A50;
+  --danger-soft: #FDF2F4;
+  --success-soft: #E5F5EE;
+
+  --focus-ring: 0 0 0 3px rgba(124, 108, 242, 0.35);
+  --scrim: rgba(31, 27, 46, 0.42);
+  --shadow-card: 0 1px 2px rgba(31, 27, 46, 0.04), 0 4px 16px rgba(31, 27, 46, 0.04);
+  --shadow-pop: 0 12px 40px rgba(31, 27, 46, 0.14);
+  --shadow-segment: 0 1px 3px rgba(31, 27, 46, 0.12);
+
+  /* Shape, space, motion */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --space: 4px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -43,107 +60,83 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-pill: 999px;
-  --shadow-xs: 0 1px 2px rgb(20 25 21 / 4%);
-  --shadow-sm: 0 8px 24px rgb(20 25 21 / 6%);
-  --shadow-md: 0 18px 48px rgb(20 25 21 / 9%);
-  --shadow-overlay: 0 24px 80px rgb(0 0 0 / 18%);
-  --font-family:
-    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.375rem;
-  --font-size-2xl: 1.75rem;
-  --font-size-3xl: 2.5rem;
-  --font-size-display: clamp(2.75rem, 7vw, 4.75rem);
-  --font-size-metric: clamp(2.5rem, 5vw, 4rem);
-  --font-regular: 400;
-  --font-medium: 500;
-  --font-semibold: 600;
-  --font-bold: 700;
-  --line-height: 1.6;
-  --line-heading: 1.2;
-  --tracking-heading: -0.04em;
-  --tracking-label: 0.07em;
-  --control-height-sm: 44px;
-  --control-height-md: 48px;
-  --control-height-lg: 52px;
-  --content-max-width: 1180px;
-  --content-chat-width: 840px;
-  --content-form-width: 880px;
-  --sidebar-width: 232px;
-  --header-height: 64px;
-  --mobile-nav-height: 74px;
-  --auth-card-width: 460px;
-  --duration-fast: 140ms;
-  --duration-normal: 240ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-ring: 700ms;
+
+  /* Typography */
+  --font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+  --fs-hero: 2.375rem;   /* 38px */
+  --fs-page: 1.5rem;     /* 24px */
+  --fs-card: 1.0625rem;  /* 17px */
+  --fs-body: 0.9375rem;  /* 15px */
+  --fs-label: 0.8125rem; /* 13px */
+  --fs-tiny: 0.75rem;
+
+  /* Layout */
+  --app-width: 560px;
+  --control-height: 48px;
+  --tabbar-height: 68px;
+  --header-height: 60px;
 }
+
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-primary: #4cdb91;
-  --color-primary-hover: #6ae5a5;
-  --color-primary-active: #34c57c;
-  --color-accent: #38d88a;
-  --color-accent-soft: #153728;
-  --color-bg: #101210;
-  --color-surface: #171a17;
-  --color-surface-secondary: #202420;
-  --color-surface-subtle: #1c201c;
-  --color-surface-tertiary: #292e29;
-  --color-text: #f1f4f1;
-  --color-text-secondary: #cbd1cc;
-  --color-text-muted: #9fa7a0;
-  --color-text-subtle: #7a827b;
-  --color-border: #2c322d;
-  --color-border-strong: #414942;
-  --color-success: #4cdb91;
-  --color-warning: #f0ad43;
-  --color-danger: #f07882;
-  --color-info: #78a4f3;
-  --color-on-primary: #0d1b13;
-  --color-on-accent: #75e3a9;
-  --color-protein: #f27b84;
-  --color-protein-soft: #382024;
-  --color-carbs: #eda63e;
-  --color-carbs-soft: #342a18;
-  --color-fat: #79a0ec;
-  --color-fat-soft: #1e2940;
-  --color-ai: #ad91ee;
-  --color-ai-soft: #2b2340;
-  --color-achievement: #edb34d;
-  --color-danger-text: #f09d9d;
-  --color-warning-text: #e6bd80;
-  --color-info-text: #97c5ff;
-  --shadow-md: 0 12px 40px rgb(0 0 0 / 16%);
+  --bg: #13111C;
+  --surface: #1D1A29;
+  --surface-2: #26223A;
+  --track: #2E2944;
+  --border: #2E2944;
+
+  --text: #F3F1FA;
+  --text-muted: #A39DB8;
+
+  --brand: #9A8CFF;
+  --primary: #9A8CFF;
+  --primary-hover: #AFA3FF;
+  --on-primary: #16122E;
+  --primary-soft: #2A2546;
+  --link: #B3A8FF;
+  --accent: #FFA285;
+  --accent-text: #FFA285;
+
+  --protein: #FF9C80;
+  --carb: #FAD06F;
+  --fat: #74C6F0;
+
+  --success: #4CC795;
+  --success-text: #4CC795;
+  --warning: #FFAD66;
+  --warning-soft: #3A2A1E;
+  --warning-text: #FFAD66;
+  --danger: #FF6B81;
+  --danger-soft: #3A1E26;
+  --success-soft: #1C3229;
+
+  --focus-ring: 0 0 0 3px rgba(154, 140, 255, 0.45);
+  --scrim: rgba(5, 4, 10, 0.6);
+  --shadow-card: none;
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.45);
+  --shadow-segment: none;
 }
-/* Semantic aliases used by dynamic chart/progress modules. */
+
+/* Legacy aliases kept so older scripts and inline styles resolve to the new palette. */
 :root {
-  --primary: var(--color-primary);
-  --accent: var(--color-primary);
-  --accent-text: var(--color-on-accent);
-  --accent-soft: var(--color-accent-soft);
-  --surface: var(--color-surface);
-  --surface-secondary: var(--color-surface-secondary);
-  --surface-tertiary: var(--color-surface-tertiary);
-  --text: var(--color-text);
-  --text-secondary: var(--color-text-secondary);
-  --text-muted: var(--color-text-muted);
-  --text-subtle: var(--color-text-muted);
-  --border: var(--color-border);
-  --danger: var(--color-danger-text);
-  --warning: var(--color-warning-text);
-  --danger-soft: color-mix(
-    in srgb,
-    var(--color-danger) 12%,
-    var(--color-surface)
-  );
+  --color-primary: var(--primary);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-protein: var(--protein);
+  --color-carbs: var(--carb);
+  --color-fat: var(--fat);
+  --surface-secondary: var(--surface-2);
+  --accent-soft: var(--primary-soft);
+  --text-subtle: var(--text-muted);
+  --text-secondary: var(--text-muted);
 }

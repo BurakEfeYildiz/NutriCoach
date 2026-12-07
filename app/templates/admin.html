@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "components/primitives.html" import icon %}
+{% block title %}Yönetim — NutriCoach{% endblock %}
+{% block content %}
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Kayıt istekleri</h1>
+      <p class="page-sub">Onayladığın kişiler giriş yapabilir.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="pendingTitle">
+    <div class="section-head"><h2 id="pendingTitle">Bekleyenler</h2><span class="badge">{{ pending_users|length }}</span></div>
+    {% if pending_users %}
+      <div class="card list-card">
+        {% for item in pending_users %}
+          <div class="list-row admin-row admin-pending">
+            <span class="user-avatar" aria-hidden="true">{{ (item.name or "?")[:1]|upper }}</span>
+            <div class="list-row-main">
+              <strong>{{ item.name }}</strong>
+              <span class="muted">{{ item.email }} · {{ item.created_at.strftime("%d.%m.%Y %H:%M") }}</span>
+            </div>
+            <div class="admin-actions">
+            <form method="post" action="/admin/users/{{ item.id }}/reject">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+              <button class="btn btn-ghost btn-sm" type="submit">Reddet</button>
+            </form>
+            <form method="post" action="/admin/users/{{ item.id }}/approve">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+              <button class="btn btn-secondary btn-sm" type="submit">{{ icon('check') }} Onayla</button>
+            </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card empty-state">
+        <img src="/static/brand/mascot-happy.svg" alt="" width="88" height="88" />
+        <p>Bekleyen kayıt isteği yok.</p>
+      </div>
+    {% endif %}
+  </section>
+
+  {% if recent_users %}
+  <section class="section" aria-labelledby="recentTitle">
+    <div class="section-head"><h2 id="recentTitle">Son kullanıcılar</h2></div>
+    <div class="card list-card">
+      {% for item in recent_users %}
+        <div class="list-row admin-row">
+          <div class="list-row-main">
+            <strong>{{ item.name }}</strong>
+            <span class="muted">{{ item.email }}</span>
+          </div>
+          {% if item.approval_status == "rejected" %}
+            <form method="post" action="/admin/users/{{ item.id }}/approve">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+              <button class="btn btn-ghost btn-sm" type="submit">Onayla</button>
+            </form>
+            <span class="badge">Reddedildi</span>
+          {% else %}
+            <span class="badge badge-success">Onaylı</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endblock %}

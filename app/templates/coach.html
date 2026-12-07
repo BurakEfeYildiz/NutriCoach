@@ -1,146 +1,57 @@
 {% extends "base.html" %}
-
+{% from "components/primitives.html" import icon %}
 {% block title %}Koç — NutriCoach{% endblock %}
-
 {% block content %}
-  <div class="view-container coach-view">
-    <section class="coach-header-card">
-      <div class="coach-avatar" aria-hidden="true">{{ brand(true) }}</div>
-      <div class="coach-details">
-        <h1 class="coach-name">NutriCoach AI</h1>
-        <span class="coach-status-text"
-          >Kişisel hedeflerine ve kayıtlarına göre öneriler sunar</span
-        >
-        <span class="coach-context-line" id="coachContextLine">Bugünkü özet hazırlanıyor…</span>
+  <div class="coach-view">
+    <header class="coach-bar">
+      <img class="coach-bar-avatar" src="/static/brand/coach-avatar.svg" alt="" width="44" height="44" />
+      <div class="coach-bar-text">
+        <h1>Koçun</h1>
+        <span class="coach-context" id="coachContextLine">Bugünkü özet hazırlanıyor…</span>
       </div>
-    </section>
-    <div class="coach-quick-prompts" aria-label="Koça hızlı sorular"><button class="chip" type="button" data-prompt="Bugün beslenmem nasıl gidiyor?">Bugünüm</button><button class="chip" type="button" data-prompt="Bugün ne yemeliyim?">Ne yemeliyim?</button><button class="chip" type="button" data-prompt="Bu haftamı değerlendirir misin?">Haftam</button></div>
+    </header>
 
-    <div
-      class="chat-stream-container"
-      id="chatStream"
-      role="log"
-      aria-live="polite"
-    >
+    <div class="chat-stream" id="chatStream" role="log" aria-live="polite" aria-label="Koçla sohbet">
       <div class="chat-loading-history" id="chatLoadingHistory">
-        <div class="skeleton-bubble skeleton-user"></div>
         <div class="skeleton-bubble skeleton-assistant"></div>
+        <div class="skeleton-bubble skeleton-user"></div>
       </div>
 
-      <div class="initially-hidden chat-welcome-placeholder" id="chatWelcome">
-        <div class="welcome-icon">
-          <svg
-            viewBox="0 0 24 24"
-            width="36"
-            height="36"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          >
-            <path
-              d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
-            ></path>
-          </svg>
-        </div>
-        <h2>Bugün nasıl gidiyor?</h2>
-        <p>
-          Yediklerini yaz, gününü değerlendir veya bir sonraki öğün için fikir al.
-        </p>
-        <div class="suggestion-chips">
-          <button class="chip" data-prompt="Bugün durumum nasıl?">
-            Bugünkü dengem
-          </button>
-          <button
-            class="chip"
-            data-prompt="200 gram tavuk göğsü ve 150 gram bulgur pilavı yedim."
-          >
-            Yediklerimi kaydet
-          </button>
-          <button
-            class="chip"
-            data-prompt="Akşam yemeği için hafif ne önerirsin?"
-          >
-            Akşam için bir fikir
-          </button>
+      <div class="initially-hidden chat-welcome" id="chatWelcome">
+        <img src="/static/brand/mascot-coach.svg" alt="" width="120" height="120" />
+        <h2>Merhaba! Ben senin beslenme koçunum.</h2>
+        <p>Ne yediğini yaz, kaydedeyim. Gününü sor, birlikte bakalım.</p>
+        <div class="welcome-prompts">
+          <button class="chip" type="button" data-prompt="200 gram tavuk göğsü ve 150 gram bulgur pilavı yedim.">"200 g tavuk ve bulgur pilavı yedim"</button>
+          <button class="chip" type="button" data-prompt="Bugün durumum nasıl?">"Bugün durumum nasıl?"</button>
+          <button class="chip" type="button" data-prompt="Akşam yemeği için hafif ne önerirsin?">"Akşam için hafif ne yesem?"</button>
         </div>
       </div>
 
-      <div class="chat-messages-list" id="chatMessagesList"></div>
+      <div class="chat-messages" id="chatMessagesList"></div>
 
-      <div
-        class="initially-hidden typing-bubble"
-        id="typingIndicator"
-        aria-label="Koç yazıyor"
-      >
-        <div class="typing-dot"></div>
-        <div class="typing-dot"></div>
-        <div class="typing-dot"></div>
+      <div class="initially-hidden typing-row" id="typingIndicator" aria-label="Koç yazıyor">
+        <img class="bubble-avatar" src="/static/brand/coach-avatar.svg" alt="" width="32" height="32" />
+        <div class="typing-bubble"><span></span><span></span><span></span></div>
       </div>
     </div>
 
-    <div class="chat-composer-wrapper">
-      <form class="chat-composer-form" id="chatForm">
-        <input
-          type="file"
-          id="coachPhotoInput"
-          accept="image/jpeg,image/png,image/webp"
-          capture="environment"
-          class="initially-hidden"
-        />
-        <button
-          type="button"
-          class="btn-composer-action"
-          id="btnCoachPhoto"
-          aria-label="Fotoğraftan Öğün Analiz Et"
-          title="Fotoğraftan Öğün Analiz Et"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
-            ></path>
-            <circle cx="12" cy="13" r="4"></circle>
-          </svg>
-        </button>
-        <textarea
-          id="chatInput"
-          class="chat-input"
-          rows="1"
-          placeholder="Koçuna bir mesaj yaz…"
-          aria-label="Mesajınız"
-          required
-        ></textarea>
-        <button type="submit" class="btn-send" id="btnSend" aria-label="Gönder">
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="22" y1="2" x2="11" y2="13"></line>
-            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-          </svg>
-        </button>
+    <div class="composer">
+      <div class="chip-row composer-prompts" aria-label="Hızlı sorular">
+        <button class="chip" type="button" data-prompt="Bugün beslenmem nasıl gidiyor?">Bugünüm</button>
+        <button class="chip" type="button" data-prompt="Bugün ne yemeliyim?">Ne yesem?</button>
+        <button class="chip" type="button" data-prompt="Bu haftamı değerlendirir misin?">Haftam</button>
+        <button class="chip" type="button" data-prompt="Protein hedefime nasıl ulaşırım?">Protein</button>
+      </div>
+      <form class="composer-form" id="chatForm">
+        <input type="file" id="coachPhotoInput" accept="image/jpeg,image/png,image/webp" capture="environment" hidden />
+        <button type="button" class="composer-btn" id="btnCoachPhoto" aria-label="Fotoğraftan öğün ekle">{{ icon('camera') }}</button>
+        <label class="sr-only" for="chatInput">Mesajın</label>
+        <textarea id="chatInput" class="composer-input" rows="1" placeholder="Koçuna yaz…" required></textarea>
+        <button type="submit" class="composer-send" id="btnSend" aria-label="Gönder">{{ icon('send') }}</button>
       </form>
-      <p class="composer-note">
-        Yapay zekâ yanılabilir. Besin tahminlerini kaydetmeden önce kontrol et.
-      </p>
+      <p class="composer-note">Yapay zekâ yanılabilir; kaydetmeden önce değerleri kontrol et.</p>
     </div>
   </div>
 {% endblock %}
-
-{% block scripts %}
-  <script src="/static/js/coach.js?v=ui-v2"></script>
-{% endblock %}
+{% block scripts %}<script src="/static/js/coach.js?v=3"></script>{% endblock %}

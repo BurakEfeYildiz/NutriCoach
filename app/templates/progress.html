@@ -1,192 +1,131 @@
 {% extends "base.html" %}
-
+{% from "components/primitives.html" import icon %}
 {% block title %}İlerleme — NutriCoach{% endblock %}
-
 {% block content %}
-  <div class="view-container progress-view">
-    <header class="page-heading progress-heading">
-      <div><span class="eyebrow">İLERLEMEN</span><h1>Ritmini takip et</h1><p class="page-description">Kilo eğilimini, kayıt düzenini ve haftalık beslenmeni birlikte gör.</p></div>
-      <button class="btn btn-primary" id="btnOpenAddWeight">+ Kilo ekle</button>
-    </header>
-    <section class="card weight-hero-card">
-      <div class="card-header-flex">
-        <div>
-          <span class="hero-label">KİLO TAKİBİ</span>
-          <h2 class="card-headline">Hedefe doğru</h2>
-        </div>
-        <div class="chart-range-filter" role="group" aria-label="Grafik zaman aralığı"><button type="button" data-weight-range="7">7G</button><button type="button" data-weight-range="30" class="active">30G</button><button type="button" data-weight-range="90">90G</button><button type="button" data-weight-range="all">Tümü</button></div>
-      </div>
-
-      <div class="weight-metrics-row">
-        <div class="weight-main-stat">
-          <span class="latest-weight-label">Son ölçüm</span>
-          <span class="weight-display-val" id="currentWeightVal">—</span>
-          <span class="weight-display-unit">kg</span>
-          <span class="trend-pill" id="weightTrendPill">Veri bekleniyor</span>
-        </div>
-
-        <div class="weight-meta-stats">
-          <div class="stat-box">
-            <span class="stat-box-label" title="Ölçümlerin günlük dalgalanmaları yumuşatılmış hâli">Trend ağırlığı</span>
-            <span class="stat-box-val" id="trendWeightVal">—</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-box-label">Hedef kilo</span>
-            <span class="stat-box-val" id="goalWeightVal">—</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-box-label">Hedefe kalan</span>
-            <span class="stat-box-val" id="remainingWeightVal">—</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-box-label">Haftalık değişim</span>
-            <span class="stat-box-val" id="weightDeltaVal">—</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="chart-container" id="chartContainer">
-        <div class="chart-placeholder" id="chartPlaceholder">
-          Kilo grafiği için en az bir ölçüm gereklidir.
-        </div>
-        <svg
-          id="weightSvgChart"
-          class="initially-hidden weight-svg-chart"
-          viewBox="0 0 600 220"
-          preserveAspectRatio="xMidYMid meet"
-          role="img"
-          aria-label="Tarihe göre kilo ölçümleri"
-        ></svg>
-      </div>
-      <p class="form-help" id="adaptiveWeightTrend">Yumuşatılmış eğilim ölçümlerden hesaplanır; tartının gösterdiği kilo değildir.</p>
-    </section>
-
-    <div class="progress-intelligence-grid">
-      <section class="card adaptive-summary-card" aria-labelledby="paceTitle">
-        <span class="eyebrow">KİŞİSEL RİTMİN</span><h2 class="section-title" id="paceTitle">Plan ve eğilim</h2>
-        <dl class="adaptive-facts"><div><dt>Planlanan hız</dt><dd id="plannedPace">—</dd></div><div><dt>Gerçek eğilim hızı</dt><dd id="actualPace">Yeterli ölçüm yok</dd></div><div><dt>Planlanan hedef aralığı</dt><dd id="plannedEta">—</dd></div><div><dt>Eğilime göre aralık</dt><dd id="trendEta">Yeterli ölçüm yok</dd></div></dl>
-        <p id="adaptiveExpenditure" class="muted">Enerji harcaması tahmini yükleniyor…</p>
-      </section>
-      <section class="card adaptive-summary-card" aria-labelledby="consistencyTitle">
-        <span class="eyebrow">DÜZENLİ FARKINDALIK</span><h2 class="section-title" id="consistencyTitle">Kayıt tutarlılığı</h2>
-        <div class="consistency-metrics"><div><strong id="loggingStreak">—</strong><span>günlük seri</span></div><div><strong id="consistencyRate">—</strong><span>son 14 gün</span></div></div>
-        <p id="consistencyExplanation" class="muted">Eksik bir gün bütün ilerlemeyi silmez.</p>
-        <div id="achievementList" class="achievement-list" aria-label="Başarılar"></div>
-      </section>
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">İlerleme</h1>
+      <p class="page-sub">Kilon, düzenin ve haftan bir bakışta.</p>
     </div>
+    <button type="button" class="btn btn-primary btn-sm" id="btnOpenAddWeight">{{ icon('plus') }} Kilo</button>
+  </header>
 
-    <section class="card activity-card">
-      <div class="card-header-flex"><div><span class="hero-label">BUGÜNKÜ HAREKET</span><h2 class="card-headline">Aktivite</h2></div><div class="row"><button class="btn btn-secondary btn-sm" id="btnAddSteps">Adım gir</button><button class="btn btn-primary btn-sm" id="btnAddWorkout">Egzersiz ekle</button></div></div>
-      <div class="weekly-stats-grid"><div class="weekly-stat"><span class="wstat-label">Adım</span><span class="wstat-value" id="todaySteps">—</span></div><div class="weekly-stat"><span class="wstat-label">Egzersiz süresi</span><span class="wstat-value" id="todayWorkoutMinutes">—</span></div><div class="weekly-stat"><span class="wstat-label">Tahmini aktivite enerjisi</span><span class="wstat-value" id="todayActivityCalories">—</span></div></div>
-      <p class="footnote-text">Aktivite enerjisi tahminidir; günlük beslenme hedefine otomatik eklenmez.</p>
-      <div id="todayWorkouts" class="weight-logs-list"></div>
-    </section>
-
-    <section class="card nutrition-summary-card">
-      <div class="card-header-flex">
-        <div>
-          <span class="hero-label">7 GÜNLÜK BESLENME</span>
-          <h2 class="card-headline">Haftaya bakış</h2>
-        </div>
-        <span class="badge" id="recordedDaysBadge">— gün kayıtlı</span>
+  <section class="card weight-card" aria-labelledby="weightTitle">
+    <div class="weight-top">
+      <div>
+        <h2 class="label" id="weightTitle">Güncel kilo</h2>
+        <p class="weight-now"><strong class="num" id="currentWeightVal">—</strong><span>kg</span></p>
+        <p class="weight-change" id="weightChange">&nbsp;</p>
       </div>
-
-      <div class="weekly-stats-grid">
-        <div class="weekly-stat">
-          <span class="wstat-label">Kayıtlı gün ortalaması</span>
-          <span class="wstat-value" id="weeklyAvgCalories">— kcal</span>
-        </div>
-        <div class="weekly-stat">
-          <span class="wstat-label">Eksik gün</span>
-          <span class="wstat-value" id="weeklyMissingDays">— gün</span>
-        </div>
+      <div class="weight-goal">
+        <span class="label">Hedef</span>
+        <strong class="num" id="goalWeightVal">—</strong>
+        <span class="weight-goal-left num" id="remainingWeightVal">&nbsp;</span>
       </div>
-      <div
-        class="weekly-chart"
-        id="weeklyChart"
-        aria-label="Son yedi günün kalori kayıtları"
-      ></div>
-      <p class="footnote-text">
-        Eksik günler sıfır kalori sayılmaz. Haftalık değerlendirme yalnızca yeterli görünen kayıt günlerini kullanır.
-      </p>
-    </section>
-    <section class="card weekly-review-card" aria-labelledby="weeklyReviewTitle"><div class="card-header-flex"><div><span class="eyebrow">SON 7 GÜN</span><h2 class="card-headline" id="weeklyReviewTitle">Haftalık değerlendirme</h2></div><a href="/coach" id="weeklyCoachLink" class="btn btn-secondary btn-sm" data-coach-draft="Bu haftaki beslenme ve kilo eğilimimi değerlendirir misin?">Koçla yorumla</a></div><p id="adaptiveWeekly" class="muted">Değerlendirme yükleniyor…</p><div class="weekly-review-metrics"><div><span>Yeterli kayıt</span><strong id="reviewUsableDays">—</strong></div><div><span>Ortalama enerji</span><strong id="reviewCalories">—</strong></div><div><span>Protein hedefi</span><strong id="reviewProtein">—</strong></div><div><span>Aktivite</span><strong id="reviewActivity">—</strong></div></div><p id="adaptiveTargetSuggestion" class="form-help"></p></section>
+    </div>
+    <div class="segmented range-switch" role="group" aria-label="Grafik aralığı">
+      <button type="button" data-weight-range="7" aria-pressed="false">7 gün</button>
+      <button type="button" data-weight-range="30" aria-pressed="true" class="active">30 gün</button>
+      <button type="button" data-weight-range="90" aria-pressed="false">90 gün</button>
+      <button type="button" data-weight-range="all" aria-pressed="false">Tümü</button>
+    </div>
+    <div class="chart-box" id="chartContainer">
+      <div class="chart-empty" id="chartPlaceholder">Grafik için en az iki ölçüm gerekli.</div>
+      <svg id="weightSvgChart" class="weight-chart" viewBox="0 0 320 200" preserveAspectRatio="none" role="img" aria-label="Tarihe göre kilo ölçümleri" hidden></svg>
+    </div>
+    <p class="chart-legend" id="chartLegend" hidden><span class="legend-line"></span>Ölçümler <span class="legend-dash"></span>Eğilim</p>
+  </section>
 
-    <section class="weight-history-section">
-      <h2 class="section-title">Geçmiş ölçümler</h2>
-      <div class="weight-logs-list" id="weightLogsList">
-        <div class="skeleton-card"></div>
+  <section class="stat-tiles" aria-label="Özet">
+    <div class="card stat-tile">
+      <span class="stat-icon stat-icon-accent">{{ icon('flame') }}</span>
+      <strong class="num" id="loggingStreak">—</strong>
+      <span class="label">gün seri</span>
+    </div>
+    <div class="card stat-tile">
+      <span class="stat-icon">{{ icon('today') }}</span>
+      <strong class="num" id="weeklyAvgCalories">—</strong>
+      <span class="label">ort. kcal/gün</span>
+    </div>
+    <div class="card stat-tile">
+      <span class="stat-icon stat-icon-protein">{{ icon('check') }}</span>
+      <strong class="num" id="reviewProtein">—</strong>
+      <span class="label">protein günü</span>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="weekTitle">
+    <div class="section-head">
+      <h2 id="weekTitle">Bu hafta</h2>
+      <span class="badge" id="recordedDaysBadge">— / 7 gün</span>
+    </div>
+    <div class="card week-card">
+      <div class="week-chart" id="weeklyChart" role="img" aria-label="Son yedi günün kalori kayıtları"></div>
+      <p class="week-review" id="adaptiveWeekly">Değerlendirme yükleniyor…</p>
+      <a href="/coach" class="link-subtle" id="weeklyCoachLink" data-coach-draft="Bu haftaki beslenme ve kilo eğilimimi değerlendirir misin?">Koçla yorumla {{ icon('chevron-right') }}</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="activityTitle">
+    <div class="section-head">
+      <h2 id="activityTitle">Bugünkü hareket</h2>
+    </div>
+    <div class="card activity-card">
+      <div class="activity-stats">
+        <div><span class="stat-icon">{{ icon('steps') }}</span><strong class="num" id="todaySteps">—</strong><span class="label">adım</span></div>
+        <div><span class="stat-icon">{{ icon('dumbbell') }}</span><strong class="num" id="todayWorkoutMinutes">—</strong><span class="label">dk egzersiz</span></div>
+        <div><span class="stat-icon stat-icon-accent">{{ icon('flame') }}</span><strong class="num" id="todayActivityCalories">—</strong><span class="label">kcal yakım</span></div>
       </div>
-    </section>
-  </div>
+      <div class="activity-actions">
+        <button class="btn btn-secondary btn-sm" id="btnAddSteps" type="button">{{ icon('steps') }} Adım gir</button>
+        <button class="btn btn-secondary btn-sm" id="btnAddWorkout" type="button">{{ icon('dumbbell') }} Egzersiz ekle</button>
+      </div>
+      <div id="todayWorkouts" class="workout-list"></div>
+    </div>
+  </section>
 
-  <dialog
-    id="modalProgressWeight"
-    class="app-dialog modal-form-dialog"
-    aria-label="İşlem penceresi"
-  >
+  <section class="section" aria-labelledby="historyTitle">
+    <div class="section-head">
+      <h2 id="historyTitle">Son ölçümler</h2>
+      <button type="button" class="link-subtle" id="btnAllWeights" hidden>Tümünü gör</button>
+    </div>
+    <div class="card list-card" id="weightLogsList"><div class="skeleton-card"></div></div>
+  </section>
+
+  <details class="card details-card">
+    <summary><span>Plan ve eğilim detayları</span>{{ icon('chevron-down') }}</summary>
+    <dl class="fact-list">
+      <div><dt>Eğilim kilosu</dt><dd class="num" id="trendWeightVal">—</dd></div>
+      <div><dt>Haftalık değişim</dt><dd class="num" id="weightDeltaVal">—</dd></div>
+      <div><dt>Planlanan hız</dt><dd id="plannedPace">—</dd></div>
+      <div><dt>Gerçek eğilim hızı</dt><dd id="actualPace">—</dd></div>
+      <div><dt>Plana göre hedef tarihi</dt><dd id="plannedEta">—</dd></div>
+      <div><dt>Eğilime göre hedef tarihi</dt><dd id="trendEta">—</dd></div>
+      <div><dt>Tahmini günlük harcama</dt><dd id="adaptiveExpenditure">—</dd></div>
+      <div><dt>Kayıt düzeni (14 gün)</dt><dd class="num" id="consistencyRate">—</dd></div>
+    </dl>
+    <p class="form-help" id="adaptiveTargetSuggestion"></p>
+    <div id="achievementList" class="achievement-list" aria-label="Başarılar"></div>
+  </details>
+
+  <dialog id="modalAllWeights" class="app-dialog" aria-labelledby="allWeightsTitle">
+    <div class="dialog-card">
+      <div class="dialog-header"><h2 class="dialog-title" id="allWeightsTitle">Tüm ölçümler</h2><button type="button" class="dialog-close" data-close-all-weights aria-label="Kapat">{{ icon('close') }}</button></div>
+      <div class="list-card plain" id="allWeightsList"></div>
+    </div>
+  </dialog>
+
+  <dialog id="modalProgressWeight" class="app-dialog" aria-labelledby="weightDialogTitle">
     <form method="dialog" class="dialog-card" id="formProgressWeight">
-      <div class="dialog-header">
-        <h3 class="dialog-title">Kilo kaydet</h3>
-        <button
-          type="button"
-          class="dialog-close"
-          id="btnCloseProgressWeight"
-          aria-label="Kapat"
-        >
-          &times;
-        </button>
-      </div>
+      <div class="dialog-header"><h2 class="dialog-title" id="weightDialogTitle">Kilo kaydet</h2><button type="button" class="dialog-close" id="btnCloseProgressWeight" aria-label="Kapat">{{ icon('close') }}</button></div>
       <div class="dialog-body">
-        <div class="form-field">
-          <label class="form-label" for="inputProgressWeightKg"
-            >Kilo (kg)</label
-          >
-          <input
-            type="number"
-            id="inputProgressWeightKg"
-            class="form-control"
-            placeholder="75.5"
-            step="0.05"
-            min="10"
-            max="500"
-            required
-          />
-        </div>
-        <div class="form-field">
-          <label class="form-label" for="inputProgressWeightTime"
-            >Tarih ve saat</label
-          >
-          <input
-            type="datetime-local"
-            id="inputProgressWeightTime"
-            class="form-control"
-            required
-          />
-        </div>
+        <div class="form-field"><label class="form-label" for="inputProgressWeightKg">Kilo (kg)</label><input type="number" inputmode="decimal" id="inputProgressWeightKg" class="form-control weight-input" placeholder="75,5" step="0.05" min="10" max="500" required /></div>
+        <div class="form-field"><label class="form-label" for="inputProgressWeightTime">Tarih ve saat</label><input type="datetime-local" id="inputProgressWeightTime" class="form-control" required /></div>
       </div>
-      <div class="dialog-actions">
-        <button
-          type="button"
-          class="btn btn-secondary"
-          id="btnCancelProgressWeight"
-        >
-          Vazgeç
-        </button>
-        <button
-          type="submit"
-          class="btn btn-primary"
-          id="btnSubmitProgressWeight"
-        >
-          Kaydet
-        </button>
-      </div>
+      <div class="dialog-actions"><button type="submit" class="btn btn-primary" id="btnSubmitProgressWeight">Kaydet</button></div>
     </form>
   </dialog>
-  <dialog id="modalSteps" class="app-dialog modal-form-dialog"><form method="dialog" class="dialog-card" id="formSteps"><div class="dialog-header"><h3 class="dialog-title">Bugünkü adım</h3><button type="button" class="dialog-close" data-close-steps aria-label="Pencereyi kapat">&times;</button></div><div class="dialog-body"><div class="form-field"><label class="form-label" for="inputSteps">Adım sayısı</label><input id="inputSteps" class="form-control" type="number" min="0" max="500000" required></div></div><div class="dialog-actions"><button type="button" class="btn btn-secondary" data-close-steps>Vazgeç</button><button class="btn btn-primary" type="submit">Kaydet</button></div></form></dialog>
-  <dialog id="modalWorkout" class="app-dialog modal-form-dialog"><form method="dialog" class="dialog-card" id="formWorkout"><div class="dialog-header"><h3 class="dialog-title">Egzersiz ekle</h3><button type="button" class="dialog-close" data-close-workout aria-label="Pencereyi kapat">&times;</button></div><div class="dialog-body"><div class="form-row-2"><div class="form-field"><label class="form-label" for="workoutType">Tür</label><select id="workoutType" class="form-control"><option value="walking">Yürüyüş</option><option value="running">Koşu</option><option value="cycling">Bisiklet</option><option value="strength">Kuvvet</option><option value="swimming">Yüzme</option><option value="yoga">Yoga</option><option value="other">Diğer</option></select></div><div class="form-field"><label class="form-label" for="workoutIntensity">Yoğunluk</label><select id="workoutIntensity" class="form-control"><option value="light">Hafif</option><option value="moderate" selected>Orta</option><option value="vigorous">Yüksek</option></select></div></div><div class="form-field"><label class="form-label" for="workoutDuration">Süre (dakika)</label><input id="workoutDuration" class="form-control" type="number" min="1" max="1440" required></div></div><div class="dialog-actions"><button type="button" class="btn btn-secondary" data-close-workout>Vazgeç</button><button class="btn btn-primary" type="submit">Kaydet</button></div></form></dialog>
+  <dialog id="modalSteps" class="app-dialog" aria-labelledby="stepsTitle"><form method="dialog" class="dialog-card" id="formSteps"><div class="dialog-header"><h2 class="dialog-title" id="stepsTitle">Bugünkü adım</h2><button type="button" class="dialog-close" data-close-steps aria-label="Kapat">{{ icon('close') }}</button></div><div class="dialog-body"><div class="form-field"><label class="form-label" for="inputSteps">Adım sayısı</label><input id="inputSteps" class="form-control" type="number" inputmode="numeric" min="0" max="500000" required></div></div><div class="dialog-actions"><button class="btn btn-primary" type="submit">Kaydet</button></div></form></dialog>
+  <dialog id="modalWorkout" class="app-dialog" aria-labelledby="workoutTitle"><form method="dialog" class="dialog-card" id="formWorkout"><div class="dialog-header"><h2 class="dialog-title" id="workoutTitle">Egzersiz ekle</h2><button type="button" class="dialog-close" data-close-workout aria-label="Kapat">{{ icon('close') }}</button></div><div class="dialog-body"><div class="form-row-2"><div class="form-field"><label class="form-label" for="workoutType">Tür</label><select id="workoutType" class="form-control"><option value="walking">Yürüyüş</option><option value="running">Koşu</option><option value="cycling">Bisiklet</option><option value="strength">Kuvvet</option><option value="swimming">Yüzme</option><option value="yoga">Yoga</option><option value="other">Diğer</option></select></div><div class="form-field"><label class="form-label" for="workoutIntensity">Yoğunluk</label><select id="workoutIntensity" class="form-control"><option value="light">Hafif</option><option value="moderate" selected>Orta</option><option value="vigorous">Yüksek</option></select></div></div><div class="form-field"><label class="form-label" for="workoutDuration">Süre (dakika)</label><input id="workoutDuration" class="form-control" type="number" inputmode="numeric" min="1" max="1440" required></div></div><div class="dialog-actions"><button class="btn btn-primary" type="submit">Kaydet</button></div></form></dialog>
 {% endblock %}
-
-{% block scripts %}
-  <script src="/static/js/progress.js?v=ui-v2-polish"></script>
-{% endblock %}
+{% block scripts %}<script src="/static/js/progress.js?v=3"></script>{% endblock %}

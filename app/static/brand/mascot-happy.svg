@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NutriCoach maskotu kutluyor"><title>NutriCoach maskotu kutluyor</title>
+  <path d="M256 66 C256 52 261 42 268 36" fill="none" stroke="#6B4A3A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M264 50 C284 20 326 22 334 36 C316 60 284 64 264 50 Z" fill="#7C6CF2"/>
+  <path d="M256 64 C318 64 352 150 364 232 C378 322 348 452 256 452 C164 452 134 322 148 232 C160 150 194 64 256 64 Z" fill="#4F7F35"/>
+  <path d="M256 90 C304 90 332 162 342 236 C354 318 328 428 256 428 C184 428 158 318 170 236 C180 162 208 90 256 90 Z" fill="#CFE39A"/>
+  <path d="M256 104 C296 104 318 160 328 226 C300 170 280 130 256 128 Z" fill="#E2EFB8" opacity="0.7"/>
+  <circle cx="256" cy="334" r="62" fill="#9A6A3F"/>
+  <circle cx="236" cy="314" r="17" fill="#B8865A"/>
+  <path d="M204 210 Q218 190 232 210" fill="none" stroke="#1F1B2E" stroke-width="8" stroke-linecap="round"/>
+  <path d="M280 210 Q294 190 308 210" fill="none" stroke="#1F1B2E" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="194" cy="238" rx="17" ry="10" fill="#FF8F70" opacity="0.6"/>
+  <ellipse cx="318" cy="238" rx="17" ry="10" fill="#FF8F70" opacity="0.6"/>
+  <path d="M230 232 Q256 276 282 232 Z" fill="#1F1B2E" stroke="#1F1B2E" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M244 254 Q256 266 268 254 Q256 248 244 254 Z" fill="#FF8F70"/><path d="M108 124 Q112.68 145.32 134 150 Q112.68 154.68 108 176 Q103.32 154.68 82 150 Q103.32 145.32 108 124 Z" fill="#FF8F70"/><path d="M404 100 Q407.6 116.4 424 120 Q407.6 123.6 404 140 Q400.4 123.6 384 120 Q400.4 116.4 404 100 Z" fill="#7C6CF2"/><path d="M420 286 Q422.52 297.48 434 300 Q422.52 302.52 420 314 Q417.48 302.52 406 300 Q417.48 297.48 420 286 Z" fill="#FF8F70"/><path d="M96 314 Q98.88 327.12 112 330 Q98.88 332.88 96 346 Q93.12 332.88 80 330 Q93.12 327.12 96 314 Z" fill="#7C6CF2"/>
+</svg>

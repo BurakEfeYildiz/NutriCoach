@@ -19,6 +19,19 @@ ROOT = Path(__file__).resolve().parents[1]
 STATIC_DIR = ROOT / "app" / "static"
 
 
+def _seed_curated_recipes(session_factory) -> None:
+    """Add any missing curated recipes; idempotent and never blocks startup."""
+    import logging
+    from app.services.recipes import seed_curated
+    try:
+        with session_factory() as session:
+            added = seed_curated(session)
+        if added:
+            logging.getLogger(__name__).info("Seeded %s curated recipes", added)
+    except Exception:  # another instance may be seeding at the same time
+        logging.getLogger(__name__).warning("Curated recipe seeding skipped", exc_info=True)
+
+
 def create_app(settings: Settings | None = None, *, provider: GeminiProvider | None = None) -> FastAPI:
     settings = settings or Settings()
     engine, session_factory = create_database(settings.database_url)
@@ -27,6 +40,8 @@ def create_app(settings: Settings | None = None, *, provider: GeminiProvider | N
     async def lifespan(application: FastAPI):
         try:
             require_current_schema(engine)
+            if settings.app_environment == "production":
+                _seed_curated_recipes(session_factory)
             yield
         finally:
             engine.dispose()

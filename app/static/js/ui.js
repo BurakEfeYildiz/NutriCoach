@@ -117,9 +117,9 @@ const ui = (() => {
   function translateMealType(type) {
     const map = {
       breakfast: "Kahvaltı",
-      lunch: "Öğle Yemeği",
-      dinner: "Akşam Yemeği",
-      snack: "Ara Öğün",
+      lunch: "Öğle",
+      dinner: "Akşam",
+      snack: "Ara öğün",
       extra: "Ekstra",
       other: "Öğün",
     };
@@ -533,6 +533,12 @@ const ui = (() => {
     }
   }
 
+  function syncThemeColor() {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    if (!bg) return;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", bg));
+  }
+
   function setTheme(mode) {
     const validModes = ["light", "dark", "system"];
     const chosen = validModes.includes(mode) ? mode : "system";
@@ -550,15 +556,7 @@ const ui = (() => {
     document.documentElement.setAttribute("data-theme-setting", chosen);
 
     // Update meta theme-color for mobile browser chrome
-    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-    if (metaThemeColor) {
-      metaThemeColor.setAttribute(
-        "content",
-        getComputedStyle(document.documentElement)
-          .getPropertyValue("--color-bg")
-          .trim(),
-      );
-    }
+    syncThemeColor();
 
     updateThemeSwitcherUI(chosen);
   }
@@ -574,17 +572,7 @@ const ui = (() => {
         if (getThemeSetting() === "system") {
           const resolved = e.matches ? "dark" : "light";
           document.documentElement.setAttribute("data-theme", resolved);
-          const metaThemeColor = document.querySelector(
-            'meta[name="theme-color"]',
-          );
-          if (metaThemeColor) {
-            metaThemeColor.setAttribute(
-              "content",
-              getComputedStyle(document.documentElement)
-                .getPropertyValue("--color-bg")
-                .trim(),
-            );
-          }
+          syncThemeColor();
         }
       });
 
@@ -618,7 +606,61 @@ const ui = (() => {
     initTheme();
   }
 
+
+  // --- Meal presentation helpers (shared by Bugün and Öğünler) ---
+  const MEAL_SLOTS = [
+    { type: "breakfast", label: "Kahvaltı", emoji: "☕", share: 0.25 },
+    { type: "lunch", label: "Öğle", emoji: "🥗", share: 0.35 },
+    { type: "dinner", label: "Akşam", emoji: "🍲", share: 0.3 },
+    { type: "snack", label: "Ara öğün", emoji: "🍎", share: 0.1 },
+  ];
+
+  /** A short, readable title built from item names; the raw chat sentence is never the title. */
+  function mealTitle(meal) {
+    const recipe = String(meal.original_description || "").match(/^Tarif: (.{1,80})$/);
+    if (recipe) return recipe[1];
+    const names = (meal.items || []).map((item) => String(item.name || "").trim()).filter(Boolean);
+    if (names.length) {
+      const shown = names.slice(0, 2).map((name) => name.charAt(0).toLocaleUpperCase("tr-TR") + name.slice(1));
+      return names.length > 2 ? `${shown.join(", ")} +${names.length - 2}` : shown.join(", ");
+    }
+    const description = String(meal.original_description || "").trim();
+    if (description && description.length <= 40) return description;
+    return translateMealType(meal.meal_type);
+  }
+
+  function celebrateOnce(message = "Bugünkü hedefini tutturdun!") {
+    const key = "nutricoach_celebrated";
+    const today = localDate();
+    try {
+      if (localStorage.getItem(key) === today) return;
+      localStorage.setItem(key, today);
+    } catch (_) {
+      return;
+    }
+    const card = document.createElement("div");
+    card.className = "celebration";
+    card.setAttribute("role", "status");
+    card.innerHTML = `<div class="celebration-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><img src="/static/brand/mascot-happy.svg" alt="" width="64" height="64"><div><strong>${escapeHtml(message)}</strong><span>Harika gidiyorsun, böyle devam.</span></div><button type="button" class="dialog-close" aria-label="Kapat">&times;</button>`;
+    card.querySelector("button").addEventListener("click", () => card.remove());
+    document.body.appendChild(card);
+    setTimeout(() => card.classList.add("celebration-leaving"), 6000);
+    setTimeout(() => card.remove(), 6400);
+  }
+
+  function setRing(element, fraction) {
+    const fill = element?.querySelector(".ring-fill");
+    if (!fill) return;
+    const pct = Math.max(0, Math.min(1, Number(fraction) || 0)) * 100;
+    fill.style.opacity = pct > 0 ? "1" : "0";
+    requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.strokeDashoffset = String(100 - pct); }));
+  }
+
   return {
+    MEAL_SLOTS,
+    mealTitle,
+    celebrateOnce,
+    setRing,
     escapeHtml,
     localDate,
     richText,
@@ -637,14 +679,3 @@ const ui = (() => {
     initTheme,
   };
 })();
-
-document.addEventListener("DOMContentLoaded", () => {
-  const trigger = document.getElementById("mobileAddButton");
-  const sheet = document.getElementById("mobileAddSheet");
-  const close = document.getElementById("mobileAddClose");
-  trigger?.addEventListener("click", () => sheet?.showModal());
-  close?.addEventListener("click", () => sheet?.close());
-  sheet?.addEventListener("click", (event) => {
-    if (event.target === sheet) sheet.close();
-  });
-});

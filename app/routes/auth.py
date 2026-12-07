@@ -32,7 +32,11 @@ def register(
     response: Response,
 ):
     settings = get_settings(request)
-    user = auth_service.register_user(session, data)
+    pending = settings.requires_approval and not settings.is_admin_email(data.email)
+    user = auth_service.register_user(session, data, pending=pending)
+    if pending:
+        response.status_code = status.HTTP_202_ACCEPTED
+        return user
     _, raw_token = auth_service.create_session(session, user.id, settings.session_ttl_days)
     _set_session_cookie(response, raw_token, settings)
     return user

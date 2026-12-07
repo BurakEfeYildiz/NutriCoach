@@ -35,7 +35,7 @@ def verify_password(password: str, password_hash: str | None) -> tuple[bool, boo
         return False, False
 
 
-def register_user(session: Session, data: RegisterRequest) -> User:
+def register_user(session: Session, data: RegisterRequest, pending: bool = False) -> User:
     email_normalized = data.email.strip().lower()
     existing = session.scalar(select(User).where(User.email == email_normalized))
     if existing is not None:
@@ -50,6 +50,7 @@ def register_user(session: Session, data: RegisterRequest) -> User:
         email=email_normalized,
         password_hash=pwd_hash,
         timezone=data.timezone,
+        approval_status="pending" if pending else "approved",
         profile=UserProfile(),
     )
     session.add(user)
@@ -79,6 +80,11 @@ def authenticate_user(session: Session, email: str, password: str) -> User:
     valid, needs_rehash = verify_password(password, user.password_hash)
     if not valid:
         raise generic_error
+
+    if user.approval_status == "pending":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Hesabın henüz onaylanmadı. Onaylandığında giriş yapabilirsin.")
+    if user.approval_status == "rejected":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Bu hesap için kayıt isteği onaylanmadı.")
 
     if needs_rehash:
         user.password_hash = hash_password(password)

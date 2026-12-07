@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NutriCoach uygulama ikonu"><title>NutriCoach uygulama ikonu</title><rect width="512" height="512" rx="116" fill="#7C6CF2"/><g transform="translate(256 262) scale(0.96) translate(-256 -258)">
+  <path d="M256 66 C256 52 261 42 268 36" fill="none" stroke="#6B4A3A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M264 50 C284 20 326 22 334 36 C316 60 284 64 264 50 Z" fill="#FF8F70"/>
+  <path d="M256 64 C318 64 352 150 364 232 C378 322 348 452 256 452 C164 452 134 322 148 232 C160 150 194 64 256 64 Z" fill="#4F7F35"/>
+  <path d="M256 90 C304 90 332 162 342 236 C354 318 328 428 256 428 C184 428 158 318 170 236 C180 162 208 90 256 90 Z" fill="#CFE39A"/>
+  <path d="M256 104 C296 104 318 160 328 226 C300 170 280 130 256 128 Z" fill="#E2EFB8" opacity="0.7"/>
+  <circle cx="256" cy="334" r="62" fill="#9A6A3F"/>
+  <circle cx="236" cy="314" r="17" fill="#B8865A"/>
+  <ellipse cx="218" cy="206" rx="12" ry="16" fill="#1F1B2E"/>
+  <ellipse cx="294" cy="206" rx="12" ry="16" fill="#1F1B2E"/>
+  <circle cx="222" cy="200" r="4.5" fill="#FFFFFF"/>
+  <circle cx="298" cy="200" r="4.5" fill="#FFFFFF"/>
+  <ellipse cx="194" cy="238" rx="17" ry="10" fill="#FF8F70" opacity="0.6"/>
+  <ellipse cx="318" cy="238" rx="17" ry="10" fill="#FF8F70" opacity="0.6"/>
+  <path d="M234 238 Q256 260 278 238" fill="none" stroke="#1F1B2E" stroke-width="8" stroke-linecap="round"/></g>
+</svg>

@@ -40,12 +40,18 @@ document.addEventListener("DOMContentLoaded", () => {
         const onboarding = await api.getOnboarding();
         location.href = onboarding.completed ? "/today" : "/onboarding";
       } else {
-        await api.register(
+        const user = await api.register(
           form.elements.name.value.trim(),
           email,
           password,
           Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Istanbul",
         );
+        if (user && user.approval_status === "pending") {
+          form.hidden = true;
+          document.querySelector(".auth-card-heading").hidden = true;
+          document.getElementById("pendingNotice").hidden = false;
+          return;
+        }
         location.href = "/onboarding";
       }
     } catch (error) {

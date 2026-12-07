@@ -33,6 +33,7 @@ class UserCreate(Schema):
 class UserRead(UserCreate):
     id: str
     created_at: datetime
+    approval_status: str = "approved"
 
     @field_validator("created_at")
     @classmethod

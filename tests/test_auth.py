@@ -208,6 +208,7 @@ def test_production_cookie_secure_setting(tmp_path):
         secret_key="valid-test-production-secret-key-at-least-32-chars",
         csrf_secret="valid-test-production-csrf-secret-at-least-32-chars",
         allow_sqlite_in_production=True,
+        registration_requires_approval=False,
     )
     upgrade_database(settings.database_url)
     app = create_app(settings)
@@ -222,6 +223,38 @@ def test_production_cookie_secure_setting(tmp_path):
         assert "Secure" in set_cookie
         assert "HttpOnly" in set_cookie
         assert "samesite=lax" in set_cookie.lower()
+
+
+def test_registration_requires_admin_approval(tmp_path):
+    settings = Settings(
+        _env_file=None,
+        database_url=f"sqlite:///{tmp_path / 'approval.db'}",
+        registration_requires_approval=True,
+        admin_emails_raw="boss@example.com",
+    )
+    upgrade_database(settings.database_url)
+    with TestClient(create_app(settings)) as client:
+        creds = {"email": "new@example.com", "password": "password123"}
+        resp = client.post("/api/v1/auth/register", json={"name": "Yeni", **creds})
+        assert resp.status_code == 202
+        assert resp.json()["approval_status"] == "pending"
+        assert "set-cookie" not in resp.headers
+        assert client.post("/api/v1/auth/login", json=creds).status_code == 403
+
+        admin = client.post("/api/v1/auth/register",
+            json={"name": "Boss", "email": "boss@example.com", "password": "password123"})
+        assert admin.status_code == 201
+        page = client.get("/admin")
+        assert page.status_code == 200 and "new@example.com" in page.text
+        token = page.text.split('name="csrf_token" value="')[1].split('"')[0]
+        user_id = resp.json()["id"]
+        done = client.post(f"/admin/users/{user_id}/approve", data={"csrf_token": token}, follow_redirects=False)
+        assert done.status_code == 303
+
+        client.cookies.clear()
+        assert client.get("/admin").status_code == 404
+        assert client.post("/api/v1/auth/login", json=creds).status_code == 200
+        assert client.get("/admin").status_code == 404
 
 
 # --- CSRF Defense Tests ---

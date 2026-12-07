@@ -2,11 +2,67 @@
 {% from "components/primitives.html" import icon %}
 {% block title %}Tarifler — NutriCoach{% endblock %}
 {% block content %}
-<div class="view-container recipes-view">
-  <header class="page-heading recipes-heading"><div><span class="eyebrow">TARİFLER</span><h1>Bugün ne yesem?</h1><p class="page-description">Hedeflerine ve bugünkü kayıtlarına göre hazırlanmış pratik seçenekler.</p></div><span class="recipes-heading-mark" aria-hidden="true">{{ icon('recipes') }}</span></header>
-  <aside class="recipe-preferences-link"><span>Öneriler beslenme tercihlerine göre filtrelenir.</span><a class="link-subtle" href="/profile#dietaryPreferences">Tercihleri yönet {{ icon('arrow') }}</a></aside>
-  <section class="recipe-recommendations" aria-labelledby="recipeRecommendationsTitle"><div class="section-header-flex"><div><span class="eyebrow">SANA GÖRE</span><h2 class="section-title" id="recipeRecommendationsTitle">Önerilen tarifler</h2></div><a class="link-subtle" href="/meals">Günlüğe git {{ icon('arrow') }}</a></div><div class="recipe-filters" role="group" aria-label="Öğün türüne göre tarifler"><button class="chip active" type="button" data-recipe-filter="" aria-pressed="true">Tümü</button><button class="chip" type="button" data-recipe-filter="öğle" aria-pressed="false">Öğle</button><button class="chip" type="button" data-recipe-filter="akşam" aria-pressed="false">Akşam</button><button class="chip" type="button" data-recipe-filter="ara öğün" aria-pressed="false">Ara öğün</button></div><div id="recipeRecommendations" class="recipe-grid" aria-live="polite"><div class="skeleton-card"></div><div class="skeleton-card"></div></div></section>
-  <section class="card recipe-detail" id="recipeDetail" aria-labelledby="recipeDetailTitle" hidden><div class="card-header-flex"><div><span class="eyebrow">TARİF DETAYI</span><h2 class="section-title" id="recipeDetailTitle">Tarif</h2></div><button id="closeRecipeDetail" class="btn btn-ghost btn-sm" type="button">Kapat</button></div><div id="recipeDetailBody"></div></section>
-</div>
+  <header class="page-header">
+    <div>
+      <h1 class="page-title">Tarifler</h1>
+      <p class="page-sub">Hedeflerine uyan, pratik ev yemekleri.</p>
+    </div>
+  </header>
+
+  <div class="recipe-tools">
+    <div class="search-field">
+      {{ icon('search') }}
+      <label class="sr-only" for="recipeSearch">Tarif ara</label>
+      <input class="form-control" id="recipeSearch" type="search" placeholder="Tarif ara: menemen, tavuk…" autocomplete="off" />
+    </div>
+    <div class="chip-row" role="group" aria-label="Tarif türü">
+      <button class="chip active" type="button" data-recipe-filter="" aria-pressed="true">Tümü</button>
+      <button class="chip" type="button" data-recipe-filter="kahvaltı" aria-pressed="false">Kahvaltı</button>
+      <button class="chip" type="button" data-recipe-filter="öğle" aria-pressed="false">Öğle</button>
+      <button class="chip" type="button" data-recipe-filter="akşam" aria-pressed="false">Akşam</button>
+      <button class="chip" type="button" data-recipe-filter="ara öğün" aria-pressed="false">Ara öğün</button>
+      <button class="chip" type="button" data-recipe-filter="protein" aria-pressed="false">Yüksek protein</button>
+    </div>
+  </div>
+
+  <section class="section" id="recipeFeatured" hidden aria-labelledby="featuredTitle">
+    <div class="section-head"><h2 id="featuredTitle">Şu an sana uygun</h2></div>
+    <div id="featuredCard"></div>
+  </section>
+
+  <section class="section" aria-labelledby="allRecipesTitle">
+    <div class="section-head"><h2 id="allRecipesTitle">Tüm tarifler</h2><span class="badge" id="recipeCount"></span></div>
+    <div id="recipeRecommendations" class="recipe-grid" aria-live="polite">
+      <div class="skeleton-card recipe-skeleton"></div><div class="skeleton-card recipe-skeleton"></div>
+    </div>
+  </section>
+
+  <dialog id="recipeDialog" class="app-dialog recipe-dialog" aria-labelledby="recipeDetailTitle">
+    <div class="dialog-card">
+      <div class="recipe-hero" id="recipeHero">
+        <button type="button" class="dialog-close recipe-close" data-close-recipe aria-label="Kapat">{{ icon('close') }}</button>
+      </div>
+      <div class="recipe-head">
+        <h2 class="dialog-title" id="recipeDetailTitle">Tarif</h2>
+        <p class="muted" id="recipeDetailDesc"></p>
+        <div class="recipe-meta" id="recipeDetailMeta"></div>
+      </div>
+      <div class="recipe-stats" id="recipeDetailStats"></div>
+      <p class="recipe-fit" id="recipeDetailFit" hidden></p>
+      <section class="recipe-block">
+        <h3>Malzemeler <span class="muted" id="recipeServings"></span></h3>
+        <ul class="ingredient-list" id="recipeIngredients"></ul>
+      </section>
+      <section class="recipe-block">
+        <h3>Hazırlanışı</h3>
+        <ol class="step-list" id="recipeSteps"></ol>
+      </section>
+      <div class="recipe-actions">
+        <label class="sr-only" for="recipeMealType">Öğün</label>
+        <select id="recipeMealType" class="form-control"><option value="breakfast">Kahvaltı</option><option value="lunch">Öğle</option><option value="dinner">Akşam</option><option value="snack">Ara öğün</option></select>
+        <button type="button" class="btn btn-primary" id="btnRecipeLog">{{ icon('plus') }} Öğüne ekle</button>
+      </div>
+    </div>
+  </dialog>
 {% endblock %}
-{% block scripts %}<script src="/static/js/recipes.js?v=ui-v2-polish"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/recipes.js?v=3"></script>{% endblock %}

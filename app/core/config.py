@@ -44,6 +44,21 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices('ALLOWED_HOSTS', 'NUTRICOACH_ALLOWED_HOSTS'),
     )
     allow_sqlite_in_production: bool = False
+    registration_requires_approval: bool | None = Field(default=None, validation_alias=AliasChoices('REGISTRATION_REQUIRES_APPROVAL', 'NUTRICOACH_REGISTRATION_REQUIRES_APPROVAL'))
+    admin_emails_raw: str = Field(default="", validation_alias=AliasChoices('ADMIN_EMAILS', 'NUTRICOACH_ADMIN_EMAILS'))
+
+    @property
+    def admin_emails(self) -> set[str]:
+        return {e.strip().lower() for e in self.admin_emails_raw.split(",") if e.strip()}
+
+    @property
+    def requires_approval(self) -> bool:
+        if self.registration_requires_approval is not None:
+            return self.registration_requires_approval
+        return self.app_environment == 'production'
+
+    def is_admin_email(self, email: str | None) -> bool:
+        return bool(email) and email.strip().lower() in self.admin_emails
 
     @field_validator('allowed_hosts', mode='before')
     @classmethod

@@ -1,12 +1,44 @@
 {% extends "base.html" %}
-{% block title %}Hesap ayarları — NutriCoach{% endblock %}
+{% from "components/primitives.html" import icon, themes %}
+{% block title %}Hesabım — NutriCoach{% endblock %}
 {% block content %}
-<div class="view-container profile-view">
-  <header class="page-heading"><span class="eyebrow">AYARLAR</span><h1>Hesabım</h1><p class="page-description">Kimlik, saat dilimi, görünüm ve güvenlik ayarlarını yönet.</p></header>
-  <section class="card profile-account-card"><div class="card-header-flex"><div><span class="hero-label">HESAP</span><h2 class="card-headline">Hesap bilgileri</h2></div><a href="/logout" class="btn btn-secondary btn-sm">Çıkış yap</a></div><div id="accountAlert" class="auth-alert hidden" role="alert"></div><form id="formAccount" class="profile-form"><div class="form-row-3"><div class="form-field"><label class="form-label" for="accountName">Ad</label><input id="accountName" name="name" class="form-control" required minlength="2" maxlength="100" value="{{ user.name }}"></div><div class="form-field"><label class="form-label" for="accountEmail">E-posta</label><input id="accountEmail" name="email" type="email" class="form-control" required value="{{ user.email }}"></div><div class="form-field"><label class="form-label" for="accountTimezone">Saat dilimi</label><input id="accountTimezone" name="timezone" class="form-control" required value="{{ user.timezone }}"></div></div><div class="form-actions"><button class="btn btn-primary" type="submit">Hesabı kaydet</button></div></form></section>
-  <section class="card appearance-card"><span class="hero-label">GÖRÜNÜM</span><h2 class="card-headline">Tema</h2><p class="section-description">NutriCoach için açık, koyu veya sistem temasını seç.</p>{{ themes() }}</section>
-  <section class="card password-card"><div class="card-header-flex"><div><span class="hero-label">GÜVENLİK</span><h2 class="card-headline">Şifreyi değiştir</h2></div></div><div id="passwordAlert" class="auth-alert hidden" role="alert"></div><form id="formChangePassword" class="password-form"><div class="form-row-3"><div class="form-field"><label class="form-label" for="pwdCurrent">Mevcut şifre</label><input type="password" id="pwdCurrent" class="form-control" required autocomplete="current-password"></div><div class="form-field"><label class="form-label" for="pwdNew">Yeni şifre</label><input type="password" id="pwdNew" class="form-control" required minlength="8" autocomplete="new-password"></div><div class="form-field"><label class="form-label" for="pwdConfirm">Yeni şifre tekrar</label><input type="password" id="pwdConfirm" class="form-control" required minlength="8" autocomplete="new-password"></div></div><div class="form-actions"><button class="btn btn-secondary" type="submit">Şifreyi güncelle</button></div></form></section>
-  <section class="card"><span class="hero-label">BESLENME</span><h2 class="card-headline">Plan ayarları</h2><p class="section-description">Vücut bilgileri ve hedef hesaplamaları ayrı plan sayfasında tutulur.</p><a class="btn btn-secondary" href="/profile">Beslenme planına git</a></section>
-</div>
+  <header class="page-header">
+    <div>
+      <a class="back-link" href="/profile">{{ icon('chevron-left') }} Profil</a>
+      <h1 class="page-title">Hesabım</h1>
+      <p class="page-sub">Bilgilerin, görünüm ve güvenlik.</p>
+    </div>
+  </header>
+
+  <section class="card account-card" aria-labelledby="appearanceTitle">
+    <h2 class="card-title" id="appearanceTitle">Görünüm</h2>
+    {{ themes() }}
+  </section>
+
+  <section class="card account-card" aria-labelledby="infoTitle">
+    <h2 class="card-title" id="infoTitle">Hesap bilgileri</h2>
+    <div id="accountAlert" class="auth-alert hidden" role="alert"></div>
+    <form id="formAccount" class="profile-form">
+      <div class="form-field"><label class="form-label" for="accountName">Ad</label><input id="accountName" name="name" class="form-control" required minlength="2" maxlength="100" value="{{ user.name }}"></div>
+      <div class="form-field"><label class="form-label" for="accountEmail">E-posta</label><input id="accountEmail" name="email" type="email" class="form-control" required value="{{ user.email }}"></div>
+      <div class="form-field"><label class="form-label" for="accountTimezone">Saat dilimi</label><input id="accountTimezone" name="timezone" class="form-control" required value="{{ user.timezone }}"></div>
+      <button class="btn btn-primary btn-block" type="submit">Kaydet</button>
+    </form>
+  </section>
+
+  <details class="card details-card account-card" aria-labelledby="passwordTitle">
+    <summary><span id="passwordTitle">Şifreyi değiştir</span>{{ icon('chevron-down') }}</summary>
+    <div>
+      <div id="passwordAlert" class="auth-alert hidden" role="alert"></div>
+      <form id="formChangePassword" class="password-form">
+        <div class="form-field"><label class="form-label" for="pwdCurrent">Mevcut şifre</label><input type="password" id="pwdCurrent" class="form-control" required autocomplete="current-password"></div>
+        <div class="form-field"><label class="form-label" for="pwdNew">Yeni şifre</label><input type="password" id="pwdNew" class="form-control" required minlength="8" autocomplete="new-password"></div>
+        <div class="form-field"><label class="form-label" for="pwdConfirm">Yeni şifre tekrar</label><input type="password" id="pwdConfirm" class="form-control" required minlength="8" autocomplete="new-password"></div>
+        <button class="btn btn-secondary btn-block" type="submit">Şifreyi güncelle</button>
+      </form>
+    </div>
+  </details>
+
+  <a class="btn btn-ghost btn-block" href="/logout">{{ icon('logout') }} Çıkış yap</a>
 {% endblock %}
-{% block scripts %}<script src="/static/js/account.js"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/account.js?v=3"></script>{% endblock %}

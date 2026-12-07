@@ -1,37 +1,47 @@
 {% extends "base.html" %}
-{% block title %}Profil ve hedefler — NutriCoach{% endblock %}
+{% from "components/primitives.html" import icon %}
+{% block title %}Profil — NutriCoach{% endblock %}
 {% block content %}
-<div class="view-container profile-view">
-  <header class="page-heading">
-    <span class="eyebrow">PROFİL VE HEDEFLER</span>
-    <h1>Planın sana göre.</h1>
-    <p class="page-description">Önce günlük hedefini gör, gerektiğinde hesaplama bilgilerini düzenle.</p>
+  <header class="profile-hero">
+    <span class="user-avatar user-avatar-lg" aria-hidden="true">{{ user.name[0]|upper if user.name else 'N' }}</span>
+    <div>
+      <h1 class="page-title">{{ user.name }}</h1>
+      <p class="page-sub">{{ user.email }}</p>
+    </div>
   </header>
 
-  <section class="plan-summary" aria-labelledby="planTitle">
-    <div class="plan-summary-head">
-      <div><span class="eyebrow">BESLENME PLANIN</span><h2 id="planTitle">Günlük hedeflerin</h2></div>
+  {% if is_admin %}
+  <a class="card settings-link admin-link" href="/admin">
+    <span class="settings-icon">{{ icon('users') }}</span>
+    <span class="settings-text"><strong>Kayıt istekleri</strong><small>{% if pending_approvals %}{{ pending_approvals }} kişi onay bekliyor{% else %}Bekleyen istek yok{% endif %}</small></span>
+    {% if pending_approvals %}<span class="badge badge-brand">{{ pending_approvals }}</span>{% endif %}
+    {{ icon('chevron-right') }}
+  </a>
+  {% endif %}
+
+  <section class="card plan-card" aria-labelledby="planTitle">
+    <div class="section-head">
+      <h2 id="planTitle">Beslenme planım</h2>
       <span class="badge" id="planStatus">Yükleniyor</span>
     </div>
     <div id="planNotice" class="auth-alert hidden" role="status"></div>
     <div class="plan-primary">
-      <div class="plan-calorie"><strong id="planCalories">—</strong><span>kcal / gün</span></div>
-      <div class="plan-goal-copy"><span>Güncel kilo</span><strong id="planWeight">—</strong><small id="planRate">—</small></div>
+      <div class="plan-calorie"><strong class="num" id="planCalories">—</strong><span>kcal / gün</span></div>
+      <div class="plan-goal-copy"><span>Güncel kilo</span><strong class="num" id="planWeight">—</strong><small id="planRate">—</small></div>
     </div>
     <div class="plan-macros" aria-label="Günlük makro hedefleri">
-      <div class="plan-macro protein"><span>Protein</span><strong id="planProtein">—</strong><small>gram</small></div>
-      <div class="plan-macro carbs"><span>Karbonhidrat</span><strong id="planCarbs">—</strong><small>gram</small></div>
-      <div class="plan-macro fat"><span>Yağ</span><strong id="planFat">—</strong><small>gram</small></div>
+      <div class="plan-macro"><span><i class="macro-dot dot-protein"></i>Protein</span><strong class="num" id="planProtein">—</strong><small>gram</small></div>
+      <div class="plan-macro"><span><i class="macro-dot dot-carb"></i>Karbonhidrat</span><strong class="num" id="planCarbs">—</strong><small>gram</small></div>
+      <div class="plan-macro"><span><i class="macro-dot dot-fat"></i>Yağ</span><strong class="num" id="planFat">—</strong><small>gram</small></div>
     </div>
     <dl class="plan-details">
-      <div><dt>Tahmini günlük harcama</dt><dd id="planExpenditure">—</dd></div>
+      <div><dt>Tahmini günlük harcama</dt><dd class="num" id="planExpenditure">—</dd></div>
       <div><dt>Tahmini hedef aralığı</dt><dd id="planEta">—</dd></div>
     </dl>
-    <p class="form-help">Harcama ve tarih aralığı mevcut plana dayalı tahmindir.</p>
   </section>
 
-  <details class="profile-editor" id="profileEditor">
-    <summary><span><strong>Planı düzenle</strong><small>Vücut bilgileri, hedef ve aktivite</small></span><span aria-hidden="true">＋</span></summary>
+  <details class="card details-card profile-editor" id="profileEditor">
+    <summary><span><strong>Planı düzenle</strong><small>Vücut bilgileri, hedef ve aktivite</small></span>{{ icon('chevron-down') }}</summary>
     <div class="profile-editor-body">
       <p id="profileSaveState" class="form-help" role="status">Kaydettiğinde hedeflerin yeniden hesaplanır.</p>
       <form id="formProfile" class="profile-form">
@@ -50,20 +60,25 @@
           <div class="form-field"><label class="form-label" for="profTraining">Antrenman sıklığı</label><select id="profTraining" class="form-control" required><option value="none">Yok</option><option value="one_two">Haftada 1–2</option><option value="three_four">Haftada 3–4</option><option value="five_plus">Haftada 5+</option></select></div>
           <div class="form-field"><label class="form-label" for="profPregnancy">Hamilelik / emzirme</label><select id="profPregnancy" class="form-control" required><option value="false">Hayır</option><option value="true">Evet</option></select></div>
         </div></fieldset>
-        <div class="form-actions"><a class="btn btn-secondary" href="/progress">Kilo kayıtları</a><button class="btn btn-primary" id="btnSaveProfile" type="submit">Planı hesapla</button></div>
+        <div class="form-actions"><button class="btn btn-primary btn-block" id="btnSaveProfile" type="submit">Planı hesapla</button></div>
       </form>
     </div>
   </details>
 
-  <div class="profile-secondary-grid">
-    <section class="preference-panel" id="dietaryPreferences" aria-labelledby="dietaryTitle">
-      <div><span class="eyebrow">BESLENME TERCİHLERİ</span><h2 id="dietaryTitle">Hariç tuttukların</h2><p class="section-description">Tariflerde görmek istemediğin yiyecekleri virgülle ayır.</p></div>
-      <form id="profileDietaryForm" class="dietary-form"><label class="sr-only" for="profileDietaryExclusions">Hariç tutulacak yiyecekler</label><input id="profileDietaryExclusions" class="form-control" type="text" placeholder="Süt, badem…" maxlength="800"><button class="btn btn-secondary" type="submit">Kaydet</button></form>
-      <a href="/recipes" class="link-subtle">Tariflere git {{ icon('arrow') }}</a>
-    </section>
-    <section class="memory-panel"><div class="card-header-flex"><div><span class="eyebrow">KOÇ HAFIZASI</span><h2>Hatırladıkları</h2></div><span class="badge" id="memoryCountBadge">0 kayıt</span></div><p class="section-description">Koçla paylaştığın kalıcı tercih ve kısıtlar.</p><div class="memories-list" id="memoriesList"><div class="skeleton-card"></div></div></section>
-  </div>
-  <nav class="profile-footer-links" aria-label="Profil bağlantıları"><a href="/account">Hesap ve görünüm ayarları {{ icon('arrow') }}</a><a href="/recipes">Tarif önerileri {{ icon('arrow') }}</a></nav>
-</div>
+  <section class="card preference-panel" id="dietaryPreferences" aria-labelledby="dietaryTitle">
+    <div><h2 id="dietaryTitle" class="card-title">Hariç tuttukların</h2><p class="page-sub">Tariflerde görmek istemediğin yiyecekleri virgülle ayır.</p></div>
+    <form id="profileDietaryForm" class="dietary-form"><label class="sr-only" for="profileDietaryExclusions">Hariç tutulacak yiyecekler</label><input id="profileDietaryExclusions" class="form-control" type="text" placeholder="Süt, badem…" maxlength="800"><button class="btn btn-secondary" type="submit">Kaydet</button></form>
+  </section>
+
+  <section class="card memory-panel" aria-labelledby="memoryTitle">
+    <div class="section-head"><h2 id="memoryTitle" class="card-title">Koçun hatırladıkları</h2><span class="badge" id="memoryCountBadge">0 kayıt</span></div>
+    <div class="memories-list" id="memoriesList"><div class="skeleton-card"></div></div>
+  </section>
+
+  <nav class="card settings-list" aria-label="Diğer ayarlar">
+    <a class="settings-link" href="/account"><span class="settings-icon">{{ icon('settings') }}</span><span class="settings-text"><strong>Hesabım</strong><small>Bilgiler, tema ve şifre</small></span>{{ icon('chevron-right') }}</a>
+    <a class="settings-link" href="/progress"><span class="settings-icon">{{ icon('scale') }}</span><span class="settings-text"><strong>Kilo kayıtları</strong><small>İlerlemeni gör</small></span>{{ icon('chevron-right') }}</a>
+    <a class="settings-link" href="/logout"><span class="settings-icon">{{ icon('logout') }}</span><span class="settings-text"><strong>Çıkış yap</strong></span></a>
+  </nav>
 {% endblock %}
-{% block scripts %}<script src="/static/js/profile.js?v=ui-v2"></script>{% endblock %}
+{% block scripts %}<script src="/static/js/profile.js?v=3"></script>{% endblock %}

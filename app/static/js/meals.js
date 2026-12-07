@@ -1,364 +1,151 @@
 /**
- * NutriCoach Meals View Logic — Date navigation, meal lists, CRUD
+ * Öğünler: week strip day picker, day totals and meals grouped by slot (edit / delete).
  */
-document.addEventListener("DOMContentLoaded", async () => {
-  let selectedDate = ui.localDate();
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (value, decimals = 0) => ui.formatNumber(value, decimals);
+  const ICON = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=3#${name}"></use></svg>`;
 
-  const datePicker = document.getElementById("selectedDateInput");
-  const dateDisplayLabel = document.getElementById("dateDisplayLabel");
-  const btnPrevDay = document.getElementById("btnPrevDay");
-  const btnNextDay = document.getElementById("btnNextDay");
-  const btnJumpToday = document.getElementById("btnJumpToday");
+  const today = ui.localDate();
+  let selectedDate = today;
+  window.nutricoachSelectedDate = selectedDate;
 
-  const dayMealCountBadge = document.getElementById("dayMealCountBadge");
-  const dayTotalCalories = document.getElementById("dayTotalCalories");
-  const dayTotalProtein = document.getElementById("dayTotalProtein");
-  const dayTotalCarbs = document.getElementById("dayTotalCarbs");
-  const dayTotalFat = document.getElementById("dayTotalFat");
-  const mealsList = document.getElementById("mealsList");
+  const toDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+  const toIso = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const addDays = (iso, delta) => { const d = toDate(iso); d.setDate(d.getDate() + delta); return toIso(d); };
+  const mondayOf = (iso) => { const d = toDate(iso); const offset = (d.getDay() + 6) % 7; d.setDate(d.getDate() - offset); return toIso(d); };
 
-  const btnAddNewMeal = document.getElementById("btnAddNewMeal");
-  const modalMealForm = document.getElementById("modalMealForm");
-  const formMeal = document.getElementById("formMeal");
-  const btnCloseMealForm = document.getElementById("btnCloseMealForm");
-  const btnCancelMealForm = document.getElementById("btnCancelMealForm");
+  function selectDate(iso) {
+    selectedDate = iso;
+    window.nutricoachSelectedDate = iso === today ? null : iso;
+    $("selectedDateInput").value = iso;
+    $("selectedDateLabel").textContent = iso === today ? `Bugün · ${ui.formatDate(iso)}` : iso === addDays(today, -1) ? `Dün · ${ui.formatDate(iso)}` : ui.formatDate(iso);
+    $("btnJumpToday").hidden = iso === today;
+    renderWeek();
+    load();
+  }
 
-  // Initialize
-  datePicker.value = selectedDate;
-  updateDateDisplay();
-
-  // Date Navigation Events
-  datePicker.addEventListener("change", async (e) => {
-    if (e.target.value) {
-      selectedDate = e.target.value;
-      updateDateDisplay();
-      await loadMealsForDate();
+  function renderWeek() {
+    const start = mondayOf(selectedDate);
+    const box = $("weekDays");
+    box.replaceChildren();
+    for (let i = 0; i < 7; i += 1) {
+      const iso = addDays(start, i);
+      const date = toDate(iso);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "week-day";
+      if (iso === selectedDate) button.setAttribute("aria-current", "date");
+      if (iso === today) button.classList.add("is-today");
+      if (iso > today) button.disabled = true;
+      button.setAttribute("aria-label", ui.formatDate(iso));
+      button.innerHTML = `<span>${date.toLocaleDateString("tr-TR", { weekday: "short" }).replace(".", "")}</span><strong class="num">${date.getDate()}</strong>`;
+      button.addEventListener("click", () => selectDate(iso));
+      box.appendChild(button);
     }
-  });
-
-  btnPrevDay.addEventListener("click", async () => {
-    changeDate(-1);
-  });
-
-  btnNextDay.addEventListener("click", async () => {
-    changeDate(1);
-  });
-
-  btnJumpToday.addEventListener("click", async () => {
-    selectedDate = ui.localDate();
-    datePicker.value = selectedDate;
-    updateDateDisplay();
-    await loadMealsForDate();
-  });
-
-  function changeDate(deltaDays) {
-    const parts = selectedDate.split("-");
-    const d = new Date(parts[0], parts[1] - 1, parts[2]);
-    d.setDate(d.getDate() + deltaDays);
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    selectedDate = `${y}-${m}-${day}`;
-    datePicker.value = selectedDate;
-    updateDateDisplay();
-    loadMealsForDate();
+    $("btnNextWeek").disabled = addDays(start, 7) > today;
   }
 
-  function updateDateDisplay() {
-    const isToday = selectedDate === ui.localDate();
-    const formatted = ui.formatDate(selectedDate);
-    dateDisplayLabel.textContent = isToday ? `Bugün (${formatted})` : formatted;
-  }
+  $("btnPrevWeek").addEventListener("click", () => selectDate(addDays(selectedDate, -7)));
+  $("btnNextWeek").addEventListener("click", () => { const next = addDays(selectedDate, 7); selectDate(next > today ? today : next); });
+  $("btnJumpToday").addEventListener("click", () => selectDate(today));
+  $("selectedDateInput").max = today;
+  $("selectedDateInput").addEventListener("change", (event) => { if (event.target.value) selectDate(event.target.value > today ? today : event.target.value); });
+  document.querySelector(".date-picker-btn").addEventListener("click", (event) => {
+    const input = $("selectedDateInput");
+    if (event.target === input) return;
+    event.preventDefault();
+    try { input.showPicker(); } catch (_) { input.focus(); input.click(); }
+  });
+  document.addEventListener("nutricoach:logged", load);
 
-  async function loadMealsForDate() {
-    mealsList.innerHTML = '<div class="skeleton-card"></div>';
-
+  async function load() {
+    const list = $("mealsList");
+    list.innerHTML = '<div class="skeleton-card"></div>';
     try {
-      const [daily, meals] = await Promise.all([
-        api.getDailyNutrition(selectedDate),
-        api.listMeals(selectedDate),
-      ]);
-
-      // Render Day Totals
-      if (daily && daily.has_records) {
-        dayMealCountBadge.textContent = `${daily.meal_count} öğün`;
-        dayTotalCalories.textContent = ui.formatNumber(
-          daily.totals?.calories || 0,
-        );
-        dayTotalProtein.textContent = ui.formatNumber(
-          daily.totals?.protein_g || 0,
-          1,
-        );
-        dayTotalCarbs.textContent = ui.formatNumber(
-          daily.totals?.carbs_g || 0,
-          1,
-        );
-        dayTotalFat.textContent = ui.formatNumber(daily.totals?.fat_g || 0, 1);
-      } else {
-        dayMealCountBadge.textContent = "0 öğün";
-        dayTotalCalories.textContent = "—";
-        dayTotalProtein.textContent = "—";
-        dayTotalCarbs.textContent = "—";
-        dayTotalFat.textContent = "—";
-      }
-
-      // Render Meals List
-      if (!meals || meals.length === 0) {
-        mealsList.innerHTML = `
-                    <div class="card empty-state-box">
-                        <p>Bu tarih için henüz kayıtlı öğün bulunmuyor.</p>
-                        <p>Aşağıdaki hızlı kayıt seçeneklerinden birini kullanabilirsin.</p>
-                    </div>
-                `;
-        return;
-      }
-
-      const renderMeal = (meal) => {
-          const timeStr = ui.formatTime(meal.occurred_at);
-          const typeLabel = ui.translateMealType(meal.meal_type);
-          const cals = ui.formatNumber(meal.totals?.calories || 0);
-          const p = ui.formatNumber(meal.totals?.protein_g || 0, 1);
-          const c = ui.formatNumber(meal.totals?.carbs_g || 0, 1);
-          const f = ui.formatNumber(meal.totals?.fat_g || 0, 1);
-
-          const items = meal.items || [];
-          const itemsHtml = items.map((item) => `
-            <div class="meal-item-row">
-              <span><strong>${ui.escapeHtml(item.name)}</strong><small>${ui.formatCompactNumber(item.quantity)} ${ui.escapeHtml(item.unit)}</small></span>
-              <span>${ui.formatNumber(item.calories)} kcal</span>
-            </div>`).join("");
-          const description = String(meal.original_description || "").trim();
-          const isDuplicateNote = items.length === 1 && description.localeCompare(items[0].name || "", "tr", { sensitivity: "base" }) === 0;
-          const noteHtml = description && !isDuplicateNote ? `<details class="meal-note"><summary>Notu göster</summary><p>${ui.escapeHtml(description)}</p></details>` : "";
-
-          return `
-                    <div class="meal-card" id="meal-${meal.id}">
-                        <div class="meal-card-top">
-                            <span class="meal-time">${timeStr}</span>
-                            <div class="meal-actions">
-                                <button type="button" class="btn btn-ghost btn-sm btn-edit-meal" data-id="${meal.id}" aria-label="Öğünü düzenle">Düzenle</button>
-                                <button class="btn-icon-subtle btn-delete-meal" data-id="${meal.id}" aria-label="Öğünü Sil">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                                </button>
-                            </div>
-                        </div>
-                        ${itemsHtml ? `<div class="meal-items-list">${itemsHtml}</div>` : `<div class="meal-desc">${ui.escapeHtml(description || typeLabel)}</div>`}
-                        ${noteHtml}
-                        <div class="meal-nutrition-footer">
-                            <span class="meal-cals">${cals} kcal</span>
-                            <span class="meal-macros-compact">${p}g P · ${c}g K · ${f}g Y</span>
-                        </div>
-                    </div>
-                `;
-        };
-      const order = ["breakfast", "lunch", "dinner", "snack", "extra", "other"];
-      const groups = order.map((type) => ({ type, meals: meals.filter((meal) => meal.meal_type === type) })).filter((group) => group.meals.length);
-      mealsList.innerHTML = groups.map((group) => `<section class="meal-group"><div class="meal-group-heading"><h3>${ui.translateMealType(group.type)}</h3><span>${group.meals.length} kayıt</span></div>${group.meals.map(renderMeal).join("")}</section>`).join("");
-
-      document.querySelectorAll(".btn-edit-meal").forEach((button) =>
-        button.addEventListener("click", () => {
-          const meal = meals.find((item) => item.id === button.dataset.id);
-          ui.openPhotoReviewModal(meal, null, loadMealsForDate, meal);
-        }),
-      );
-
-      // Attach Delete Handlers
-      document.querySelectorAll(".btn-delete-meal").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const mealId = btn.getAttribute("data-id");
-          const confirmed = await ui.confirmDialog(
-            "Öğünü Sil",
-            "Bu öğünü silmek istediğinize emin misiniz?",
-          );
-          if (confirmed) {
-            try {
-              await api.deleteMeal(mealId);
-              ui.showToast("Öğün silindi.", "success");
-              await loadMealsForDate();
-            } catch (err) {
-              ui.showToast(err.message || "Öğün silinemedi.", "error");
-            }
-          }
-        });
-      });
-    } catch (err) {
-      console.error("Error loading meals:", err);
-      mealsList.innerHTML =
-        '<div class="card empty-state-box">Öğünler yüklenirken bir hata oluştu.</div>';
+      const [daily, meals] = await Promise.all([api.getDailyNutrition(selectedDate), api.listMeals(selectedDate)]);
+      const totals = daily?.totals || {};
+      $("dayTotalCalories").textContent = fmt(totals.calories || 0);
+      $("dayTotalProtein").textContent = fmt(totals.protein_g || 0);
+      $("dayTotalCarbs").textContent = fmt(totals.carbs_g || 0);
+      $("dayTotalFat").textContent = fmt(totals.fat_g || 0);
+      render(meals || []);
+    } catch (error) {
+      console.error(error);
+      list.innerHTML = '<div class="empty-state-box">Öğünler yüklenemedi. Sayfayı yenileyip tekrar dene.</div>';
     }
   }
 
-  // Add Meal Modal Handling
-  if (btnAddNewMeal && modalMealForm) {
-    btnAddNewMeal.addEventListener("click", () => {
-      formMeal.reset();
-      const now = new Date();
-      const hours = String(now.getHours()).padStart(2, "0");
-      const mins = String(now.getMinutes()).padStart(2, "0");
-      document.getElementById("inputMealTime").value = `${hours}:${mins}`;
-      modalMealForm.showModal();
-    });
-
-    btnCloseMealForm?.addEventListener("click", () => modalMealForm.close());
-    btnCancelMealForm?.addEventListener("click", () => modalMealForm.close());
-
-    formMeal.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const type = document.getElementById("inputMealType").value;
-      const timeVal = document.getElementById("inputMealTime").value;
-      const desc = document.getElementById("inputMealDescription").value;
-
-      const itemName = document.getElementById("inputItemName").value;
-      const qty = parseFloat(
-        document.getElementById("inputItemQuantity").value,
-      );
-      const unit = document.getElementById("inputItemUnit").value;
-      const cal = parseFloat(
-        document.getElementById("inputItemCalories").value,
-      );
-      const p = parseFloat(document.getElementById("inputItemProtein").value);
-      const c = parseFloat(document.getElementById("inputItemCarbs").value);
-      const f = parseFloat(document.getElementById("inputItemFat").value);
-
-      // Construct ISO timestamp from selectedDate + timeVal
-      const occurredAt = new Date(
-        `${selectedDate}T${timeVal || "12:00"}:00`,
-      ).toISOString();
-
-      const payload = {
-        occurred_at: occurredAt,
-        meal_type: type,
-        original_description: desc,
-        nutrition_source: "manual",
-        items: [
-          {
-            name: itemName,
-            quantity: qty,
-            unit: unit,
-            calories: cal,
-            protein_g: p,
-            carbs_g: c,
-            fat_g: f,
-            source: "manual",
-          },
-        ],
-      };
-
-      try {
-        await api.createMeal(payload);
-        modalMealForm.close();
-        ui.showToast("Öğün kaydedildi.", "success");
-        await loadMealsForDate();
-      } catch (err) {
-        ui.showToast(err.message || "Öğün kaydedilemedi.", "error");
-      }
-    });
+  function itemRow(item) {
+    return `<li class="meal-item"><span class="meal-item-name">${ui.escapeHtml(item.name)}</span><span class="meal-item-qty num">${ui.formatCompactNumber(item.quantity)} ${ui.escapeHtml(item.unit)}</span><span class="meal-item-kcal num">${fmt(item.calories)} kcal</span></li>`;
   }
 
-  const foodResults = document.getElementById("foodSearchResults");
-  const foodSearchForm = document.getElementById("foodSearchForm");
-  const foodSearchPanel = document.getElementById("foodSearchPanel");
-  const foodSearchInput = document.getElementById("foodSearchInput");
-  const foodLogDialog = document.getElementById("modalFoodLog");
-  const foodLogForm = document.getElementById("formFoodLog");
-  let selectedFood = null;
-  let preferredMealType = null;
-
-  function openFoodSearch({ focus = true } = {}) {
-    foodSearchPanel.hidden = false;
-    document.getElementById("btnOpenFoodSearch")?.setAttribute("aria-expanded", "true");
-    if (focus) foodSearchInput?.focus();
+  function mealCard(meal) {
+    const items = meal.items || [];
+    const totals = meal.totals || {};
+    const description = String(meal.original_description || "").trim();
+    const title = ui.mealTitle(meal);
+    const showNote = description && !description.startsWith("Tarif: ") && description.localeCompare(title, "tr", { sensitivity: "base" }) !== 0
+      && !(items.length === 1 && description.localeCompare(items[0].name || "", "tr", { sensitivity: "base" }) === 0);
+    return `<article class="meal-entry" id="meal-${meal.id}">
+      <div class="meal-entry-head">
+        <div class="meal-entry-title"><h3>${ui.escapeHtml(title)}</h3><span class="meal-entry-time num">${ui.formatTime(meal.occurred_at)}</span></div>
+        <strong class="meal-entry-kcal num">${fmt(totals.calories || 0)} <small>kcal</small></strong>
+      </div>
+      ${items.length > 1 ? `<ul class="meal-items">${items.map(itemRow).join("")}</ul>` : items.length === 1 ? `<p class="meal-entry-single num">${ui.formatCompactNumber(items[0].quantity)} ${ui.escapeHtml(items[0].unit)}</p>` : ""}
+      <div class="meal-entry-foot">
+        <span class="macro-chips"><span><i class="macro-dot dot-protein"></i>P ${fmt(totals.protein_g || 0)} g</span><span><i class="macro-dot dot-carb"></i>K ${fmt(totals.carbs_g || 0)} g</span><span><i class="macro-dot dot-fat"></i>Y ${fmt(totals.fat_g || 0)} g</span></span>
+        <span class="meal-entry-actions">
+          <button type="button" class="btn btn-ghost btn-icon btn-edit-meal" data-id="${meal.id}" aria-label="Öğünü düzenle">${ICON("edit")}</button>
+          <button type="button" class="btn btn-danger-ghost btn-icon btn-delete-meal" data-id="${meal.id}" aria-label="Öğünü sil">${ICON("trash")}</button>
+        </span>
+      </div>
+      ${showNote ? `<details class="meal-note"><summary>Yazdığın not</summary><p>${ui.escapeHtml(description)}</p></details>` : ""}
+    </article>`;
   }
 
-  document.getElementById("btnOpenFoodSearch")?.addEventListener("click", () => {
-    const opening = foodSearchPanel.hidden;
-    foodSearchPanel.hidden = !opening;
-    document.getElementById("btnOpenFoodSearch")?.setAttribute("aria-expanded", String(opening));
-    if (opening) foodSearchInput?.focus();
-  });
-
-  function renderFoods(foods, external = false, append = false, favorites = false) {
-    if (!append) foodResults.replaceChildren();
-    if (!foods.length) {
-      if (!append) foodResults.innerHTML = '<div class="empty-state-box">Eşleşen yiyecek bulunamadı. Farklı bir adla arayabilir veya kendi yiyeceğini oluşturabilirsin.</div>';
+  function render(meals) {
+    const list = $("mealsList");
+    $("mealsEmpty").hidden = meals.length > 0;
+    $("mealsEmptyText").textContent = selectedDate === today
+      ? "Bugün henüz bir şey eklemedin. İlk öğününün fotoğrafını çek, gerisini ben hallederim."
+      : "Bu gün için kayıt yok. Unuttuğun bir öğün varsa şimdi ekleyebilirsin.";
+    document.querySelector(".header-add")?.toggleAttribute("hidden", meals.length === 0);
+    if (!meals.length) {
+      list.replaceChildren();
       return;
     }
-    const section = document.createElement("div");
-    section.className = "food-results";
-    section.innerHTML = `<h3 class="form-section-label">${external ? "Paketli ürünler" : favorites ? "Favorilerin" : "Yiyecekler"}</h3>` + foods.map((food, index) => `<div class="food-result"><div class="food-result-main"><strong>${ui.escapeHtml(food.canonical_name)}</strong><span class="food-source">${ui.escapeHtml(food.brand || "Genel yiyecek")} · ${ui.formatCompactNumber(food.calories)} kcal / ${food.basis_type === "per_serving" ? "servis" : food.basis_type === "per_100ml" ? "100 ml" : "100 g"}${external && !food.has_complete_nutrition ? " · temel besin değerleri eksik" : ""}</span><span class="food-macros">${[food.protein_g, food.carbs_g, food.fat_g].some(value => value == null) ? "Bazı besin değerleri eksik" : `${ui.formatCompactNumber(food.protein_g)} g protein · ${ui.formatCompactNumber(food.carbs_g)} g karbonhidrat · ${ui.formatCompactNumber(food.fat_g)} g yağ`}</span></div><div class="row">${external || favorites ? "" : `<button class="btn btn-ghost btn-icon favorite-food" data-index="${index}" aria-label="Favorilere ekle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/assets/icons-v2.svg#star"></use></svg></button>`}<button class="btn btn-primary btn-sm choose-food" data-index="${index}" ${external && !food.has_complete_nutrition ? "disabled" : ""}>${external ? "Seç" : "Seç"}</button></div></div>`).join("");
-    foodResults.appendChild(section);
-    section.querySelectorAll(".choose-food").forEach((button) => button.addEventListener("click", async () => {
-      try {
-        selectedFood = foods[Number(button.dataset.index)];
-        if (external) selectedFood = await api.cacheExternalFood(selectedFood.source_food_id);
-        openFoodLog(selectedFood);
-      } catch (error) { ui.showToast(error.message, "error"); }
+    list.innerHTML = ui.MEAL_SLOTS.map((slot) => {
+      const slotMeals = meals.filter((meal) => meal.meal_type === slot.type || (slot.type === "snack" && ["extra", "other"].includes(meal.meal_type)));
+      const kcal = slotMeals.reduce((sum, meal) => sum + Number(meal.totals?.calories || 0), 0);
+      return `<section class="card meal-group${slotMeals.length ? "" : " is-empty"}" id="slot-${slot.type}" aria-label="${slot.label}">
+        <header class="meal-group-head">
+          <span class="meal-group-emoji" aria-hidden="true">${slot.emoji}</span>
+          <div><h2>${slot.label}</h2><span class="num">${slotMeals.length ? `${fmt(kcal)} kcal` : "Henüz eklenmedi"}</span></div>
+          <button type="button" class="btn-round-add" data-add-food data-meal-type="${slot.type}" aria-label="${slot.label} için yiyecek ekle">${ICON("plus")}</button>
+        </header>
+        ${slotMeals.map(mealCard).join("")}
+      </section>`;
+    }).join("");
+
+    list.querySelectorAll(".btn-edit-meal").forEach((button) => button.addEventListener("click", () => {
+      const meal = meals.find((item) => item.id === button.dataset.id);
+      ui.openPhotoReviewModal(meal, null, load, meal);
     }));
-    section.querySelectorAll(".favorite-food").forEach(button => button.addEventListener("click", async () => { button.disabled = true; try { await api.favoriteFood(foods[Number(button.dataset.index)].id); button.classList.add("is-favorite"); button.setAttribute("aria-pressed", "true"); button.setAttribute("aria-label", "Favorilerde"); ui.showToast("Favorilere eklendi.", "success"); } catch (error) { ui.showToast(error.message, "error"); } finally { button.disabled = false; } }));
+    list.querySelectorAll(".btn-delete-meal").forEach((button) => button.addEventListener("click", async () => {
+      const meal = meals.find((item) => item.id === button.dataset.id);
+      const confirmed = await ui.confirmDialog("Öğünü sil", `"${ui.mealTitle(meal)}" silinsin mi? Bu işlem geri alınamaz.`);
+      if (!confirmed) return;
+      try {
+        await api.deleteMeal(button.dataset.id);
+        ui.showToast("Öğün silindi.", "success");
+        load();
+      } catch (error) {
+        ui.showToast(error.message || "Öğün silinemedi.", "error");
+      }
+    }));
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ block: "start" });
   }
 
-  function openFoodLog(food) {
-    document.getElementById("foodLogTitle").textContent = food.canonical_name;
-    const measure = document.getElementById("foodLogMeasure");
-    const baseUnit = food.basis_type === "per_100ml" ? "ml" : food.basis_type === "per_serving" ? "serving" : "g";
-    measure.innerHTML = `<option value="unit:${baseUnit}">${baseUnit === "serving" ? "servis" : baseUnit}</option>` + (food.portions || []).map(p => `<option value="portion:${p.id}">${ui.escapeHtml(p.label)}</option>`).join("");
-    document.getElementById("foodLogQuantity").value = baseUnit === "serving" ? 1 : 100;
-    if (preferredMealType) document.getElementById("foodLogMealType").value = preferredMealType;
-    foodLogDialog.showModal();
-    refreshFoodPreview();
-  }
-
-  async function refreshFoodPreview() {
-    if (!selectedFood) return;
-    const quantity = Number(document.getElementById("foodLogQuantity").value);
-    const [kind, value] = document.getElementById("foodLogMeasure").value.split(":");
-    if (!(quantity > 0)) return;
-    try {
-      const preview = await api.previewFood({ food_id: selectedFood.id, quantity, portion_id: kind === "portion" ? value : null, unit: kind === "unit" ? value : null });
-      document.getElementById("foodLogPreview").textContent = `${ui.formatNumber(preview.calories)} kcal · ${ui.formatNumber(preview.protein_g, 1)} g protein · ${ui.formatNumber(preview.carbs_g, 1)} g karbonhidrat · ${ui.formatNumber(preview.fat_g, 1)} g yağ`;
-    } catch (error) { document.getElementById("foodLogPreview").textContent = error.message; }
-  }
-
-  foodSearchForm?.addEventListener("submit", async (event) => {
-    event.preventDefault(); foodResults.innerHTML = '<div class="skeleton-card"></div>';
-    try {
-      const result = await api.searchFoods(document.getElementById("foodSearchInput").value, document.getElementById("includeExternalFood").checked);
-      renderFoods(result.local);
-      if (result.external.length) renderFoods(result.external, true, result.local.length > 0);
-    } catch (error) { foodResults.innerHTML = `<div class="empty-state-box">${ui.escapeHtml(error.message)}</div>`; }
-  });
-  document.querySelectorAll("[data-food-query]").forEach(button => button.addEventListener("click", () => { document.getElementById("foodSearchInput").value = button.dataset.foodQuery; foodSearchForm.requestSubmit(); }));
-  document.querySelectorAll("[data-food-list]").forEach(button => button.addEventListener("click", async () => { const favorites = button.dataset.foodList === "favorites"; const foods = favorites ? await api.favoriteFoods() : await api.recentFoods(); renderFoods(foods, false, false, favorites); }));
-  document.querySelectorAll("[data-close-food-log]").forEach(button => button.addEventListener("click", () => foodLogDialog.close()));
-  document.getElementById("foodLogQuantity")?.addEventListener("input", refreshFoodPreview);
-  document.getElementById("foodLogMeasure")?.addEventListener("change", refreshFoodPreview);
-  foodLogForm?.addEventListener("submit", async event => {
-    event.preventDefault(); const [kind, value] = document.getElementById("foodLogMeasure").value.split(":");
-    const now = new Date(); const localTime = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:00`;
-    try { await api.logFood({ food_id: selectedFood.id, quantity: Number(document.getElementById("foodLogQuantity").value), portion_id: kind === "portion" ? value : null, unit: kind === "unit" ? value : null, meal_type: document.getElementById("foodLogMealType").value, occurred_at: new Date(`${selectedDate}T${localTime}`).toISOString() }); foodLogDialog.close(); preferredMealType = null; ui.showToast("Yiyecek günlüğe eklendi.", "success"); await loadMealsForDate(); }
-    catch (error) { ui.showToast(error.message, "error"); }
-  });
-
-  const customDialog = document.getElementById("modalCustomFood");
-  document.getElementById("btnNewCustomFood")?.addEventListener("click", () => customDialog.showModal());
-  document.querySelectorAll("[data-close-custom]").forEach(button => button.addEventListener("click", () => customDialog.close()));
-  document.getElementById("formCustomFood")?.addEventListener("submit", async event => {
-    event.preventDefault();
-    try { const food = await api.createCustomFood({ canonical_name: document.getElementById("customFoodName").value, basis_type: "per_100g", basis_amount: 100, basis_unit: "g", calories: Number(document.getElementById("customFoodCalories").value), protein_g: Number(document.getElementById("customFoodProtein").value), carbs_g: Number(document.getElementById("customFoodCarbs").value), fat_g: Number(document.getElementById("customFoodFat").value), aliases: [], portions: [] }); customDialog.close(); selectedFood = food; openFoodLog(food); }
-    catch (error) { ui.showToast(error.message, "error"); }
-  });
-
-  const photoInput = document.getElementById("foodPhotoInput");
-  document.getElementById("btnQuickExtra")?.addEventListener("click", () => { preferredMealType = "extra"; openFoodSearch(); foodSearchInput.scrollIntoView({ behavior: "smooth", block: "center" }); });
-  const photoButton = document.getElementById("btnFoodPhoto");
-  photoButton?.addEventListener("click", () => photoInput.click());
-  photoInput?.addEventListener("change", async () => { const file = photoInput.files?.[0]; if (!file) return; photoButton.disabled = true; photoButton.setAttribute("aria-busy", "true"); try { const analysis = await ui.analyzePhoto(file); ui.openPhotoReviewModal(analysis, file, loadMealsForDate); } catch (error) { ui.showToast(error.message, "error"); } finally { photoInput.value = ""; photoButton.disabled = false; photoButton.removeAttribute("aria-busy"); } });
-  const addMode = new URLSearchParams(window.location.search).get("add");
-  if (addMode === "search") openFoodSearch();
-  if (addMode === "photo") {
-    photoButton?.focus();
-    photoButton?.classList.add("attention");
-  }
-  if (addMode === "manual") btnAddNewMeal?.click();
-  await loadMealsForDate();
+  selectDate(today);
 });

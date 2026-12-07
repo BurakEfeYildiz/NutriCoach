@@ -1,0 +1,98 @@
+{% from "components/primitives.html" import icon %}
+{# One shared "add food" flow, reachable from every screen. Logic: static/js/food-sheet.js #}
+<dialog id="foodSheet" class="app-dialog food-sheet" aria-labelledby="foodSheetTitle">
+  <div class="dialog-card">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="foodSheetTitle">Yiyecek ekle</h2>
+      <button type="button" class="dialog-close" data-close-sheet aria-label="Kapat">{{ icon('close') }}</button>
+    </div>
+    <div class="segmented meal-type-switch" role="group" aria-label="Öğün">
+      {% for value,label in [('breakfast','Kahvaltı'),('lunch','Öğle'),('dinner','Akşam'),('snack','Ara öğün')] %}<button type="button" data-sheet-meal="{{ value }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+    </div>
+    <form class="search-field" id="sheetSearchForm" role="search">
+      {{ icon('search') }}
+      <label class="sr-only" for="sheetSearchInput">Yiyecek ara</label>
+      <input class="form-control" id="sheetSearchInput" type="search" minlength="2" autocomplete="off" placeholder="Ne yedin? Örn. yumurta, yoğurt" enterkeyhint="search" />
+    </form>
+    <div class="sheet-quick">
+      <button type="button" class="sheet-action" id="sheetPhotoBtn">{{ icon('camera') }}<span>Fotoğrafla ekle</span></button>
+      <button type="button" class="sheet-action" id="sheetManualBtn">{{ icon('edit') }}<span>Elle gir</span></button>
+      <input type="file" id="sheetPhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
+    </div>
+    <div class="chip-row" role="tablist" aria-label="Liste">
+      <button type="button" class="chip" role="tab" data-sheet-list="recent" aria-selected="true">Son kullanılanlar</button>
+      <button type="button" class="chip" role="tab" data-sheet-list="favorites" aria-selected="false">{{ icon('star') }} Favoriler</button>
+    </div>
+    <div id="sheetResults" class="food-list" aria-live="polite"></div>
+    <div class="sheet-footer">
+      <label class="toggle-line"><input type="checkbox" id="sheetIncludeExternal" /> Paketli ürünlerde de ara</label>
+      <button type="button" class="link-subtle" id="sheetCustomFoodBtn">Listede yok mu? Kendin oluştur</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="foodLogSheet" class="app-dialog" aria-labelledby="foodLogTitle">
+  <form method="dialog" class="dialog-card" id="foodLogForm">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="foodLogTitle">Yiyecek</h2>
+      <button type="button" class="dialog-close" data-close-log aria-label="Kapat">{{ icon('close') }}</button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-row-2">
+        <div class="form-field"><label class="form-label" for="foodLogQuantity">Miktar</label><input id="foodLogQuantity" class="form-control" type="number" inputmode="decimal" value="100" min="0.01" step="0.01" required /></div>
+        <div class="form-field"><label class="form-label" for="foodLogMeasure">Ölçü</label><select id="foodLogMeasure" class="form-control" required></select></div>
+      </div>
+      <div class="form-field"><label class="form-label" for="foodLogMealType">Öğün</label>
+        <select id="foodLogMealType" class="form-control"><option value="breakfast">Kahvaltı</option><option value="lunch">Öğle</option><option value="dinner">Akşam</option><option value="snack">Ara öğün</option><option value="extra">Ekstra</option></select>
+      </div>
+      <div class="food-preview" id="foodLogPreview" aria-live="polite">
+        <strong class="num" id="foodLogKcal">—</strong><span>kcal</span>
+        <div class="macro-chips" id="foodLogMacros"></div>
+      </div>
+    </div>
+    <div class="dialog-actions"><button type="submit" class="btn btn-primary">Öğüne ekle</button></div>
+  </form>
+</dialog>
+
+<dialog id="manualMealSheet" class="app-dialog" aria-labelledby="manualMealTitle">
+  <form method="dialog" class="dialog-card" id="manualMealForm">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="manualMealTitle">Elle gir</h2>
+      <button type="button" class="dialog-close" data-close-manual aria-label="Kapat">{{ icon('close') }}</button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-field"><label class="form-label" for="manualName">Ne yedin?</label><input id="manualName" class="form-control" required maxlength="200" placeholder="Örn. Tavuklu salata" /></div>
+      <div class="form-row-2">
+        <div class="form-field"><label class="form-label" for="manualMealType">Öğün</label><select id="manualMealType" class="form-control"><option value="breakfast">Kahvaltı</option><option value="lunch">Öğle</option><option value="dinner">Akşam</option><option value="snack">Ara öğün</option><option value="extra">Ekstra</option></select></div>
+        <div class="form-field"><label class="form-label" for="manualQuantity">Miktar</label><div class="input-with-addon"><input id="manualQuantity" class="form-control" type="number" inputmode="decimal" value="1" min="0.01" step="0.01" required aria-label="Miktar" /><input id="manualUnit" class="form-control" value="porsiyon" required maxlength="30" aria-label="Birim" /></div></div>
+      </div>
+      <div class="form-field"><label class="form-label" for="manualCalories">Kalori (kcal)</label><input id="manualCalories" class="form-control" type="number" inputmode="decimal" min="0" step="1" required /></div>
+      <div class="form-row-3 macro-inputs">
+        <div class="form-field"><label class="form-label" for="manualProtein"><span class="macro-dot dot-protein"></span> Protein (g)</label><input id="manualProtein" class="form-control" type="number" inputmode="decimal" min="0" step="0.1" value="0" required /></div>
+        <div class="form-field"><label class="form-label" for="manualCarbs"><span class="macro-dot dot-carb"></span> Karb. (g)</label><input id="manualCarbs" class="form-control" type="number" inputmode="decimal" min="0" step="0.1" value="0" required /></div>
+        <div class="form-field"><label class="form-label" for="manualFat"><span class="macro-dot dot-fat"></span> Yağ (g)</label><input id="manualFat" class="form-control" type="number" inputmode="decimal" min="0" step="0.1" value="0" required /></div>
+      </div>
+    </div>
+    <div class="dialog-actions"><button type="submit" class="btn btn-primary">Öğüne ekle</button></div>
+  </form>
+</dialog>
+
+<dialog id="customFoodSheet" class="app-dialog" aria-labelledby="customFoodTitle">
+  <form method="dialog" class="dialog-card" id="customFoodForm">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="customFoodTitle">Yeni yiyecek</h2>
+      <button type="button" class="dialog-close" data-close-custom aria-label="Kapat">{{ icon('close') }}</button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-field"><label class="form-label" for="customFoodName">Adı</label><input id="customFoodName" class="form-control" required maxlength="240" /></div>
+      <p class="form-help">Değerleri 100 gram için gir.</p>
+      <div class="form-row-2">
+        <div class="form-field"><label class="form-label" for="customFoodCalories">Kalori (kcal)</label><input id="customFoodCalories" class="form-control" type="number" min="0" step="0.01" required /></div>
+        <div class="form-field"><label class="form-label" for="customFoodProtein"><span class="macro-dot dot-protein"></span> Protein (g)</label><input id="customFoodProtein" class="form-control" type="number" min="0" step="0.01" required /></div>
+        <div class="form-field"><label class="form-label" for="customFoodCarbs"><span class="macro-dot dot-carb"></span> Karbonhidrat (g)</label><input id="customFoodCarbs" class="form-control" type="number" min="0" step="0.01" required /></div>
+        <div class="form-field"><label class="form-label" for="customFoodFat"><span class="macro-dot dot-fat"></span> Yağ (g)</label><input id="customFoodFat" class="form-control" type="number" min="0" step="0.01" required /></div>
+      </div>
+    </div>
+    <div class="dialog-actions"><button type="submit" class="btn btn-primary">Oluştur</button></div>
+  </form>
+</dialog>
