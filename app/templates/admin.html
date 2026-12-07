@@ -9,6 +9,15 @@
     </div>
   </header>
 
+  {% if password_reset %}
+  <section class="card reset-card" role="status" aria-labelledby="resetTitle">
+    <h2 id="resetTitle" class="card-title">Geçici şifre oluşturuldu</h2>
+    <p class="page-sub">{{ password_reset.name }} ({{ password_reset.email }}) bu şifreyle giriş yapabilir. Şifre yalnızca şimdi görünüyor; ilettikten sonra Hesabım'dan kendi şifresini belirlemesini söyle.</p>
+    <p class="reset-password num" id="tempPassword">{{ password_reset.password }}</p>
+    <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('tempPassword').textContent).then(() => this.textContent = 'Kopyalandı')">Kopyala</button>
+  </section>
+  {% endif %}
+
   <section class="section" aria-labelledby="pendingTitle">
     <div class="section-head"><h2 id="pendingTitle">Bekleyenler</h2><span class="badge">{{ pending_users|length }}</span></div>
     {% if pending_users %}
@@ -51,6 +60,12 @@
             <strong>{{ item.name }}</strong>
             <span class="muted">{{ item.email }}</span>
           </div>
+          {% if item.email != user.email %}
+            <form method="post" action="/admin/users/{{ item.id }}/reset-password" onsubmit="return confirm('{{ item.name }} için geçici şifre oluşturulsun mu? Mevcut şifresi ve oturumları geçersiz olur.')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+              <button class="btn btn-ghost btn-sm" type="submit">Şifre sıfırla</button>
+            </form>
+          {% endif %}
           {% if item.approval_status == "rejected" %}
             <form method="post" action="/admin/users/{{ item.id }}/approve">
               <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />

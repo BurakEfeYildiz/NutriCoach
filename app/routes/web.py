@@ -73,11 +73,32 @@ def _require_admin(request: Request, session: Session) -> User:
 @router.get("/admin", response_class=HTMLResponse)
 def admin_page(request: Request, session: Database):
     _require_admin(request, session)
+    return _render_admin(request, session)
+
+
+def _render_admin(request: Request, session: Session, reset: dict | None = None):
     pending = session.scalars(select(User).where(User.approval_status == "pending").order_by(User.created_at)).all()
     recent = session.scalars(select(User).where(User.approval_status != "pending")
         .order_by(User.created_at.desc()).limit(20)).all()
-    return _render_authenticated(request, session, "admin.html", "profile", require_onboarding=False,
-        extra={"pending_users": pending, "recent_users": recent})
+    response = _render_authenticated(request, session, "admin.html", "profile", require_onboarding=False,
+        extra={"pending_users": pending, "recent_users": recent, "password_reset": reset})
+    if reset:
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@router.post("/admin/users/{user_id}/reset-password", dependencies=[Depends(verify_csrf)])
+def admin_reset_password(user_id: str, request: Request, session: Database):
+    """Give a user a one-time temporary password; it is shown once and never stored in clear."""
+    admin = _require_admin(request, session)
+    target = session.get(User, user_id)
+    if target is None or target.id == admin.id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
+    temporary = auth_service.generate_temporary_password()
+    target.password_hash = auth_service.hash_password(temporary)
+    session.commit()
+    auth_service.revoke_all_user_sessions(session, target.id)
+    return _render_admin(request, session, reset={"name": target.name, "email": target.email, "password": temporary})
 
 
 @router.post("/admin/users/{user_id}/{action}", dependencies=[Depends(verify_csrf)])

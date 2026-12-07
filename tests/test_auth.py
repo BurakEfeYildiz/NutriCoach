@@ -257,6 +257,28 @@ def test_registration_requires_admin_approval(tmp_path):
         assert client.get("/admin").status_code == 404
 
 
+
+def test_admin_can_reset_a_users_password(tmp_path):
+    settings = Settings(_env_file=None, database_url=f"sqlite:///{tmp_path / 'reset.db'}",
+                        registration_requires_approval=False, admin_emails_raw="boss@example.com")
+    upgrade_database(settings.database_url)
+    with TestClient(create_app(settings)) as client:
+        user = client.post("/api/v1/auth/register", json={"name": "Ayşe", "email": "ayse@example.com", "password": "forgotten1"}).json()
+        client.cookies.clear()
+        client.post("/api/v1/auth/register", json={"name": "Boss", "email": "boss@example.com", "password": "password123"})
+        page = client.get("/admin")
+        token = page.text.split('name="csrf_token" value="')[1].split('"')[0]
+        assert "Şifre sıfırla" in page.text
+        assert client.post(f"/admin/users/{user['id']}/reset-password", data={}).status_code == 403
+        done = client.post(f"/admin/users/{user['id']}/reset-password", data={"csrf_token": token})
+        assert done.status_code == 200 and done.headers["cache-control"] == "no-store"
+        temporary = done.text.split('id="tempPassword">')[1].split("<")[0]
+        assert len(temporary) == 12
+        client.cookies.clear()
+        assert client.post("/api/v1/auth/login", json={"email": "ayse@example.com", "password": "forgotten1"}).status_code == 401
+        assert client.post("/api/v1/auth/login", json={"email": "ayse@example.com", "password": temporary}).status_code == 200
+
+
 # --- CSRF Defense Tests ---
 
 def test_csrf_protection_mutations(auth_env):

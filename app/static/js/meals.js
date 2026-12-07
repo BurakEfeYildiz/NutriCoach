@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = (id) => document.getElementById(id);
   const fmt = (value, decimals = 0) => ui.formatNumber(value, decimals);
   const SAVED_SOURCES = ["manual", "label", "estimate", "user_corrected", "usda", "open_food_facts", "user", "structured", "ai_estimate", "photo_estimate"];
-  const ICON = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=10#${name}"></use></svg>`;
+  const ICON = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=11#${name}"></use></svg>`;
 
   const today = ui.localDate();
   let selectedDate = today;

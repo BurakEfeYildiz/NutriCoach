@@ -79,8 +79,8 @@ const foodSheet = (() => {
           <span class="food-row-meta"><span class="num">${ui.formatCompactNumber(food.calories)} kcal</span> · ${basisLabel(food)}${food.brand ? ` · ${ui.escapeHtml(food.brand)}` : ""}</span>
           ${macros}
         </button>
-        ${external ? "" : `<button type="button" class="food-row-fav" aria-label="Favorilere ekle" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=10#star"></use></svg></button>`}
-        <button type="button" class="btn-round-add food-row-add" aria-label="${ui.escapeHtml(food.canonical_name)} ekle" ${disabled ? "disabled" : ""}><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=10#plus"></use></svg></button>`;
+        ${external ? "" : `<button type="button" class="food-row-fav" aria-label="Favorilere ekle" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=11#star"></use></svg></button>`}
+        <button type="button" class="btn-round-add food-row-add" aria-label="${ui.escapeHtml(food.canonical_name)} ekle" ${disabled ? "disabled" : ""}><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=11#plus"></use></svg></button>`;
       const choose = async () => {
         try {
           selectedFood = external ? await api.cacheExternalFood(food.source_food_id) : food;
@@ -149,8 +149,8 @@ const foodSheet = (() => {
           <span class="food-row-meta"><span class="num">${ui.formatNumber(sumKcal(saved.items))} kcal</span> · ${saved.items.length} yiyecek</span>
           <span class="food-row-note">${ui.escapeHtml(names)}</span>
         </button>
-        <button type="button" class="food-row-fav food-row-delete" aria-label="${ui.escapeHtml(saved.name)} kaydını sil"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=10#trash"></use></svg></button>
-        <button type="button" class="btn-round-add food-row-add" aria-label="${ui.escapeHtml(saved.name)} ekle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=10#plus"></use></svg></button>`;
+        <button type="button" class="food-row-fav food-row-delete" aria-label="${ui.escapeHtml(saved.name)} kaydını sil"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=11#trash"></use></svg></button>
+        <button type="button" class="btn-round-add food-row-add" aria-label="${ui.escapeHtml(saved.name)} ekle"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=11#plus"></use></svg></button>`;
       const add = async (event) => {
         const button = event.currentTarget;
         button.disabled = true;
@@ -291,9 +291,9 @@ const foodSheet = (() => {
       const row = document.createElement("button");
       row.type = "button";
       row.className = "brand-pick";
-      row.innerHTML = `<span class="brand-pick-logo" aria-hidden="true" style="background:${/^#[0-9a-f]{6}$/i.test(item.color) ? item.color : "var(--brand)"}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/static/assets/icons.svg?v=10#cup"></use></svg></span>
+      row.innerHTML = `<span class="brand-pick-logo" aria-hidden="true" style="background:${/^#[0-9a-f]{6}$/i.test(item.color) ? item.color : "var(--brand)"}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/static/assets/icons.svg?v=11#cup"></use></svg></span>
         <span class="brand-pick-text"><strong>${ui.escapeHtml(item.name)}</strong><small>${ui.escapeHtml(item.kind)}</small></span>
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=10#chevron-right"></use></svg>`;
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=11#chevron-right"></use></svg>`;
       row.addEventListener("click", () => selectBrand(item));
       return row;
     }));

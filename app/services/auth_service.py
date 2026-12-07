@@ -24,6 +24,13 @@ def hash_password(password: str) -> str:
     return _hasher.hash(password)
 
 
+def generate_temporary_password() -> str:
+    """Readable 12-character password (no look-alike characters) for admin resets."""
+    import secrets
+    alphabet = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+    return "".join(secrets.choice(alphabet) for _ in range(12))
+
+
 def verify_password(password: str, password_hash: str | None) -> tuple[bool, bool]:
     if not password_hash:
         return False, False
