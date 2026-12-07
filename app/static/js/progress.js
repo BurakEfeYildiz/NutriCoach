@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ]);
       weights = [...(weightList || [])].sort((a, b) => new Date(b.occurred_at) - new Date(a.occurred_at));
       calorieTarget = profile?.calorie_target ? Number(profile.calorie_target) : null;
+      pickDefaultRange();
       renderWeight(profile);
       renderChart();
       renderWeek(weekly);
@@ -50,6 +51,16 @@ document.addEventListener("DOMContentLoaded", () => {
       $("remainingWeightVal").textContent = "";
     }
     renderChange();
+  }
+
+  function pickDefaultRange() {
+    if (inRange().length >= 2 || weights.length < 2) return;
+    rangeDays = null;
+    document.querySelectorAll("[data-weight-range]").forEach((item) => {
+      const active = item.dataset.weightRange === "all";
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
   }
 
   function inRange() {
@@ -79,14 +90,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const placeholder = $("chartPlaceholder");
     const points = inRange();
     if (points.length < 2) {
-      svg.hidden = true;
+      svg.setAttribute("hidden", "");
       $("chartLegend").hidden = true;
       placeholder.hidden = false;
       placeholder.textContent = points.length === 1 ? `Tek ölçüm var: ${fmt(points[0].weight_kg, 1)} kg. Eğilim için birkaç ölçüm daha ekle.` : "Grafik için en az iki ölçüm gerekli.";
       return;
     }
     placeholder.hidden = true;
-    svg.hidden = false;
+    svg.removeAttribute("hidden"); // SVG elements have no .hidden property
     $("chartLegend").hidden = trendKg == null;
     const w = Math.max(280, box.clientWidth);
     const h = 180;
