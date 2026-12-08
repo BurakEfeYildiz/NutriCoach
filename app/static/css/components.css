@@ -745,3 +745,24 @@ details > summary::-webkit-details-marker {
   font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
 }
+
+/* Portion picker (photo review and saved meals) */
+.portion-field {
+  display: grid;
+  gap: var(--space-2);
+}
+.portion-segmented {
+  display: grid;
+  width: 100%;
+}
+.portion-segmented button {
+  padding: 0 var(--space-1);
+}
+.portion-kcal {
+  font-size: var(--fs-label);
+  color: var(--text-muted);
+}
+.portion-kcal strong {
+  font-size: 1.5rem;
+  color: var(--text);
+}

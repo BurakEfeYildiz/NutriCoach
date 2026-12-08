@@ -1,15 +1,15 @@
 /* NutriCoach service worker: fast repeat loads and an offline fallback.
    Static assets are cache-first (their URLs carry ?v=N); pages are network-first;
    API calls are never cached so data always comes from the server. */
-const VERSION = "nc-v11";
+const VERSION = "nc-v12";
 const SHELL = [
-  "/static/css/app.css?v=11",
-  "/static/assets/icons.svg?v=11",
+  "/static/css/app.css?v=12",
+  "/static/assets/icons.svg?v=12",
   "/static/brand/logo-mark.svg",
   "/static/brand/mascot-thinking.svg",
-  "/static/js/api.js?v=11",
-  "/static/js/ui.js?v=11",
-  "/static/js/food-sheet.js?v=11",
+  "/static/js/api.js?v=12",
+  "/static/js/ui.js?v=12",
+  "/static/js/food-sheet.js?v=12",
   "/static/js/theme-init.js",
 ];
 

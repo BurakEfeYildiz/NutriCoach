@@ -5,7 +5,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (id) => document.getElementById(id);
   const fmt = (value, decimals = 0) => ui.formatNumber(value, decimals);
-  const ICON = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=11#${name}"></use></svg>`;
+  const ICON = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/static/assets/icons.svg?v=12#${name}"></use></svg>`;
   const shortDate = (value) => new Date(ui.localDate(value) + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "short" });
 
   let weights = [];

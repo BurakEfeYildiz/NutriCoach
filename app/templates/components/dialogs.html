@@ -50,6 +50,11 @@
         <div class="photo-items-list" id="photoItemsList"></div>
       </div>
 
+      <div class="portion-field">
+        <span class="form-label" id="photoPortionLabel">Ne kadarını yedin?</span>
+        <div class="segmented portion-segmented" id="photoPortion" role="group" aria-labelledby="photoPortionLabel"></div>
+      </div>
+
       <div class="photo-totals-bar" id="photoTotalsBar">
         <div class="total-cal-badge">
           <span class="total-cal-label">Toplam</span>
@@ -83,4 +88,17 @@
     <p class="scanner-message" role="status">Yiyecekler ve porsiyonlar belirleniyor…</p>
     <p class="form-help">Sonuçları kaydetmeden önce düzenleyebilirsin.</p>
   </div>
+</dialog>
+
+<dialog id="portionDialog" class="app-dialog confirm-dialog" aria-labelledby="portionTitle">
+  <form method="dialog" class="dialog-card">
+    <h3 class="dialog-title" id="portionTitle">Ne kadarını yedin?</h3>
+    <p class="dialog-message" id="portionName"></p>
+    <div class="segmented portion-segmented" id="portionChoices" role="group" aria-labelledby="portionTitle"></div>
+    <p class="portion-kcal"><strong class="num" id="portionKcal">0</strong> kcal</p>
+    <div class="dialog-actions">
+      <button type="submit" value="cancel" class="btn btn-secondary">Vazgeç</button>
+      <button type="submit" value="ok" class="btn btn-primary">Ekle</button>
+    </div>
+  </form>
 </dialog>

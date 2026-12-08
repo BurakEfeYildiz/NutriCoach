@@ -1,13 +1,13 @@
 /* NutriCoach UI v3. Entry point: tokens → foundation → primitives → shell → pages. */
-@import url("/static/css/tokens.css?v=11");
-@import url("/static/css/base.css?v=11");
-@import url("/static/css/components.css?v=11");
-@import url("/static/css/layouts.css?v=11");
-@import url("/static/css/pages/auth.css?v=11");
-@import url("/static/css/pages/dashboard.css?v=11");
-@import url("/static/css/pages/meals.css?v=11");
-@import url("/static/css/pages/coach.css?v=11");
-@import url("/static/css/pages/progress.css?v=11");
-@import url("/static/css/pages/recipes.css?v=11");
-@import url("/static/css/pages/profile.css?v=11");
-@import url("/static/css/utilities.css?v=11");
+@import url("/static/css/tokens.css?v=12");
+@import url("/static/css/base.css?v=12");
+@import url("/static/css/components.css?v=12");
+@import url("/static/css/layouts.css?v=12");
+@import url("/static/css/pages/auth.css?v=12");
+@import url("/static/css/pages/dashboard.css?v=12");
+@import url("/static/css/pages/meals.css?v=12");
+@import url("/static/css/pages/coach.css?v=12");
+@import url("/static/css/pages/progress.css?v=12");
+@import url("/static/css/pages/recipes.css?v=12");
+@import url("/static/css/pages/profile.css?v=12");
+@import url("/static/css/utilities.css?v=12");

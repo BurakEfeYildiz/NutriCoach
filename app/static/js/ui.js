@@ -64,6 +64,48 @@ const ui = (() => {
     });
   }
 
+  // ---- Portion: "how much of it did you eat?" scales every item of a meal ----
+  const PORTIONS = [[0.25, "¼"], [0.5, "½"], [0.75, "¾"], [1, "Tamamı"], [1.5, "1½"], [2, "2"]];
+
+  function renderPortion(container, value, onChange) {
+    if (!container) return;
+    container.replaceChildren(...PORTIONS.map(([factor, label]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.setAttribute("aria-pressed", String(factor === value));
+      button.addEventListener("click", () => {
+        container.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        onChange(factor);
+      });
+      return button;
+    }));
+  }
+
+  function scalePortion(item, factor) {
+    if (factor === 1) return item;
+    const round = (value) => Math.round((Number(value) || 0) * factor * 100) / 100;
+    return { ...item, quantity: round(item.quantity || 1), calories: round(item.calories),
+      protein_g: round(item.protein_g), carbs_g: round(item.carbs_g), fat_g: round(item.fat_g) };
+  }
+
+  /** Ask how much of a meal was eaten; resolves to a factor, or null when cancelled. */
+  function askPortion(name, calories) {
+    return new Promise((resolve) => {
+      const dialog = document.getElementById("portionDialog");
+      if (!dialog) { resolve(1); return; }
+      let factor = 1;
+      const kcal = document.getElementById("portionKcal");
+      const show = () => { kcal.textContent = formatNumber(calories * factor); };
+      document.getElementById("portionName").textContent = name;
+      renderPortion(document.getElementById("portionChoices"), 1, (value) => { factor = value; show(); });
+      show();
+      dialog.addEventListener("close", () => resolve(dialog.returnValue === "ok" ? factor : null), { once: true });
+      dialog.returnValue = "";
+      dialog.showModal();
+    });
+  }
+
   function formatNumber(value, decimals = 0) {
     if (value === null || value === undefined || isNaN(value)) return "—";
     const num = Number(value);
@@ -134,6 +176,8 @@ const ui = (() => {
   ) {
     const dialog = document.getElementById("modalPhotoMealReview");
     if (!dialog) return;
+    let portion = 1;
+    renderPortion(document.getElementById("photoPortion"), 1, (value) => { portion = value; updateTotals(); });
 
     const imgPreviewContainer = document.getElementById(
       "photoPreviewContainer",
@@ -210,6 +254,7 @@ const ui = (() => {
       const pEl = document.getElementById("photoTotalProtein");
       const cEl = document.getElementById("photoTotalCarbs");
       const fEl = document.getElementById("photoTotalFat");
+      totalCal *= portion; totalP *= portion; totalC *= portion; totalF *= portion;
       if (calEl) calEl.textContent = `${formatNumber(totalCal)} kcal`;
       if (pEl) pEl.textContent = formatNumber(totalP, 1);
       if (cEl) cEl.textContent = formatNumber(totalC, 1);
@@ -267,6 +312,7 @@ const ui = (() => {
           field.querySelector("label").htmlFor = input.id;
           input.required = true;
           if (input.type === "number") {
+            input.inputMode = "decimal";
             input.max = "1000000";
             input.step = "0.01";
           } else input.maxLength = 30;
@@ -368,7 +414,7 @@ const ui = (() => {
         nutrition_source: "user_corrected",
         normalized_description: existingMeal?.normalized_description ?? null,
         confidence: existingMeal?.confidence ?? analysis.confidence ?? null,
-        items: items.map((it) => ({
+        items: items.map((it) => scalePortion(it, portion)).map((it) => ({
           name: it.name.trim() || "Yiyecek",
           quantity: parseFloat(it.quantity) || 1,
           unit: it.unit.trim() || "porsiyon",
@@ -681,6 +727,8 @@ const ui = (() => {
     formatTime,
     translateMealType,
     openPhotoReviewModal,
+    askPortion,
+    scalePortion,
     getThemeSetting,
     setTheme,
     initTheme,

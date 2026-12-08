@@ -134,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
         button.className = `water-glass${i < glasses ? " is-full" : ""}`;
         button.setAttribute("aria-label", `${i + 1}. bardak`);
         button.setAttribute("aria-pressed", String(i < glasses));
-        button.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="/static/assets/icons.svg?v=11#droplet"></use></svg>';
+        button.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="/static/assets/icons.svg?v=12#droplet"></use></svg>';
         button.addEventListener("click", () => update(i + 1 === glasses ? i : i + 1));
         return button;
       }));
